@@ -249,5 +249,17 @@
       "screenshots\/miniguard-vpn-6.jpg"
     ],
     "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/miniguard-vpn-2-0-0.apk"
+  },
+  {
+    "name": "Auto Clicker Version No Ads",
+    "cat": "tools",
+    "size": "23.28 mb",
+    "version": "1.0",
+    "desc": "Auto Clicker adalah aplikasi otomatisasi sentuhan pada perangkat Android. Atur titik sentuh sesuai kebutuhan, tentukan interval klik, dan jalankan otomatisasi dengan mudah. Dilengkapi kontrol mengambang serta pengaturan target untuk membantu menjalankan sentuhan berulang secara praktis.",
+    "icon": "covers\/auto-clicker-version-no-ads.jpg",
+    "shots": [
+      "screenshots\/auto-clicker-version-no-ads-1.jpg"
+    ],
+    "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/auto-clicker-1-0.apk"
   }
 ]
