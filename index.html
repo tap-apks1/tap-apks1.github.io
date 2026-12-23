@@ -49,17 +49,29 @@ main{max-width:900px;margin:auto;padding:16px 14px 60px;position:relative}
 .info tr:last-child td{border-bottom:none}
 .info td:first-child{color:#93a5c7;width:38%}
 .info td:last-child{font-weight:650;text-transform:capitalize}
+.infobtn{margin-left:auto;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#eef2ff;font-size:21px;cursor:pointer;flex:0 0 auto}
+.infobtn:active{transform:scale(.94)}
+#dev{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:60;display:none;place-items:center;padding:16px;backdrop-filter:blur(6px)}
+.devcard{width:100%;max-width:430px;max-height:88vh;overflow:auto;background:linear-gradient(180deg,#16213a,#0d1424);border:1px solid rgba(255,255,255,.13);border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.devcard h2{font-size:21px;margin-bottom:4px}.devcard .about{color:#aebbd6;font-size:14px;line-height:1.65;white-space:pre-line;margin:8px 0 14px}
+.soc{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.soc a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#eef2ff;text-decoration:none;font-weight:700}
+.soc a:hover{border-color:rgba(34,197,94,.5)}
+.devempty{color:#93a5c7;text-align:center;padding:22px 8px;border:1px dashed rgba(255,255,255,.18);border-radius:16px;margin-top:14px;font-size:14px}
+.devclose{width:100%;margin-top:16px;padding:14px;border:none;border-radius:999px;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;font-weight:850;font-size:15px;cursor:pointer}
 footer{text-align:center;color:#7286ab;font-size:13px;padding:26px}
 #light{position:fixed;inset:0;background:rgba(0,0,0,.93);z-index:50;display:none;place-items:center;padding:16px}
 #light img{max-width:100%;max-height:92vh;border-radius:14px}
 @media(max-width:560px){.shots img{height:185px}.dicon{width:80px;height:80px}}
 </style></head><body>
-<header><div class="hwrap"><div class="logo">🎮</div><div><h1>Yaku<span>Games</span></h1><div class="tag">Download Game Android Offline • Gratis</div></div></div></header>
+<header><div class="hwrap"><div class="logo">🎮</div><div><h1>Yaku<span>Games</span></h1><div class="tag">Download Game Android Offline • Gratis</div></div><button class="infobtn" onclick="showDev()" aria-label="Info Developer" title="Info Developer">ⓘ</button></div></header>
 <main id="app"></main>
 <footer>© YakuGames • Semua APK offline, gratis</footer>
+<div id="dev" onclick="if(event.target===this)this.style.display='none'"><div class="devcard" id="devCard"></div></div>
 <div id="light" onclick="this.style.display='none'"><img id="lightImg" alt="screenshot"></div>
 <script>
-const GAMES=[{"name":"Virtual Drumming OFFLINE","cat":"tools","size":"40 MB","version":"1.0.0","desc":"Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas.","icon":"covers\/virtual-drumming-offline.jpg","shots":["screenshots\/virtual-drumming-offline-1.jpg","screenshots\/virtual-drumming-offline-2.jpg","screenshots\/virtual-drumming-offline-3.jpg"],"download":"https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/virtual-drumming-offline.apk"},{"name":"No Flat Ground offline","cat":"action,flatform","size":"242 MB","version":"0","desc":"No Flat Ground adalah game parkour 3D first-person yang menantang kecepatan dan refleks kamu. Berlari, melompat, dan wall-run di atas platform melayang tanpa lantai yang aman — satu kesalahan saja, kamu jatuh dan harus mengulang.\n\nSelesaikan setiap level secepat mungkin, kuasai gerakan parkour, dan taklukkan rintangan yang makin sulit di tiap stage. Grafis 3D mulus, kontrol responsif, dan gameplay menegangkan yang bikin ketagihan.\n\nFitur:\n• Parkour first-person: lari, lompat, wall-run, slide\n• Level menantang dengan platform melayang\n• Kejar waktu tercepat di setiap stage\n• Grafis 3D keren dan ringan\n• Full offline, tanpa iklan, tanpa internet\n\nUkuran: 242 MB\nAndroid 8.0+","icon":"covers\/no-flat-ground-offline.jpg","shots":["screenshots\/no-flat-ground-offline-1.jpg","screenshots\/no-flat-ground-offline-2.jpg","screenshots\/no-flat-ground-offline-3.jpg","screenshots\/no-flat-ground-offline-4.jpg","screenshots\/no-flat-ground-offline-5.jpg"],"download":"https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/no-flat-ground-offline.apk"}];
+const GAMES=[{"name": "Virtual Drumming OFFLINE", "cat": "tools", "size": "40 MB", "version": "1.0.0", "desc": "Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas.", "icon": "covers/virtual-drumming-offline.jpg", "shots": ["screenshots/virtual-drumming-offline-1.jpg", "screenshots/virtual-drumming-offline-2.jpg", "screenshots/virtual-drumming-offline-3.jpg"], "download": "https://github.com/tap-apks1/tap-apks1.github.io/releases/download/apk-v1/virtual-drumming-offline.apk"}, {"name": "No Flat Ground offline", "cat": "action,flatform", "size": "242 MB", "version": "0", "desc": "No Flat Ground adalah game parkour 3D first-person yang menantang kecepatan dan refleks kamu. Berlari, melompat, dan wall-run di atas platform melayang tanpa lantai yang aman — satu kesalahan saja, kamu jatuh dan harus mengulang.\n\nSelesaikan setiap level secepat mungkin, kuasai gerakan parkour, dan taklukkan rintangan yang makin sulit di tiap stage. Grafis 3D mulus, kontrol responsif, dan gameplay menegangkan yang bikin ketagihan.\n\nFitur:\n• Parkour first-person: lari, lompat, wall-run, slide\n• Level menantang dengan platform melayang\n• Kejar waktu tercepat di setiap stage\n• Grafis 3D keren dan ringan\n• Full offline, tanpa iklan, tanpa internet\n\nUkuran: 242 MB\nAndroid 8.0+", "icon": "covers/no-flat-ground-offline.jpg", "shots": ["screenshots/no-flat-ground-offline-1.jpg", "screenshots/no-flat-ground-offline-2.jpg", "screenshots/no-flat-ground-offline-3.jpg", "screenshots/no-flat-ground-offline-4.jpg", "screenshots/no-flat-ground-offline-5.jpg"], "download": "https://github.com/tap-apks1/tap-apks1.github.io/releases/download/apk-v1/no-flat-ground-offline.apk"}];
+const DEVELOPER={"developerName": "", "about": "", "socials": []};
 let cat="Semua",query="";
 const app=document.getElementById('app');
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -98,6 +110,22 @@ function detail(g){
  +'<tr><td>Kategori</td><td>'+esc(g.cat||'-')+'</td></tr>'
  +'</table>';
  window.scrollTo(0,0);
+}
+function socIcon(label,url){const t=(label+' '+url).toLowerCase();
+ if(t.includes('instagram'))return '📸';if(t.includes('tiktok'))return '🎵';
+ if(t.includes('youtube'))return '▶️';if(t.includes('whatsapp')||t.includes('wa.me'))return '💬';
+ if(t.includes('telegram')||t.includes('t.me'))return '✈️';if(t.includes('facebook'))return '👍';
+ if(t.includes('twitter')||t.includes('x.com'))return '𝕏';if(t.includes('github'))return '🐙';
+ if(t.includes('discord'))return '🎮';return '🔗'}
+function showDev(){
+ const d=DEVELOPER||{};const socs=(d.socials||[]).filter(x=>x&&x.url);
+ document.getElementById('devCard').innerHTML='<h2>ℹ️ Developer</h2>'
+ +(d.developerName?'<div style="font-size:17px;font-weight:800;color:#4ade80">'+esc(d.developerName)+'</div>':'')
+ +(d.about?'<p class="about">'+esc(d.about)+'</p>':'')
+ +(socs.length?'<div class="soc">'+socs.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener"><span style="font-size:21px">'+socIcon(x.label||'',x.url)+'</span><span>'+esc(x.label||x.url)+'</span><span style="margin-left:auto;color:#5f7299">›</span></a>').join('')+'</div>'
+  :'<div class="devempty">Developer belum menambahkan akun sosmed.</div>')
+ +'<button class="devclose" onclick="document.getElementById(\'dev\').style.display=\'none\'">Tutup</button>';
+ document.getElementById('dev').style.display='grid';
 }
 function zoom(src){document.getElementById('lightImg').src=src;document.getElementById('light').style.display='grid'}
 function route(){
