@@ -372,5 +372,19 @@
     ],
     "download": "https:\/\/sfl.gl\/BRZ57X",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/mandate-politik-1-0-0.apk"
+  },
+  {
+    "name": "Plunder Tide",
+    "cat": "Arcade, Offline",
+    "size": "910,27K",
+    "version": "1.0",
+    "desc": "Jelajahi jadi bajak laut",
+    "icon": "covers\/plunder-tide.jpg",
+    "shots": [
+      "screenshots\/plunder-tide-1.jpg",
+      "screenshots\/plunder-tide-2.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/hF5m1W",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/plunder-tide-offline.apk"
   }
 ]
