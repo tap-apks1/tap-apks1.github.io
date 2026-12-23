@@ -386,5 +386,69 @@
     ],
     "download": "https:\/\/sfl.gl\/hF5m1W",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/plunder-tide-offline.apk"
+  },
+  {
+    "name": "Ocean Survivor",
+    "cat": "Arcade, Survival",
+    "size": "10Mb",
+    "version": ".12",
+    "desc": "",
+    "icon": "covers\/ocean-survivor.jpg",
+    "shots": [
+      "screenshots\/ocean-survivor-1.jpg",
+      "screenshots\/ocean-survivor-2.jpg",
+      "screenshots\/ocean-survivor-3.jpg",
+      "screenshots\/ocean-survivor-4.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/vpV7",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/ocean-survivor-offline.apk"
+  },
+  {
+    "name": "SNAPZONE",
+    "cat": "Shooter, arcade",
+    "size": "10Mb",
+    "version": "1.0",
+    "desc": "",
+    "icon": "covers\/snapzone.jpg",
+    "shots": [
+      "screenshots\/snapzone-1.jpg",
+      "screenshots\/snapzone-2.jpg",
+      "screenshots\/snapzone-3.jpg",
+      "screenshots\/snapzone-4.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/StcQKk",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/snapzone-1-1.apk"
+  },
+  {
+    "name": "NEON PURGE",
+    "cat": "Action, Shooter",
+    "size": "12Mb",
+    "version": "1",
+    "desc": "",
+    "icon": "covers\/neon-purge.jpg",
+    "shots": [
+      "screenshots\/neon-purge-1.jpg",
+      "screenshots\/neon-purge-2.jpg",
+      "screenshots\/neon-purge-3.jpg",
+      "screenshots\/neon-purge-4.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/lSD84CQ",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/neon-purge-offline.apk"
+  },
+  {
+    "name": "NAMIKIRI",
+    "cat": "Action, Adventured",
+    "size": "43,74M",
+    "version": "1.0",
+    "desc": "",
+    "icon": "covers\/namikiri.jpg",
+    "shots": [
+      "screenshots\/namikiri-1.jpg",
+      "screenshots\/namikiri-2.jpg",
+      "screenshots\/namikiri-3.jpg",
+      "screenshots\/namikiri-4.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/D5lKt",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/namikiri-offline.apk"
   }
 ]
