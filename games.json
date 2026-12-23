@@ -163,5 +163,20 @@
       "screenshots\/mt-power-drum-6.jpg"
     ],
     "download": "https:\/\/sfl.gl\/9rqq9B"
+  },
+  {
+    "name": "Talkora app",
+    "cat": "tools, chating",
+    "size": "28,55M",
+    "version": ".1.0",
+    "desc": "Tentang Talkora\n\nTalkora adalah aplikasi komunikasi modern yang dirancang untuk memudahkan pengguna terhubung dengan teman, keluarga, maupun rekan kerja dalam satu platform yang cepat, aman, dan mudah digunakan.\n\nDengan Talkora, pengguna dapat menemukan teman menggunakan Username maupun Nomor HP, mengirim pesan secara real-time, berbagi Status, serta menikmati berbagai fitur sosial yang terus dikembangkan.\n\nFitur Utama:\n• Chat pribadi dengan pesan real-time.\n• Mencari teman menggunakan Username unik.\n• Menemukan teman melalui Nomor HP yang telah terdaftar di Talkora.\n• Berbagi Status dengan teman.\n• Foto profil dan profil pengguna.\n• Notifikasi pesan secara instan.\n• Daftar teman yang terintegrasi.\n• Mini Game di dalam aplikasi.\n• Sinkronisasi data menggunakan Firebase Cloud.\n\nStatus Pengembangan (Beta):\nTalkora saat ini masih dalam tahap Beta (pengembangan). Beberapa fitur masih terus disempurnakan untuk meningkatkan performa, stabilitas, keamanan, dan pengalaman pengguna. Selama masa pengembangan, Anda mungkin menemukan bug atau fitur yang belum bekerja secara maksimal.\n\nKami sangat menghargai setiap laporan bug, saran, dan masukan dari pengguna. Dukungan Anda sangat membantu dalam proses pengembangan Talkora agar menjadi aplikasi komunikasi yang lebih baik di versi mendatang.\n\nKeamanan:\nTalkora menggunakan sistem autentikasi yang aman untuk melindungi akun pengguna. Seluruh data disimpan menggunakan layanan Firebase sehingga pengguna dapat mengakses akun dan percakapan mereka dengan lebih aman.\n\nMisi Kami:\nMenghadirkan aplikasi komunikasi yang cepat, sederhana, dan nyaman digunakan, sehingga siapa pun dapat tetap terhubung dengan orang-orang terdekat kapan saja dan di mana saja.\n\nTerima kasih telah menjadi bagian dari perjalanan pengembangan Talkora. Kami akan terus menghadirkan pembaruan dan fitur-fitur baru untuk memberikan pengalaman komunikasi yang semakin baik.",
+    "icon": "covers\/talkora-app.jpg",
+    "shots": [
+      "screenshots\/talkora-app-1.jpg",
+      "screenshots\/talkora-app-2.jpg",
+      "screenshots\/talkora-app-3.jpg",
+      "screenshots\/talkora-app-4.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/srq96ge"
   }
 ]
