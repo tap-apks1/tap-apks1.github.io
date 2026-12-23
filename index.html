@@ -1,28 +1,69 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>YakuGames — Download Game Android Offline</title>
- <meta name="description" content="Kumpulan game Android offline pilihan, download APK gratis.">
- <meta name="robots" content="index,follow"><style>
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YakuGames — Download Game Android Offline</title>
+<meta name="description" content="YakuGames katalog game dan aplikasi Android offline gratis. Download APK langsung, tanpa ribet.">
+<style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,sans-serif;background:#0b0f17;color:#f4f6fb}
-header{padding:22px 18px 14px;background:#101827;position:sticky;top:0}
-.logo{font-size:30px;font-weight:900}.logo span{color:#22c55e}
-.tag{color:#9aa7bd;font-size:14px;margin-top:4px}
-main{max-width:760px;margin:0 auto;padding:16px}
-.card{background:#151d2e;border:1px solid #26324a;border-radius:18px;padding:16px;margin-bottom:16px}
-.head{display:flex;gap:14px;align-items:center}
-.icon{width:76px;height:76px;border-radius:16px;object-fit:cover;flex:0 0 auto}
-h3{font-size:20px}.meta{color:#9aa7bd;font-size:13px;margin-top:4px}
-.shots{display:flex;gap:10px;overflow-x:auto;margin:14px 0}
-.shots img{height:190px;border-radius:12px;flex:0 0 auto}
-p{color:#cbd5e1;font-size:15px;line-height:1.6}
-.dl{display:block;text-align:center;background:linear-gradient(90deg,#22c55e,#84cc16);color:#04120a;
-font-weight:800;font-size:16px;padding:15px;border-radius:14px;text-decoration:none;margin-top:14px}
-footer{text-align:center;color:#7c8aa0;padding:24px;font-size:13px}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#070b14;color:#eef2ff;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(600px 300px at 15% -5%,rgba(124,58,237,.45),transparent 60%),radial-gradient(700px 350px at 90% 0,rgba(34,197,94,.28),transparent 60%);pointer-events:none}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,11,20,.82);border-bottom:1px solid rgba(255,255,255,.08)}
+.hwrap{max-width:1080px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:13px;background:linear-gradient(135deg,#22c55e,#0ea5e9 55%,#7c3aed);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px rgba(34,197,94,.35)}
+h1{font-size:22px;letter-spacing:.2px}h1 span{color:#22c55e}
+.tag{font-size:12px;color:#9fb0cc}
+main{max-width:1080px;margin:auto;padding:20px 16px 60px;position:relative}
+.hero{padding:26px 4px 18px}.hero h2{font-size:clamp(26px,6vw,42px);line-height:1.1}
+.hero h2 span{background:linear-gradient(90deg,#22c55e,#38bdf8,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#aebbd6;margin-top:8px;max-width:640px}
+.search{width:100%;padding:15px 18px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.06);color:#fff;font-size:16px;outline:none}
+.search:focus{border-color:#22c55e}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:14px 2px;scrollbar-width:none}
+.chip{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#cbd5f5;cursor:pointer;font-weight:600}
+.chip.on{background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.chead{display:flex;gap:14px;align-items:center}
+.icon{width:76px;height:76px;border-radius:19px;object-fit:cover;background:#1b2740;flex:0 0 auto;border:1px solid rgba(255,255,255,.14)}
+.cname{font-size:19px;font-weight:800;line-height:1.25}
+.meta{color:#93a5c7;font-size:13px;margin-top:5px;text-transform:capitalize}
+.badge{display:inline-block;background:rgba(34,197,94,.16);color:#4ade80;border:1px solid rgba(34,197,94,.35);padding:2px 9px;border-radius:999px;font-size:11px;font-weight:700;margin-top:7px}
+.shots{display:flex;gap:10px;overflow-x:auto;margin:16px -4px 4px;padding:2px 4px 8px;scrollbar-width:none}
+.shots img{height:190px;border-radius:15px;object-fit:cover;flex:0 0 auto;border:1px solid rgba(255,255,255,.1)}
+.desc{color:#c3cee6;font-size:14.5px;line-height:1.65;margin:12px 0 16px;white-space:pre-line}
+.dl{display:block;text-align:center;background:linear-gradient(90deg,#16a34a,#22c55e);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:15px;border-radius:15px;box-shadow:0 10px 26px rgba(34,197,94,.35)}
+.dl:active{transform:scale(.99)}
+.empty{text-align:center;color:#93a5c7;padding:60px 10px;border:1px dashed rgba(255,255,255,.18);border-radius:22px}
+footer{text-align:center;color:#7286ab;font-size:13px;padding:26px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.shots img{height:170px}}
 </style></head><body>
-<header><div class="logo">Yaku<span>Games</span></div><div class="tag">Download game Android offline, gratis, tanpa ribet</div></header>
-<main><article class="card">
- <div class="head"><img class="icon" src="covers/virtual-drumming-offline.jpg"><div><h3>Virtual Drumming OFFLINE</h3>
- <div class="meta">tools • 40 MB • v1.0.0</div></div></div>
- <div class="shots"></div>
- <p>Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas.</p><a class="dl" href="https://github.com/tap-apks1/tap-apks1.github.io/releases/download/apk-v1/virtual-drumming-offline.apk">⬇ Download APK (40 MB)</a></article></main>
-<footer>YakuGames © 2026</footer></body></html>
+<header><div class="hwrap"><div class="logo">🎮</div><div><h1>Yaku<span>Games</span></h1><div class="tag">Download Game Android Offline • Gratis</div></div></div></header>
+<main>
+<section class="hero"><h2>Game offline pilihan,<br><span>langsung download.</span></h2><p>Katalog game &amp; aplikasi Android offline. Pilih, download APK-nya, install, main tanpa internet.</p></section>
+<input class="search" id="q" placeholder="🔍  Cari game...">
+<div class="chips" id="chips"></div>
+<div class="grid" id="grid"></div>
+<div class="empty" id="empty" style="display:none">Belum ada game di sini. Nanti bakal ditambah, pantau terus ya!</div>
+</main><footer>© YakuGames • Semua APK offline, gratis</footer>
+<script>
+const GAMES=[{"name": "Virtual Drumming OFFLINE", "cat": "tools", "size": "40 MB", "version": "1.0.0", "desc": "Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas.", "icon": "covers/virtual-drumming-offline.jpg", "shots": [], "download": "https://github.com/tap-apks1/tap-apks1.github.io/releases/download/apk-v1/virtual-drumming-offline.apk"}];
+let cat="Semua";
+const cats=["Semua",...new Set(GAMES.map(g=>g.cat).filter(Boolean))];
+const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q');
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderChips(){chips.innerHTML=cats.map(c=>'<button class="chip'+(c===cat?' on':'')+'" onclick="setCat(this)">'+esc(c)+'</button>').join('')}
+function setCat(b){cat=b.textContent;renderChips();render()}
+function render(){
+ const s=q.value.toLowerCase();
+ const list=GAMES.filter(g=>(cat==="Semua"||g.cat===cat)&&(g.name+" "+g.cat+" "+g.desc).toLowerCase().includes(s));
+ document.getElementById('empty').style.display=list.length?'none':'block';
+ grid.innerHTML=list.map(g=>{
+  const shots=(g.shots||[]).map(x=>'<img loading="lazy" src="'+esc(x)+'" alt="screenshot">').join('');
+  return '<article class="card"><div class="chead">'+(g.icon?'<img class="icon" src="'+esc(g.icon)+'" alt="icon">':'<div class="icon"></div>')
+  +'<div><div class="cname">'+esc(g.name)+'</div><div class="meta">'+esc([g.cat,g.size,g.version?('v'+String(g.version).replace(/^v/,'')):''].filter(Boolean).join(' • '))+'</div><span class="badge">OFFLINE</span></div></div>'
+  +(shots?'<div class="shots">'+shots+'</div>':'')
+  +'<p class="desc">'+esc(g.desc)+'</p>'
+  +'<a class="dl" href="'+esc(g.download||'#')+'">⬇️ Download APK'+(g.size?' ('+esc(g.size)+')':'')+'</a></article>'}).join('');
+}
+q.addEventListener('input',render);renderChips();render();
+</script></body></html>
