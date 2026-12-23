@@ -220,5 +220,17 @@
       "screenshots\/colors-paid-5.jpg"
     ],
     "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/colors-paid-1-0-12.apk"
+  },
+  {
+    "name": "M3U8 ke MP4",
+    "cat": "tools",
+    "size": "47,66M",
+    "version": "14",
+    "desc": "Tools converter file M3U8 ke MP4 dengan mudah, cobain sekarang!",
+    "icon": "covers\/m3u8-ke-mp4.jpg",
+    "shots": [
+      "screenshots\/m3u8-ke-mp4-1.jpg"
+    ],
+    "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/m3u8-ke-mp4-null.apk"
   }
 ]
