@@ -39,7 +39,7 @@ header{background:#161a21;padding:14px 16px;position:sticky;top:0;z-index:10;bor
 .desc{color:#cfd6e4;line-height:1.7;margin-top:14px;font-size:15px}
 footer{text-align:center;color:#6b7280;font-size:13px;padding:28px 16px}
 .empty{grid-column:1/-1;text-align:center;color:#9aa3b2;padding:40px}
-</style>
+.shots{display:flex;gap:10px;overflow-x:auto;padding:4px 0 12px}.shots img{height:190px;border-radius:14px;flex:0 0 auto}</style>
 </head>
 <body>
 <header>
@@ -72,12 +72,12 @@ footer{text-align:center;color:#6b7280;font-size:13px;padding:28px 16px}
 // ===== DAFTAR GAME: edit di sini untuk tambah/ubah game =====
 // download: ganti "#" dengan link file APK kamu (R2 / Telegram / dll)
 const GAMES=[
- {name:"No Flat Ground",cat:"Racing",size:"242 MB",ver:"Offline Full",img:"covers/noflat.jpg",download:"#",desc:"Game downhill MTB first-person di kota Genoa. Data lengkap di dalam APK, main offline total, progress tersimpan otomatis."},
- {name:"Rogue Sergeant: The Final Operation",cat:"FPS",size:"136 MB",ver:"Offline Full",img:"covers/rogue.jpg",download:"#",desc:"FPS perang single-player dengan cerita dan grafis realistis. Offline, tanpa iklan."},
- {name:"Fallen State: Resistance",cat:"FPS",size:"118 MB",ver:"Offline Full",img:"covers/fallen.jpg",download:"#",desc:"Horror FPS melawan tentara dan monster, gaya Halo/Doom. Offline full data."},
- {name:"SHUTO / EDENFALL",cat:"Racing",size:"7 MB",ver:"Offline Full",img:"covers/shuto.jpg",download:"#",desc:"Balapan jalanan neon di Tokyo saat hujan, 4 trek, kontrol sentuh. Ringan banget."},
- {name:"Stickman Rebirth",cat:"Action",size:"16 MB",ver:"Offline Full",img:"covers/stickman.jpg",download:"#",desc:"Game bertarung stickman fisika neon. Versi offline tanpa iklan."},
- {name:"Virtual Drumming",cat:"Musik",size:"40 MB",ver:"Offline Full",img:"covers/drumming.jpg",download:"#",desc:"Drum virtual lengkap: semua pilihan drum set, sound kit, custom drums, drum machine, dan piano. Offline total."}
+ {name:"No Flat Ground",cat:"Racing",size:"242 MB",ver:"Offline Full",img:"covers/noflat.jpg",shots:['covers/noflat.jpg'],download:"#",desc:"Game downhill MTB first-person di kota Genoa. Data lengkap di dalam APK, main offline total, progress tersimpan otomatis."},
+ {name:"Rogue Sergeant: The Final Operation",cat:"FPS",size:"136 MB",ver:"Offline Full",img:"covers/rogue.jpg",shots:['covers/rogue.jpg', 'screenshots/rogue-2.jpg'],download:"#",desc:"FPS perang single-player dengan cerita dan grafis realistis. Offline, tanpa iklan."},
+ {name:"Fallen State: Resistance",cat:"FPS",size:"118 MB",ver:"Offline Full",img:"covers/fallen.jpg",shots:['covers/fallen.jpg', 'screenshots/fallen-2.jpg'],download:"#",desc:"Horror FPS melawan tentara dan monster, gaya Halo/Doom. Offline full data."},
+ {name:"SHUTO / EDENFALL",cat:"Racing",size:"7 MB",ver:"Offline Full",img:"covers/shuto.jpg",shots:['covers/shuto.jpg'],download:"#",desc:"Balapan jalanan neon di Tokyo saat hujan, 4 trek, kontrol sentuh. Ringan banget."},
+ {name:"Stickman Rebirth",cat:"Action",size:"16 MB",ver:"Offline Full",img:"covers/stickman.jpg",shots:['covers/stickman.jpg'],download:"#",desc:"Game bertarung stickman fisika neon. Versi offline tanpa iklan."},
+ {name:"Virtual Drumming",cat:"Musik",size:"40 MB",ver:"Offline Full",img:"covers/drumming.jpg",shots:['covers/drumming.jpg'],download:"#",desc:"Drum virtual lengkap: semua pilihan drum set, sound kit, custom drums, drum machine, dan piano. Offline total."}
 ];
 // ============================================================
 const cats=["Semua",...new Set(GAMES.map(g=>g.cat))];
@@ -100,6 +100,7 @@ function openGame(i){const g=GAMES[i];
  d.innerHTML=`<button class="back" onclick="closeGame()">← Kembali</button>
  <img class="hero" src="${g.img}" alt="${g.name}"><h1>${g.name}</h1>
  <div class="meta">${g.cat} • ${g.size} • ${g.ver}</div>
+ <div class="shots">${(g.shots||[g.img]).map(x=>`<img src="${x}" loading="lazy">`).join('')}</div>
  <a class="dl" href="${g.download}">⬇ Download APK (${g.size})</a>
  <div class="info"><b>Kategori:</b> ${g.cat}<br><b>Ukuran:</b> ${g.size}<br><b>Versi:</b> ${g.ver}<br><b>Android:</b> 8.0 ke atas<br><b>Internet:</b> Tidak perlu, offline total</div>
  <p class="desc">${g.desc}</p>
