@@ -321,7 +321,9 @@
     "version": "1.0",
     "desc": "Alat Conver Html ke apk offline maupun online",
     "icon": "covers\/html-to-apk.jpg",
-    "shots": [],
+    "shots": [
+      "screenshots\/html-to-apk-1.jpg"
+    ],
     "download": "https:\/\/sfl.gl\/rnHfM",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/html-to-apk-1-0.apk"
   },
@@ -341,5 +343,34 @@
     ],
     "download": "https:\/\/sfl.gl\/uIha",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/shuto-edenfall-null.apk"
+  },
+  {
+    "name": "Auto Lot",
+    "cat": "Arcade, Car",
+    "size": "4.75Mb",
+    "version": ".1.0",
+    "desc": "Auto Lot Online",
+    "icon": "covers\/auto-lot.jpg",
+    "shots": [
+      "screenshots\/auto-lot-1.jpg",
+      "screenshots\/auto-lot-2.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/3pzTr",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/auto-lot-1-0-0.apk"
+  },
+  {
+    "name": "Mandalika",
+    "cat": "Arcade",
+    "size": "3 MB",
+    "version": "",
+    "desc": "",
+    "icon": "covers\/mandalika.jpg",
+    "shots": [
+      "screenshots\/mandalika-1.jpg",
+      "screenshots\/mandalika-2.jpg",
+      "screenshots\/mandalika-3.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/BRZ57X",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/mandate-politik-1-0-0.apk"
   }
 ]
