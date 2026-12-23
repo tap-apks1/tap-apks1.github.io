@@ -59,7 +59,38 @@ footer{text-align:center;color:#7286ab;font-size:13px;padding:26px}
 <footer>© YakuGames • Semua APK offline, gratis</footer>
 <div id="light" onclick="this.style.display='none'"><img id="lightImg" alt="screenshot"></div>
 <script>
-const GAMES=[{"name": "Virtual Drumming OFFLINE", "cat": "tools", "size": "40 MB", "version": "1.0.0", "desc": "Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas.", "icon": "covers/virtual-drumming-offline.jpg", "shots": ["screenshots/virtual-drumming-offline-1.jpg", "screenshots/virtual-drumming-offline-2.jpg", "screenshots/virtual-drumming-offline-3.jpg"], "download": "https://github.com/tap-apks1/tap-apks1.github.io/releases/download/apk-v1/virtual-drumming-offline.apk"}, {"name": "No Flat Ground offline", "cat": "action,flatform", "size": "242 MB", "version": "0", "desc": "No Flat Ground adalah game parkour 3D first-person yang menantang kecepatan dan refleks kamu. Berlari, melompat, dan wall-run di atas platform melayang tanpa lantai yang aman — satu kesalahan saja, kamu jatuh dan harus mengulang.\n\nSelesaikan setiap level secepat mungkin, kuasai gerakan parkour, dan taklukkan rintangan yang makin sulit di tiap stage. Grafis 3D mulus, kontrol responsif, dan gameplay menegangkan yang bikin ketagihan.\n\nFitur:\n• Parkour first-person: lari, lompat, wall-run, slide\n• Level menantang dengan platform melayang\n• Kejar waktu tercepat di setiap stage\n• Grafis 3D keren dan ringan\n• Full offline, tanpa iklan, tanpa internet\n\nUkuran: 242 MB\nAndroid 8.0+", "icon": "covers/no-flat-ground-offline.jpg", "shots": ["screenshots/no-flat-ground-offline-1.jpg", "screenshots/no-flat-ground-offline-2.jpg", "screenshots/no-flat-ground-offline-3.jpg", "screenshots/no-flat-ground-offline-4.jpg", "screenshots/no-flat-ground-offline-5.jpg"], "download": ""}];
+const GAMES=[
+  {
+    "name": "Virtual Drumming OFFLINE",
+    "cat": "tools",
+    "size": "40 MB",
+    "version": "1.0.0",
+    "desc": "Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas.",
+    "icon": "covers/virtual-drumming-offline.jpg",
+    "shots": [
+      "screenshots/virtual-drumming-offline-1.jpg",
+      "screenshots/virtual-drumming-offline-2.jpg",
+      "screenshots/virtual-drumming-offline-3.jpg"
+    ],
+    "download": "https://github.com/tap-apks1/tap-apks1.github.io/releases/download/apk-v1/virtual-drumming-offline.apk"
+  },
+  {
+    "name": "No Flat Ground offline",
+    "cat": "action,flatform",
+    "size": "242 MB",
+    "version": "0",
+    "desc": "No Flat Ground adalah game parkour 3D first-person yang menantang kecepatan dan refleks kamu. Berlari, melompat, dan wall-run di atas platform melayang tanpa lantai yang aman — satu kesalahan saja, kamu jatuh dan harus mengulang.\n\nSelesaikan setiap level secepat mungkin, kuasai gerakan parkour, dan taklukkan rintangan yang makin sulit di tiap stage. Grafis 3D mulus, kontrol responsif, dan gameplay menegangkan yang bikin ketagihan.\n\nFitur:\n• Parkour first-person: lari, lompat, wall-run, slide\n• Level menantang dengan platform melayang\n• Kejar waktu tercepat di setiap stage\n• Grafis 3D keren dan ringan\n• Full offline, tanpa iklan, tanpa internet\n\nUkuran: 242 MB\nAndroid 8.0+",
+    "icon": "covers/no-flat-ground-offline.jpg",
+    "shots": [
+      "screenshots/no-flat-ground-offline-1.jpg",
+      "screenshots/no-flat-ground-offline-2.jpg",
+      "screenshots/no-flat-ground-offline-3.jpg",
+      "screenshots/no-flat-ground-offline-4.jpg",
+      "screenshots/no-flat-ground-offline-5.jpg"
+    ],
+    "download": ""
+  }
+];
 let cat="Semua",query="";
 const app=document.getElementById('app');
 function esc(s){return String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
@@ -96,7 +127,7 @@ function detail(g){
  +'<tr><td>Versi</td><td>'+esc(ver(g)||'-')+'</td></tr>'
  +'<tr><td>Ukuran</td><td>'+esc(g.size||'-')+'</td></tr>'
  +'<tr><td>Kategori</td><td>'+esc(g.cat||'-')+'</td></tr>'
- +'</table>'+dl;
+ +'</table>';
  window.scrollTo(0,0);
 }
 function zoom(src){document.getElementById('lightImg').src=src;document.getElementById('light').style.display='grid'}
