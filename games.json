@@ -204,5 +204,21 @@
       "screenshots\/virtual-drumming-link-2.jpg"
     ],
     "download": "https:\/\/sfl.gl\/wFkKQC"
+  },
+  {
+    "name": "Colors Paid",
+    "cat": "tools, colors",
+    "size": "21.72MB",
+    "version": ".2",
+    "desc": "Aplikasi Pewarna mirip colors di playstore, cobain sekarang!",
+    "icon": "covers\/colors-paid.jpg",
+    "shots": [
+      "screenshots\/colors-paid-1.jpg",
+      "screenshots\/colors-paid-2.jpg",
+      "screenshots\/colors-paid-3.jpg",
+      "screenshots\/colors-paid-4.jpg",
+      "screenshots\/colors-paid-5.jpg"
+    ],
+    "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/colors-paid-1-0-12.apk"
   }
 ]
