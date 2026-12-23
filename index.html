@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YakuGames — Download Game Android Offline</title>
+<meta name="description" content="Kumpulan game Android offline pilihan, download APK gratis. FPS, racing, action, musik, semua offline full data.">
+<meta name="keywords" content="download game android offline, apk game offline, game fps android, no flat ground apk, rogue sergeant apk">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="YakuGames — Download Game Android Offline">
+<meta property="og:description" content="Kumpulan game Android offline pilihan, download APK gratis.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="covers/noflat.jpg">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0f1115;color:#e8eaed}
+header{background:#161a21;padding:14px 16px;position:sticky;top:0;z-index:10;border-bottom:1px solid #232833}
+.logo{font-size:24px;font-weight:800}.logo span{color:#22c55e}
+.tag{color:#9aa3b2;font-size:13px;margin-top:2px}
+.search{margin-top:12px;display:flex;gap:8px}
+.search input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid #2a303c;background:#0f1115;color:#fff;font-size:15px;outline:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 4px}
+.cats button{white-space:nowrap;padding:8px 16px;border-radius:999px;border:1px solid #2a303c;background:#161a21;color:#cfd6e4;font-size:14px;cursor:pointer}
+.cats button.on{background:#22c55e;color:#04120a;border-color:#22c55e;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px;padding:16px;max-width:1100px;margin:auto}
+.card{background:#161a21;border:1px solid #232833;border-radius:14px;overflow:hidden;cursor:pointer;transition:.15s}
+.card:hover{transform:translateY(-3px);border-color:#22c55e}
+.card img{width:100%;height:150px;object-fit:cover;display:block;background:#232833}
+.card .b{padding:10px 12px}
+.card h3{font-size:15px;line-height:1.3}
+.meta{color:#9aa3b2;font-size:12px;margin-top:4px}
+.badge{display:inline-block;background:#14532d;color:#86efac;font-size:11px;padding:2px 8px;border-radius:999px;margin-top:6px}
+#detail{display:none;max-width:800px;margin:auto;padding:16px}
+#detail img.hero{width:100%;max-height:340px;object-fit:cover;border-radius:16px}
+#detail h1{font-size:26px;margin:14px 0 6px}
+.dl{display:block;text-align:center;background:#22c55e;color:#04120a;font-weight:800;font-size:17px;padding:15px;border-radius:12px;text-decoration:none;margin:18px 0}
+.back{background:none;border:none;color:#22c55e;font-size:15px;cursor:pointer;padding:6px 0}
+.info{background:#161a21;border:1px solid #232833;border-radius:12px;padding:14px;line-height:1.9;font-size:14px}
+.desc{color:#cfd6e4;line-height:1.7;margin-top:14px;font-size:15px}
+footer{text-align:center;color:#6b7280;font-size:13px;padding:28px 16px}
+.empty{grid-column:1/-1;text-align:center;color:#9aa3b2;padding:40px}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">Yaku<span>Games</span></div>
+  <div class="tag">Download game Android offline, gratis, tanpa ribet</div>
+  <div class="search"><input id="q" type="search" placeholder="Cari game..."></div>
+</header>
+<nav class="cats" id="cats"></nav>
+<main id="home"><div class="grid" id="grid"></div></main>
+<section id="detail"></section>
+<footer>YakuGames © 2026 — semua game versi offline, progress tersimpan di HP<br><button class="back" onclick="openAdmin()">⚙ Admin: edit / tambah / upload game</button></footer>
+<section id="admin" style="display:none;max-width:800px;margin:auto;padding:16px">
+<button class="back" onclick="closeAdmin()">← Kembali</button>
+<h1 style="font-size:24px;margin:10px 0">Panel Admin</h1>
+<p style="color:#9aa3b2;line-height:1.7;font-size:14px">Tambah/edit game di sini, perubahan tersimpan di browser ini. Untuk publish permanen ke website, klik <b>Export games.json</b> lalu upload file itu menggantikan yang lama di hosting. Upload APK: pilih file, nanti dapat link download-nya setelah file diupload ke storage (R2/Telegram), tempel linknya di kolom Download.</p>
+<div class="info" style="margin-top:14px">
+<label>Nama game<br><input id="a_name" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #2a303c;background:#0f1115;color:#fff"></label>
+<label>Kategori<br><input id="a_cat" placeholder="FPS / Racing / Action / Musik" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #2a303c;background:#0f1115;color:#fff"></label>
+<label>Ukuran<br><input id="a_size" placeholder="100 MB" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #2a303c;background:#0f1115;color:#fff"></label>
+<label>Link download APK<br><input id="a_dl" placeholder="https://..." style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #2a303c;background:#0f1115;color:#fff"></label>
+<label>Upload file APK (cek nama & ukuran otomatis)<br><input id="a_file" type="file" accept=".apk" style="width:100%;padding:10px;margin:6px 0;color:#cfd6e4"></label>
+<label>Cover gambar<br><input id="a_img" type="file" accept="image/*" style="width:100%;padding:10px;margin:6px 0;color:#cfd6e4"></label>
+<label>Deskripsi<br><textarea id="a_desc" rows="3" style="width:100%;padding:10px;margin:6px 0;border-radius:8px;border:1px solid #2a303c;background:#0f1115;color:#fff"></textarea></label>
+<button class="dl" style="width:100%;border:none;cursor:pointer" onclick="addGame()">+ Tambah Game</button>
+<button class="dl" style="width:100%;border:none;cursor:pointer;background:#2563eb;color:#fff" onclick="exportGames()">⬇ Export games.json (untuk publish)</button>
+</div>
+<h2 style="margin:18px 0 8px;font-size:18px">Daftar game</h2><div id="a_list"></div>
+</section>
+<script>
+// ===== DAFTAR GAME: edit di sini untuk tambah/ubah game =====
+// download: ganti "#" dengan link file APK kamu (R2 / Telegram / dll)
+const GAMES=[
+ {name:"No Flat Ground",cat:"Racing",size:"242 MB",ver:"Offline Full",img:"covers/noflat.jpg",download:"#",desc:"Game downhill MTB first-person di kota Genoa. Data lengkap di dalam APK, main offline total, progress tersimpan otomatis."},
+ {name:"Rogue Sergeant: The Final Operation",cat:"FPS",size:"136 MB",ver:"Offline Full",img:"covers/rogue.jpg",download:"#",desc:"FPS perang single-player dengan cerita dan grafis realistis. Offline, tanpa iklan."},
+ {name:"Fallen State: Resistance",cat:"FPS",size:"118 MB",ver:"Offline Full",img:"covers/fallen.jpg",download:"#",desc:"Horror FPS melawan tentara dan monster, gaya Halo/Doom. Offline full data."},
+ {name:"SHUTO / EDENFALL",cat:"Racing",size:"7 MB",ver:"Offline Full",img:"covers/shuto.jpg",download:"#",desc:"Balapan jalanan neon di Tokyo saat hujan, 4 trek, kontrol sentuh. Ringan banget."},
+ {name:"Stickman Rebirth",cat:"Action",size:"16 MB",ver:"Offline Full",img:"covers/stickman.jpg",download:"#",desc:"Game bertarung stickman fisika neon. Versi offline tanpa iklan."},
+ {name:"Virtual Drumming",cat:"Musik",size:"40 MB",ver:"Offline Full",img:"covers/drumming.jpg",download:"#",desc:"Drum virtual lengkap: semua pilihan drum set, sound kit, custom drums, drum machine, dan piano. Offline total."}
+];
+// ============================================================
+const cats=["Semua",...new Set(GAMES.map(g=>g.cat))];
+let cat="Semua";
+const catsEl=document.getElementById('cats'),grid=document.getElementById('grid');
+cats.forEach(c=>{const b=document.createElement('button');b.textContent=c;if(c===cat)b.className='on';
+ b.onclick=()=>{cat=c;[...catsEl.children].forEach(x=>x.classList.toggle('on',x.textContent===c));render()};catsEl.appendChild(b)});
+function render(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const list=GAMES.filter(g=>(cat==="Semua"||g.cat===cat)&&g.name.toLowerCase().includes(q));
+ grid.innerHTML=list.length?list.map(g=>{const i=GAMES.indexOf(g);return `
+  <article class="card" onclick="openGame(${i})"><img src="${g.img}" alt="${g.name}" loading="lazy">
+  <div class="b"><h3>${g.name}</h3><div class="meta">${g.cat} • ${g.size}</div><span class="badge">${g.ver}</span></div></article>`}).join('')
+  :'<div class="empty">Game tidak ditemukan</div>';
+}
+document.getElementById('q').addEventListener('input',render);
+function openGame(i){const g=GAMES[i];
+ document.getElementById('home').style.display='none';catsEl.style.display='none';
+ const d=document.getElementById('detail');d.style.display='block';window.scrollTo(0,0);
+ d.innerHTML=`<button class="back" onclick="closeGame()">← Kembali</button>
+ <img class="hero" src="${g.img}" alt="${g.name}"><h1>${g.name}</h1>
+ <div class="meta">${g.cat} • ${g.size} • ${g.ver}</div>
+ <a class="dl" href="${g.download}">⬇ Download APK (${g.size})</a>
+ <div class="info"><b>Kategori:</b> ${g.cat}<br><b>Ukuran:</b> ${g.size}<br><b>Versi:</b> ${g.ver}<br><b>Android:</b> 8.0 ke atas<br><b>Internet:</b> Tidak perlu, offline total</div>
+ <p class="desc">${g.desc}</p>
+ <a class="dl" href="${g.download}">⬇ Download Sekarang</a>`;
+}
+function closeGame(){document.getElementById('detail').style.display='none';
+ document.getElementById('home').style.display='block';catsEl.style.display='flex'}
+// ===== ADMIN =====
+try{const saved=localStorage.getItem('yakugames');if(saved){GAMES.length=0;GAMES.push(...JSON.parse(saved))}}catch(e){}
+function saveGames(){try{localStorage.setItem('yakugames',JSON.stringify(GAMES))}catch(e){}render();adminList()}
+function openAdmin(){document.getElementById('home').style.display='none';catsEl.style.display='none';document.getElementById('detail').style.display='none';document.getElementById('admin').style.display='block';window.scrollTo(0,0);adminList()}
+function closeAdmin(){document.getElementById('admin').style.display='none';document.getElementById('home').style.display='block';catsEl.style.display='flex';render()}
+function adminList(){document.getElementById('a_list').innerHTML=GAMES.map((g,i)=>`<div class="info" style="margin-bottom:8px"><b>${g.name}</b> — ${g.cat} • ${g.size}<br><button class="back" onclick="delGame(${i})">🗑 Hapus</button></div>`).join('')}
+function delGame(i){if(confirm('Hapus '+GAMES[i].name+'?')){GAMES.splice(i,1);saveGames()}}
+let coverData='';
+document.getElementById('a_img').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>coverData=r.result;r.readAsDataURL(f)});
+document.getElementById('a_file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ document.getElementById('a_size').value=(f.size/1048576).toFixed(0)+' MB';
+ if(!document.getElementById('a_name').value)document.getElementById('a_name').value=f.name.replace(/\.apk$/i,'').replace(/[-_]/g,' ');
+ alert('File siap: '+f.name+' ('+(f.size/1048576).toFixed(1)+' MB). Upload file ini ke storage kamu (R2/Telegram), lalu tempel link download-nya di kolom Link download APK.')});
+function addGame(){const name=document.getElementById('a_name').value.trim();if(!name)return alert('Isi nama game dulu');
+ GAMES.unshift({name,cat:document.getElementById('a_cat').value.trim()||'Game',size:document.getElementById('a_size').value.trim()||'-',ver:'Offline Full',img:coverData||'covers/noflat.jpg',download:document.getElementById('a_dl').value.trim()||'#',desc:document.getElementById('a_desc').value.trim()});
+ coverData='';saveGames();alert(name+' ditambahkan!')}
+function exportGames(){const b=new Blob([JSON.stringify(GAMES,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='games.json';a.click()}
+render();
+</script>
+</body>
+</html>
