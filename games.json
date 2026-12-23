@@ -516,5 +516,21 @@
     "download": "https:\/\/sfl.gl\/T0cu",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/the-last-outbreak-offline.apk",
     "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/the-last-outbreak-gameplay.mp4"
+  },
+  {
+    "name": "AFTER THE SIRENS",
+    "cat": "Action, Horror, Zombie",
+    "size": "321,15K",
+    "version": "1.0",
+    "desc": "",
+    "icon": "covers\/after-the-sirens.jpg",
+    "shots": [
+      "screenshots\/after-the-sirens-1.jpg",
+      "screenshots\/after-the-sirens-2.jpg",
+      "screenshots\/after-the-sirens-3.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/Zr2D7",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/after-the-sirens-offline.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/after-the-sirens-gameplay.mp4"
   }
 ]
