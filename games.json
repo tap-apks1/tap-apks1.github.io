@@ -3,10 +3,10 @@
     "name": "Virtual Drumming OFFLINE",
     "cat": "tools",
     "size": "40 MB",
-    "img": "covers/virtual-drumming-offline.jpg",
-    "ver": "1.0.0",
+    "version": "1.0.0",
+    "desc": "Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas.",
+    "icon": "covers/virtual-drumming-offline.jpg",
     "shots": [],
-    "download": "https://github.com/tap-apks1/tap-apks1.github.io/releases/download/apk-v1/virtual-drumming-offline.apk",
-    "desc": "Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas."
+    "download": "https://github.com/tap-apks1/tap-apks1.github.io/releases/download/apk-v1/virtual-drumming-offline.apk"
   }
 ]
