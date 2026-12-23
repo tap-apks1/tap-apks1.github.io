@@ -261,5 +261,21 @@
       "screenshots\/auto-clicker-version-no-ads-1.jpg"
     ],
     "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/auto-clicker-1-0.apk"
+  },
+  {
+    "name": "Call Fun",
+    "cat": "Tool, fake",
+    "size": "36.26Mb",
+    "version": ".10",
+    "desc": "Bersenang senanglah dan prank teman anda menggunakan aplikasi buatan saya,",
+    "icon": "covers\/call-fun.jpg",
+    "shots": [
+      "screenshots\/call-fun-1.jpg",
+      "screenshots\/call-fun-2.jpg",
+      "screenshots\/call-fun-3.jpg",
+      "screenshots\/call-fun-4.jpg",
+      "screenshots\/call-fun-5.jpg"
+    ],
+    "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/callfun-2.apk"
   }
 ]
