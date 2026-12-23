@@ -118,5 +118,19 @@
       "screenshots\/mini-arcade-8.jpg"
     ],
     "download": "https:\/\/sfl.gl\/Jdm1kMb"
+  },
+  {
+    "name": "Venge Multiplayer",
+    "cat": "Fps, shooter",
+    "size": "23.40 Mb",
+    "version": "1.0",
+    "desc": "",
+    "icon": "covers\/venge-multiplayer.jpg",
+    "shots": [
+      "screenshots\/venge-multiplayer-1.jpg",
+      "screenshots\/venge-multiplayer-2.jpg",
+      "screenshots\/venge-multiplayer-3.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/uplWKg"
   }
 ]
