@@ -232,5 +232,22 @@
       "screenshots\/m3u8-ke-mp4-1.jpg"
     ],
     "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/m3u8-ke-mp4-null.apk"
+  },
+  {
+    "name": "MiniGuard VPN",
+    "cat": "tools",
+    "size": "46Mb",
+    "version": "1.0",
+    "desc": "MINIGUARD FLOATING – VPN & FIREWALL\n\nTagline:\nKendalikan koneksi internet Android langsung dari tombol melayang!\n\nDESKRIPSI APLIKASI\n\nMiniGuard Floating adalah aplikasi Android yang menggabungkan fitur Local Firewall, VPN, dan Floating Control dalam satu aplikasi praktis.\n\nDirancang untuk memudahkan pengguna mengatur koneksi internet setiap aplikasi tanpa harus terus-menerus membuka halaman pengaturan.\n\nDengan tombol melayang yang selalu tersedia di layar, pengguna dapat mengaktifkan atau menonaktifkan koneksi VPN hanya dengan satu sentuhan, bahkan ketika sedang menggunakan aplikasi lain.\n\nMiniGuard Floating juga mendukung integrasi dengan berbagai penyedia VPN yang kompatibel, sehingga pengguna dapat memilih lokasi server dari berbagai negara sesuai ketersediaan layanan.\n\nFITUR UTAMA\n\n1. FLOATING VPN CONTROL\n- Tombol VPN melayang di atas aplikasi lain.\n- ON\/OFF hanya dengan satu sentuhan.\n- Bisa dipindahkan ke posisi mana pun di layar.\n- Ukuran dan transparansi tombol dapat diatur.\n- Status tombol berubah sesuai kondisi VPN.\n- Tetap tersedia ketika pengguna membuka aplikasi lain.\n\n2. LOCAL FIREWALL\n- Mengatur akses internet setiap aplikasi.\n- Mengizinkan atau memblokir koneksi aplikasi.\n- Pengaturan Wi-Fi dan data seluler.\n- Mengontrol aplikasi yang boleh terhubung ke internet.\n- Tidak memerlukan akses root.\n\n3. INTERNATIONAL VPN\n- Mendukung koneksi VPN dari berbagai negara.\n- Pilihan lokasi seperti Indonesia, Amerika Serikat, Jepang, Singapura, Inggris, dan negara lainnya jika tersedia.\n- Mendukung integrasi penyedia VPN yang kompatibel.\n- Menampilkan status koneksi dan lokasi server.\n- Mendukung layanan gratis maupun berbayar sesuai ketentuan provider.\n\n4. APP MANAGER\n- Menampilkan daftar aplikasi yang terpasang.\n- Pencarian aplikasi dengan cepat.\n- Pengaturan izin jaringan setiap aplikasi.\n- Pengaturan firewall secara manual.\n- Kontrol akses internet untuk setiap aplikasi.\n\n5. SMART VPN MANAGEMENT\n- Satu sistem VPN untuk mengelola koneksi.\n- Beralih antara mode Local Firewall dan Remote VPN.\n- Status VPN tersinkronisasi antara dashboard dan tombol melayang.\n- Notifikasi ketika VPN aktif.\n- Pengelolaan koneksi tanpa perlu membuka aplikasi berulang kali.\n\n6. PENGATURAN TAMBAHAN\n- Pengaturan ukuran tombol melayang.\n- Pengaturan transparansi tombol.\n- Pengaturan posisi tombol.\n- Pengaturan notifikasi VPN.\n- Pengaturan koneksi otomatis.\n- Pengaturan provider VPN.\n\nTAMPILAN APLIKASI\n\nMenggunakan desain modern, minimalis, dan mudah dipahami dengan dashboard yang menampilkan status VPN, daftar aplikasi, pengaturan jaringan, serta tombol kontrol melayang.\n\nINFORMASI TEKNIS\n\n- Platform: Android.\n- Bahasa pemrograman: Kotlin.\n- UI: Jetpack Compose.\n- Minimum Android: Android 8.0.\n- Menggunakan Android VpnService.\n- Tidak memerlukan akses root.\n- Mode Local Firewall tidak membutuhkan server VPN eksternal.\n- Mode International VPN membutuhkan server atau integrasi resmi dari penyedia VPN.\n- Hanya menggunakan satu sistem VPN aktif agar tidak terjadi konflik antar-VPN.\n\nINFORMASI PENTING\n\nMiniGuard Floating tidak menyediakan server VPN internasional secara otomatis. Koneksi ke negara lain memerlukan server atau integrasi resmi dari penyedia VPN. Ketersediaan lokasi gratis, kuota, dan kecepatan bergantung pada masing-masing provider.\n\nMiniGuard Floating – Your Internet, Your Control.",
+    "icon": "covers\/miniguard-vpn.jpg",
+    "shots": [
+      "screenshots\/miniguard-vpn-1.jpg",
+      "screenshots\/miniguard-vpn-2.jpg",
+      "screenshots\/miniguard-vpn-3.jpg",
+      "screenshots\/miniguard-vpn-4.jpg",
+      "screenshots\/miniguard-vpn-5.jpg",
+      "screenshots\/miniguard-vpn-6.jpg"
+    ],
+    "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/miniguard-vpn-2-0-0.apk"
   }
 ]
