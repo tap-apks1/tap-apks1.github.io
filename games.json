@@ -313,5 +313,16 @@
     ],
     "download": "https:\/\/sfl.gl\/4Il9",
     "downloadOriginal": "https:\/\/sfl.gl\/4Il9"
+  },
+  {
+    "name": "HTML TO APK",
+    "cat": "tools",
+    "size": "47.65Mb",
+    "version": "1.0",
+    "desc": "Alat Conver Html ke apk offline maupun online",
+    "icon": "covers\/html-to-apk.jpg",
+    "shots": [],
+    "download": "https:\/\/sfl.gl\/rnHfM",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/html-to-apk-1-0.apk"
   }
 ]
