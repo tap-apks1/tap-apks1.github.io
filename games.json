@@ -722,5 +722,26 @@
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/treeline-downhill-offline.apk",
     "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/treeline-downhill-gameplay.mp4",
     "mode": "offline"
+  },
+  {
+    "name": "Storm Passage",
+    "cat": "Action, Adventured",
+    "size": "1,04M",
+    "version": "1.0",
+    "desc": "Storm Passage MOD APK (Offline)\n\nKendarai kapal nelayan merah menembus lautan badai dengan ombak raksasa realistis. Atur kecepatan dan arah pakai joystick, jaga kapal tetap tegak di tengah gelombang, temukan kejadian langka: paus, ubur-ubur, reruntuhan kuno, sampai rogue wave tiba-tiba.\n\nSudah diuji dan aman, lancar di HP kentang sampai spek dewa. Grafis 3D badai realistis, hujan, petir, dan salju.\n\nFitur MOD (Floating Mod Menu):\n• Speed Boost\n• Auto Cruise Full\n• No Impact \/ Anti Guncang\n• Encounters Hewan Langka\n• Petir\n\nFitur Game:\n• Setting grafik: preset, shadow, resolusi, partikel\n• Kontrol joystick sentuh, kamera zoom\n• Main offline, tanpa internet\n• Progres tersimpan otomatis\n\nUkuran: 1,2 MB\nVersi: 1.2\nButuh Android 8.0 ke atas",
+    "icon": "covers\/storm-passage.jpg",
+    "shots": [
+      "screenshots\/storm-passage-55e6230e.jpg",
+      "screenshots\/storm-passage-6135f15d.jpg",
+      "screenshots\/storm-passage-c4d85464.jpg",
+      "screenshots\/storm-passage-0e30c4b0.jpg",
+      "screenshots\/storm-passage-128ca2fe.jpg",
+      "screenshots\/storm-passage-cee2e1a9.jpg",
+      "screenshots\/storm-passage-0e7a9bd5.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/zEtB",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/storm-passage-fixed.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/storm-passage-gameplay.mp4",
+    "mode": "offline"
   }
 ]
