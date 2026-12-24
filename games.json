@@ -1860,5 +1860,34 @@
       "demo\/tb-simatupang\/index.html"
     ],
     "demoChunks": []
+  },
+  {
+    "name": "Rogue Sergeant",
+    "cat": "FPS, ACTION",
+    "size": "135,39M",
+    "version": "1.5",
+    "desc": "Rogue Sergeant: The Final Operation MOD APK (Offline)\n\nGame FPS militer kayak game PC yang di-port ke HP. Misi operasi terakhir, musuh bersenjata, map pegunungan malam, grafis realistis Unity. Kontrol sentuh premium buatan khusus: joystick gerak, geser layar buat kamera bebas, tombol TEMBAK, BIDIK, LOMPAT, RELOAD, LARI.\n\nFull offline, landscape, setting grafik Rendah\/Sedang\/Tinggi + shadow + FPS meter. HP kentang pakai Rendah, Poco F3 pakai Tinggi biar rata kanan.\n\nMOD MENU:\n- God Mode (invulnerable, health tidak berkurang)\n- Unlimited Ammo (magazine freeze, tidak ngurang, tidak reload)\n- Speed\n- Damage (Rapid Fire)\n- No Recoil\n\nUkuran: 136 MB\nVersi: 1.5\nMode: Offline\nKategori: Action",
+    "icon": "covers\/rogue-sergeant.jpg",
+    "shots": [
+      "screenshots\/rogue-sergeant-fd38bfeb.jpg",
+      "screenshots\/rogue-sergeant-d6cc40ac.jpg",
+      "screenshots\/rogue-sergeant-d1a3cc8d.jpg",
+      "screenshots\/rogue-sergeant-e00559cc.jpg",
+      "screenshots\/rogue-sergeant-99f20a39.jpg",
+      "screenshots\/rogue-sergeant-00b992be.jpg",
+      "screenshots\/rogue-sergeant-0eb7436c.jpg",
+      "screenshots\/rogue-sergeant-30c46fca.jpg",
+      "screenshots\/rogue-sergeant-73d19e99.jpg",
+      "screenshots\/rogue-sergeant-88957a35.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/L6Lqk",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Rogue-Sergeant-offline.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/rogue-sergeant-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Rogue_Sergeant.zip",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoFiles": [],
+    "demoChunks": []
   }
 ]
