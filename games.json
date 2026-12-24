@@ -101,7 +101,7 @@
     "download": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/screenshot-2026-07-31-07-53-22-66-93ae9b1949b7c4f60b7cce023ddc2877-jpg.apk",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/screenshot-2026-07-31-07-53-22-66-93ae9b1949b7c4f60b7cce023ddc2877-jpg.apk",
     "video": "",
-    "mode": "offline"
+    "mode": "online"
   },
   {
     "name": "Dialog Lock Studio",
@@ -117,9 +117,9 @@
       "screenshots\/dialog-lock-studio-4.jpg"
     ],
     "download": "https:\/\/sfl.gl\/wWimJE",
-    "downloadOriginal": "",
+    "downloadOriginal": "https:\/\/sfl.gl\/wWimJE",
     "video": "",
-    "mode": "offline"
+    "mode": "online"
   },
   {
     "name": "Mini Arcade",
@@ -156,9 +156,9 @@
       "screenshots\/venge-multiplayer-3.jpg"
     ],
     "download": "https:\/\/sfl.gl\/uplWKg",
-    "downloadOriginal": "",
+    "downloadOriginal": "https:\/\/sfl.gl\/uplWKg",
     "video": "",
-    "mode": "offline"
+    "mode": "online"
   },
   {
     "name": "Harekat 2 Online Version",
@@ -193,7 +193,7 @@
       "screenshots\/mt-power-drum-6.jpg"
     ],
     "download": "https:\/\/sfl.gl\/9rqq9B",
-    "downloadOriginal": "",
+    "downloadOriginal": "https:\/\/sfl.gl\/9rqq9B",
     "video": "",
     "mode": "offline"
   },
@@ -211,9 +211,9 @@
       "screenshots\/talkora-app-4.jpg"
     ],
     "download": "https:\/\/sfl.gl\/srq96ge",
-    "downloadOriginal": "",
+    "downloadOriginal": "https:\/\/sfl.gl\/srq96ge",
     "video": "",
-    "mode": "offline"
+    "mode": "online"
   },
   {
     "name": "Feather 3D Mobile",
@@ -352,7 +352,7 @@
     "download": "https:\/\/sfl.gl\/4Il9",
     "downloadOriginal": "https:\/\/sfl.gl\/4Il9",
     "video": "",
-    "mode": "offline"
+    "mode": "online"
   },
   {
     "name": "HTML TO APK",
@@ -402,7 +402,7 @@
     "download": "https:\/\/sfl.gl\/3pzTr",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/auto-lot-1-0-0.apk",
     "video": "",
-    "mode": "offline"
+    "mode": "online"
   },
   {
     "name": "Mandalika",
@@ -419,7 +419,7 @@
     "download": "https:\/\/sfl.gl\/BRZ57X",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/mandate-politik-1-0-0.apk",
     "video": "",
-    "mode": "offline"
+    "mode": "online"
   },
   {
     "name": "Plunder Tide",
@@ -742,6 +742,23 @@
     "download": "https:\/\/sfl.gl\/RUuVjPEt",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/storm-passage-1-1.apk",
     "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/storm-passage-gameplay.mp4",
+    "mode": "offline"
+  },
+  {
+    "name": "Cold Smoke",
+    "cat": "Action, Shooter",
+    "size": "9,59M",
+    "version": "1.0",
+    "desc": "Cold Smoke MOD APK (Offline)\n\nSnow bike first-person menuruni gunung salju 5,3 km. Helmet-cam dari stang, lewati 11 gate, hindari avalanche, masuk gua es, finish di desa malam. Grafis 3D salju realistis, rasanya kayak game konsol.\n\nSudah diuji dan aman, support semua device. Di HP biasa grafis menyesuaikan otomatis, di HP spek dewa rata kanan lancar.\n\nFitur MOD (Floating Mod Menu):\n• God \/ No Crash (tidak pernah jatuh)\n• Speed Boost\n• Unlimited Boost\n• Slow-Mo\n• Assist Ikuti Jalan\n• Tombol sentuh premium PNG, hanya muncul saat balapan\n\nFitur Game:\n• Track 5,3 km, 11 gate, time trial\n• Avalanche, gua es, desa malam\n• Kontrol sentuh analog halus\n• Main offline, tanpa internet\n• Rekor tersimpan otomatis\n\nUkuran: 9,6 MB\nVersi: 1.5\nButuh Android 8.0 ke atas",
+    "icon": "covers\/cold-smoke.jpg",
+    "shots": [
+      "screenshots\/cold-smoke-b3da900b.jpg",
+      "screenshots\/cold-smoke-c72d78cd.jpg",
+      "screenshots\/cold-smoke-5f85cae3.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/P80SVtP",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/cold-smoke-fixed.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/cold-smoke-gameplay.mp4",
     "mode": "offline"
   }
 ]
