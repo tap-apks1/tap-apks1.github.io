@@ -889,10 +889,12 @@
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/shuto-edenfall-null.apk",
     "video": "",
     "mode": "offline",
-    "demoUrl": "",
+    "demoUrl": "demo\/shuto-edenfall\/index.html",
     "demoSeconds": 30,
     "demoEnabled": true,
-    "demoFiles": [],
+    "demoFiles": [
+      "demo\/shuto-edenfall\/index.html"
+    ],
     "demoChunks": []
   },
   {
