@@ -1,0 +1,19 @@
+/* Saltline Offline Fonts — Edit or swap any .woff2 in ../fonts/ */
+@font-face {
+  font-family:'Big Shoulders Display';font-style:normal;font-weight:500 900;font-display:swap;src:url('../fonts/big_shoulders_display_500_900.woff2') format('woff2');
+}
+@font-face {
+  font-family:'Barlow Condensed';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/barlow_condensed_400.woff2') format('woff2');
+}
+@font-face {
+  font-family:'Barlow Condensed';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/barlow_condensed_500.woff2') format('woff2');
+}
+@font-face {
+  font-family:'Barlow Condensed';font-style:normal;font-weight:600;font-display:swap;src:url('../fonts/barlow_condensed_600.woff2') format('woff2');
+}
+@font-face {
+  font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url('../fonts/ibm_plex_mono_400.woff2') format('woff2');
+}
+@font-face {
+  font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url('../fonts/ibm_plex_mono_500.woff2') format('woff2');
+}

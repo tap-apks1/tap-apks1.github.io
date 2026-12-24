@@ -1889,5 +1889,51 @@
     "demoEnabled": true,
     "demoFiles": [],
     "demoChunks": []
+  },
+  {
+    "name": "SALTLINE",
+    "cat": "fps, shooter",
+    "size": "1,13M",
+    "version": "1.0.0",
+    "desc": "Saltline MOD APK (Offline)\n\nFPS realistis kayak game PC, pelabuhan kontainer gelap habis hujan. Misi potong 3 relay uplink, musuh drone dan robot Hounds, senjata PAC-9 Longshore. Grafisnya gila buat ukuran game browser, cuma 678 KB.\n\nFull offline, landscape fullscreen, kontrol sentuh premium: joystick gerak, kamera bebas, FIRE, AIM, JUMP, RELOAD, SWAP. Setting grafik Ultra Rendah\/Rendah\/Sedang\/Tinggi, HP kentang pakai Ultra, Poco F3 rata kanan.\n\nMOD MENU:\n- God Mode\n- Unlimited Ammo\n- Speed\n- Damage x5\n\nUkuran: 678 KB\nVersi: 1.2\nMode: Offline\nKategori: Action",
+    "icon": "covers\/saltline.jpg",
+    "shots": [
+      "screenshots\/saltline-ec7542a8.jpg",
+      "screenshots\/saltline-cf014089.jpg",
+      "screenshots\/saltline-946a9ff3.jpg",
+      "screenshots\/saltline-1bce0498.jpg",
+      "screenshots\/saltline-86f14711.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/kRClt7EF",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/saltline-1-0-0.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/saltline-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/saltline\/index.html",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoFiles": [
+      "demo\/saltline\/index.html",
+      "demo\/saltline\/css\/fonts.css",
+      "demo\/saltline\/css\/mod_menu.css",
+      "demo\/saltline\/css\/saltline.css",
+      "demo\/saltline\/data\/bullets_fx.json",
+      "demo\/saltline\/data\/enemies.json",
+      "demo\/saltline\/data\/explosives.json",
+      "demo\/saltline\/data\/graphics_audio.json",
+      "demo\/saltline\/data\/player_physics.json",
+      "demo\/saltline\/data\/weapons_ammo.json",
+      "demo\/saltline\/fonts\/barlow_condensed_400.woff2",
+      "demo\/saltline\/fonts\/barlow_condensed_500.woff2",
+      "demo\/saltline\/fonts\/barlow_condensed_600.woff2",
+      "demo\/saltline\/fonts\/big_shoulders_display_500_900.woff2",
+      "demo\/saltline\/fonts\/ibm_plex_mono_400.woff2",
+      "demo\/saltline\/fonts\/ibm_plex_mono_500.woff2",
+      "demo\/saltline\/img\/mod_icon.png",
+      "demo\/saltline\/js\/custom_mods.js",
+      "demo\/saltline\/js\/mod_menu.js",
+      "demo\/saltline\/js\/saltline_game.js",
+      "demo\/saltline\/js\/three_engine.js"
+    ],
+    "demoChunks": []
   }
 ]

@@ -1,0 +1,160 @@
+{
+  "_note": "Edit Gull & Hound stats, AI perception, pools, and difficulty presets (standard/hard/brutal).",
+  "ai": {
+    "sightRange": 45,
+    "sightCone": 200,
+    "loseSight": 4,
+    "searchTime": 8,
+    "hearRadius": 45,
+    "maxTokens": 2,
+    "maxTokensCrowd": 3,
+    "tokenGap": 1.25,
+    "exposureUp": 0.1,
+    "exposureDown": 0.45,
+    "poolGulls": 10,
+    "poolHounds": 8,
+    "maxWrecks": 5,
+    "maxBolts": 32
+  },
+  "gull": {
+    "hp": 45,
+    "boltDamage": 7,
+    "boltSpeed": 70,
+    "burst": 3,
+    "burstGap": 0.12,
+    "telegraph": 0.55,
+    "cooldown": [
+      1.9,
+      3.3
+    ],
+    "rangeMin": 12,
+    "rangeMax": 25,
+    "altMin": 4,
+    "altMax": 8,
+    "maxSpeed": 8,
+    "patrolSpeed": 3,
+    "accel": 11,
+    "spreadFar": 0.065,
+    "spreadNear": 0.018,
+    "fireRange": 42,
+    "explodeRadius": 3,
+    "explodeDamage": 30
+  },
+  "hound": {
+    "hp": 140,
+    "shotDamage": 5,
+    "burst": 4,
+    "burstGap": 0.11,
+    "telegraph": 0.5,
+    "cooldown": [
+      1.8,
+      3.0
+    ],
+    "runSpeed": 4.5,
+    "stalkSpeed": 2.0,
+    "patrolSpeed": 1.5,
+    "accel": 7,
+    "turnRate": 2.5,
+    "rangeMin": 8,
+    "rangeMax": 18,
+    "spreadFar": 0.12,
+    "spreadNear": 0.045,
+    "lungeRange": 3,
+    "lungeDamage": 15,
+    "lungeCooldown": 3.5,
+    "lungeSpeed": 9.5,
+    "replan": 0.6,
+    "smokeBelow": 0.4
+  },
+  "difficultyOverrides": {
+    "standard": {
+      "label": "Standard"
+    },
+    "hard": {
+      "label": "Hard",
+      "gull": {
+        "hp": 55,
+        "boltDamage": 10,
+        "telegraph": 0.46,
+        "cooldown": [
+          1.4,
+          2.5
+        ],
+        "spreadFar": 0.052,
+        "spreadNear": 0.016
+      },
+      "hound": {
+        "hp": 170,
+        "shotDamage": 8,
+        "burst": 5,
+        "cooldown": [
+          1.4,
+          2.4
+        ],
+        "spreadFar": 0.095,
+        "spreadNear": 0.038,
+        "lungeDamage": 22,
+        "runSpeed": 5.0
+      },
+      "ai": {
+        "maxTokens": 3,
+        "maxTokensCrowd": 4,
+        "tokenGap": 0.85,
+        "exposureUp": 0.14
+      },
+      "player": {
+        "regenDelay": 5.5,
+        "regenRate": 16
+      }
+    },
+    "brutal": {
+      "label": "Brutal",
+      "gull": {
+        "hp": 60,
+        "boltDamage": 13,
+        "telegraph": 0.38,
+        "cooldown": [
+          1.0,
+          1.9
+        ],
+        "spreadFar": 0.042,
+        "spreadNear": 0.014
+      },
+      "hound": {
+        "hp": 200,
+        "shotDamage": 10,
+        "burst": 6,
+        "cooldown": [
+          1.0,
+          1.9
+        ],
+        "spreadFar": 0.08,
+        "spreadNear": 0.032,
+        "lungeDamage": 30,
+        "runSpeed": 5.4
+      },
+      "ai": {
+        "maxTokens": 4,
+        "maxTokensCrowd": 5,
+        "tokenGap": 0.6,
+        "exposureUp": 0.18
+      },
+      "player": {
+        "regenDelay": 7.0,
+        "regenRate": 10
+      }
+    }
+  },
+  "holdoutScaling": {
+    "firstDelay": 3.5,
+    "breather": 9,
+    "resupply": 90,
+    "reserveCap": 240,
+    "heal": 35,
+    "waveBonus": 500,
+    "killScore": {
+      "gull": 100,
+      "hound": 250
+    }
+  }
+}

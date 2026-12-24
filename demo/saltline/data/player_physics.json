@@ -1,0 +1,33 @@
+{
+  "_note": "Edit player speeds, jump height, gravity, FOV, health regen, and optional godMode.",
+  "godMode": false,
+  "dimensions": {
+    "eye": 1.68,
+    "crouchEye": 1.05,
+    "radius": 0.32,
+    "height": 1.8,
+    "fov": 74,
+    "viewFov": 54
+  },
+  "movement": {
+    "walk": 3.8,
+    "sprint": 6.4,
+    "crouch": 1.9,
+    "ads": 2.4,
+    "accelGround": 34,
+    "decelGround": 26,
+    "accelAir": 9,
+    "gravity": 21,
+    "jumpApex": 1.0,
+    "coyote": 0.12,
+    "jumpBuffer": 0.13,
+    "regenDelay": 4.0,
+    "regenRate": 25,
+    "fovSprint": 6,
+    "fovAds": 52,
+    "adsLook": 0.6,
+    "recoilKeep": 0.35,
+    "recoilApply": 34,
+    "recoilRecover": 6.5
+  }
+}

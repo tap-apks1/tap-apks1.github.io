@@ -1,0 +1,19 @@
+{
+  "_note": "Edit barrel & gas cylinder HP, fuse time, explosion radius, and damage.",
+  "barrel": {
+    "hp": 50,
+    "fuse": 1.6,
+    "size": 1.9,
+    "radius": 6.5,
+    "damage": 170,
+    "chain": 5.2
+  },
+  "gas_cylinders": {
+    "hp": 70,
+    "fuse": 1.1,
+    "size": 2.3,
+    "radius": 7.5,
+    "damage": 210,
+    "chain": 6.0
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "_note": "Edit bullet tracer colors, speeds, widths, shell ejection, muzzle flash, and impact sparks.",
+  "playerTracer": {
+    "color": "#ffcc75",
+    "speed": 260,
+    "width": 0.024,
+    "intensity": 16,
+    "smokeTrail": true
+  },
+  "enemyHoundTracer": {
+    "color": "#ffbb50",
+    "speed": 260,
+    "width": 0.035,
+    "intensity": 16
+  },
+  "muzzleFlash": {
+    "color": "#ffad52",
+    "lightColor": "#ffb140",
+    "lightDistance": 9,
+    "duration": 0.05
+  },
+  "shellCasing": {
+    "enabled": true,
+    "rightSpeed": 2.0,
+    "upSpeed": 1.2,
+    "forwardSpeed": 0.5
+  },
+  "impactSparks": {
+    "count": 12
+  }
+}
