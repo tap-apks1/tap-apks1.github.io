@@ -839,7 +839,7 @@
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/treeline-downhill-offline.apk",
     "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/treeline-downhill-gameplay.mp4",
     "mode": "offline",
-    "demoUrl": "",
+    "demoUrl": "demo\/treeline-downhill\/index.html",
     "demoSeconds": 30,
     "demoEnabled": true
   },
