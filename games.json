@@ -1829,5 +1829,36 @@
       "demo\/nyelip-tb-simatupang\/aset\/s\/truk-iklan.webp"
     ],
     "demoChunks": []
+  },
+  {
+    "name": "TB Simatupang",
+    "cat": "Racing, Simulasi",
+    "size": "517,65K",
+    "version": "1.0-fixed",
+    "desc": "NYELIP! TB Simatupang MOD APK (Online)\n\nNyelip di kemacetan TB Simatupang naik motor, salip ojol, kurir, boncengan, sampai pemotor bawa galon dan gas melon. Game ini dibuat dengan bantuan AI Studio, visualnya di-remake 3D bervolume pakai tekstur asli: pohon, gedung, pejalan kaki, dan pemotor lain nggak lagi papan kotak datar.\n\nMode online, portrait, tombol REM\/KLAKSON bawaan. Ada preset grafik Rendah\/Sedang\/Tinggi, sesuaikan sama HP kamu. Butuh koneksi internet buat main.\n\nMOD MENU:\n- Poin Besar 999.999\n- Waktu Tanpa Penalti\n- No Crash Penalty\n\nUkuran: 52 MB\nVersi: 1.5\nMode: Online",
+    "icon": "covers\/tb-simatupang.jpg",
+    "shots": [
+      "screenshots\/tb-simatupang-0ad3ca68.jpg",
+      "screenshots\/tb-simatupang-206f322a.jpg",
+      "screenshots\/tb-simatupang-7cd63770.jpg",
+      "screenshots\/tb-simatupang-d3b49876.jpg",
+      "screenshots\/tb-simatupang-3c785f20.jpg",
+      "screenshots\/tb-simatupang-8bce87c6.jpg",
+      "screenshots\/tb-simatupang-f6247899.jpg",
+      "screenshots\/tb-simatupang-ed775ae2.jpg",
+      "screenshots\/tb-simatupang-9513b71d.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/pELJNg",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/tb-simatupang-fixed.apk",
+    "video": "",
+    "mode": "online",
+    "demoUrl": "demo\/tb-simatupang\/index.html",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoFiles": [
+      "demo\/tb-simatupang\/game.js",
+      "demo\/tb-simatupang\/index.html"
+    ],
+    "demoChunks": []
   }
 ]
