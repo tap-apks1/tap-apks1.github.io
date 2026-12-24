@@ -410,7 +410,7 @@
     ],
     "download": "https:\/\/sfl.gl\/hF5m1W",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/plunder-tide-offline.apk",
-    "video": ""
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/plunder-tide-gameplay.mp4"
   },
   {
     "name": "Ocean Survivor",
@@ -602,5 +602,44 @@
     "download": "https:\/\/sfl.gl\/zBrKo11",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/retro-strike-offline.apk",
     "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/retro-strike-gameplay.mp4"
+  },
+  {
+    "name": "Pegasus",
+    "cat": "Action, Horor",
+    "size": "598,78K",
+    "version": "1.0",
+    "desc": "Pegasus MOD APK (Offline)\n\nGame FPS action melawan gelombang robot. Kamu prajurit terakhir di arena futuristik, hadapi wave demi wave robot tempur di 13 map berbeda, upgrade senjata, dan bertahan sampai wave terakhir.\n\nFitur MOD (Floating Mod Menu):\n• God Mode (HP tidak berkurang)\n• Unlimited Ammo\n• Unlimited Money 999.999\n• Speed Boost\n• Damage x10\n\nFitur Game:\n• FPS first-person shooter\n• 13 map arena berbeda\n• Gelombang robot makin kuat tiap wave\n• Kontrol sentuh bawaan\n• Main offline, tanpa internet\n• Progres tersimpan otomatis\n\nUkuran: 0,6 MB\nVersi: 1.0\nButuh Android 8.0 ke atas",
+    "icon": "covers\/pegasus.jpg",
+    "shots": [
+      "screenshots\/pegasus-1.jpg",
+      "screenshots\/pegasus-2.jpg",
+      "screenshots\/pegasus-3.jpg",
+      "screenshots\/pegasus-4.jpg",
+      "screenshots\/pegasus-5.jpg",
+      "screenshots\/pegasus-6.jpg",
+      "screenshots\/pegasus-7.jpg",
+      "screenshots\/pegasus-8.jpg",
+      "screenshots\/pegasus-9.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/yjgIgt",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/pegasus-offline.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/pegasus-gameplay.mp4"
+  },
+  {
+    "name": "CRIME CITY",
+    "cat": "Open World",
+    "size": "353,08K",
+    "version": "1.0",
+    "desc": "Crime City MOD APK (Offline)\n\nGame action open world bergaya GTA di kota malam. Kamu jalan kaki bebas keliling kota, naik mobil & motor, masuk gedung, dan jalanin misi cerita dari Vinnie dan kawan-kawan. Minimap, dialog, dan cutscene lengkap.\n\nFitur MOD (Floating Mod Menu):\n• Unlimited Money $999.999\n• Speed Boost 2,2x (jalan + kendaraan)\n• God \/ No Wanted (polisi berhenti mengejar)\n• Teleport ke Misi\n• Selesaikan Misi\n\nFitur Game:\n• Open world kota malam, bebas menjelajah\n• Misi cerita + dialog + cutscene\n• Naik mobil & motor, masuk gedung\n• Kontrol sentuh: joystick, geser kamera, tombol E, GAS\/REM, LARI, SKIP\n• Bahasa misi Portugis\n• Main offline, tanpa internet\n• Progres tersimpan otomatis\n\nUkuran: 354 KB\nVersi: 1.0\nButuh Android 8.0 ke atas",
+    "icon": "covers\/crime-city.jpg",
+    "shots": [
+      "screenshots\/crime-city-1.jpg",
+      "screenshots\/crime-city-2.jpg",
+      "screenshots\/crime-city-3.jpg",
+      "screenshots\/crime-city-4.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/Mc6mrd",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/crime-city-offline.apk",
+    "video": ""
   }
 ]
