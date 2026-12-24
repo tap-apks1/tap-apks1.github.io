@@ -883,7 +883,7 @@
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/cold-smoke-fixed.apk",
     "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/cold-smoke-gameplay.mp4",
     "mode": "offline",
-    "demoUrl": "",
+    "demoUrl": "demo\/cold-smoke\/index.html",
     "demoSeconds": 30,
     "demoEnabled": true
   }
