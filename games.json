@@ -641,5 +641,24 @@
     "download": "https:\/\/sfl.gl\/Mc6mrd",
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/crime-city-offline.apk",
     "video": ""
+  },
+  {
+    "name": "WarEast Warfare",
+    "cat": "FPS, SHOOTER, ONLINE",
+    "size": "1,30G",
+    "version": "5.1.595",
+    "desc": "WarEast Warfare (Online)\n\nGame tactical shooter militer modern di Android. Perang garis depan skala besar: parit, desa hancur, drone FPV, dan kendaraan lapis baja. Bukan shooter arcade, mainnya taktis bareng squad, pindah cover ke cover, satu tembakan bisa fatal.\n\nFitur Game:\n• PvP online, operasi squad bareng tim\n• Map parit & kota hancur skala besar\n• Drone FPV buat intai & serang\n• Kendaraan: M113, Humvee, BTR-80, GAZ Tigr\n• Senjata modern: AK-74, AKM, M4A1, HK416, SVD, PKM, RPG-7\n• Kustomisasi senjata\n• Grafis realistis, HUD minimal\n• Masih Alpha, fitur terus ditambah\n\nCatatan: game online, butuh internet. Belum rilis resmi di Play Store.\n\nButuh Android 8.0 ke atas",
+    "icon": "covers\/wareast-warfare.jpg",
+    "shots": [
+      "screenshots\/wareast-warfare-1.jpg",
+      "screenshots\/wareast-warfare-2.jpg",
+      "screenshots\/wareast-warfare-3.jpg",
+      "screenshots\/wareast-warfare-4.jpg",
+      "screenshots\/wareast-warfare-5.jpg",
+      "screenshots\/wareast-warfare-6.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/qhAq",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/WarEast-Warfare-v5.1.595-97920.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/wareast-warfare-gameplay.mp4"
   }
 ]
