@@ -144,7 +144,7 @@ function videoHtml(g){const v=String(g.video||'').trim();if(!v)return '';
  return '<div class="sec">🎬 Video Gameplay</div><div class="vidwrap">'+player+'</div>'}
 
 function demoSecs(g){const n=parseInt(g.demoSeconds,10);return isNaN(n)?30:Math.min(60,Math.max(10,n))}
-function demoOn(g){return !!(g.demoUrl&&String(g.demoUrl).trim()&&g.demoEnabled!==false&&g.demoEnabled!=='false')}
+function demoOn(g){const u=String(g.demoUrl||'').trim();return !!(u&&!/\.(apk|zip|rar|7z|bin|exe|mp4|ts)([?#]|$)/i.test(u)&&g.demoEnabled!==false&&g.demoEnabled!=='false')}
 function demoUsed(g){try{return !!localStorage.getItem('yakugames-demo-used-'+slug(g))}catch(e){return false}}
 function markDemoUsed(g){try{localStorage.setItem('yakugames-demo-used-'+slug(g),String(Date.now()))}catch(e){}}
 function demoHtml(g){if(!demoOn(g))return '';
@@ -218,6 +218,10 @@ async function downloadDemo(g){
  const files=((g.demoFiles&&g.demoFiles.length)?g.demoFiles:[g.demoUrl]).filter(Boolean);
  const demoChunks=(g.demoChunks&&g.demoChunks.length)?g.demoChunks:[];const partBlobs={};
  const mainUrl=new URL(g.demoUrl,location.href).href;
+ const du=String(g.demoUrl||'').split(/[?#]/)[0].toLowerCase();
+ if(/\.(apk|zip|rar|7z|bin|exe|mp4|ts)$/.test(du)){demoDlError('Asset demo salah: link demo menunjuk file download, bukan game HTML. Upload ulang asset demo berupa HTML atau ZIP berisi index.html di aplikasi admin.');return}
+ // Main langsung di iframe: asset dimuat game saat dibutuhkan, TIDAK preload/download semua file demo dulu.
+ if(!(g.demoChunks&&g.demoChunks.length)){startDemoFrame(g,mainUrl);return}
  if(demoCache[mainUrl]){demoDlUi(100,1,1,files.length,files.length,'Dari cache, langsung main');startDemoFrame(g,demoCache[mainUrl]);return}
  demoAbort=('AbortController' in window)?new AbortController():null;
  const signal=demoAbort?demoAbort.signal:undefined;
