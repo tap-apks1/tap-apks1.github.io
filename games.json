@@ -2060,5 +2060,33 @@
       "demo\/godslayer-arena\/models\/weapons\/viper_smg.glb"
     ],
     "demoChunks": []
+  },
+  {
+    "name": "Grapple Gunner",
+    "cat": "Action, Fps,",
+    "size": "25,12M",
+    "version": "1.0",
+    "desc": "",
+    "icon": "covers\/grapple-gunner.jpg",
+    "shots": [
+      "screenshots\/grapple-gunner-5e946221.jpg",
+      "screenshots\/grapple-gunner-6590f05c.jpg",
+      "screenshots\/grapple-gunner-d4cb9289.jpg",
+      "screenshots\/grapple-gunner-3464b5e2.jpg",
+      "screenshots\/grapple-gunner-27419ff6.jpg",
+      "screenshots\/grapple-gunner-bcccd032.jpg",
+      "screenshots\/grapple-gunner-c1af8b60.jpg",
+      "screenshots\/grapple-gunner-d4117312.jpg",
+      "screenshots\/grapple-gunner-4a590e5f.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/nEL8PNXt",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/grapple-gunner-offline.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/grapple-gunner-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/grapple_gunner.zip",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoFiles": [],
+    "demoChunks": []
   }
 ]
