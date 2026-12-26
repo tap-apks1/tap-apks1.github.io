@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="tesana-build" content="a5bf051f4c36">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting there</title>
+<link rel="icon" href="data:,">
+<style>.tesana-overlay{display:none!important}</style>
+<script type="application/json" id="tesana-meta">{"title":"Getting there","isMobile":false,"orientation":"landscape","disableWatermark":true,"watermarkUrl":null,"logoUrl":"","posterUrl":"","gameType":"3d","target":"web","playSdkVersion":"1.6.0","playSdkMajor":"v1"}</script>
+<script src="./tesana-shell.js"></script>
+<script src="/sdk/v1/tesana-play.js"></script>
+<script>window.Tesana||document.write('<scr'+'ipt src="./tesana-play.js"><\/scr'+'ipt>')</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0d12; overflow: hidden; }
+  body { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; color: #fff; -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+  #c { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  .ui { position: fixed; pointer-events: none; text-shadow: 0 1px 14px rgba(10, 16, 30, .55), 0 0 2px rgba(10, 16, 30, .4); }
+  #title { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; transition: opacity 2.2s ease; padding: 0 16px 26vh; box-sizing: border-box; }
+  #title h1 { font-weight: 400; font-size: clamp(30px, 8.5vw, 124px); letter-spacing: .16em; margin: 0 0 0 .16em; text-transform: uppercase; }
+  #title p { font-style: italic; font-size: clamp(15px, 1.9vw, 26px); margin: .7em 0 0; opacity: .92; letter-spacing: .04em; }
+  #title .go { margin-top: 3.2em; font-style: normal; font-size: clamp(11px, 1.05vw, 15px); letter-spacing: .34em; text-transform: uppercase; opacity: .85; animation: pulse 2.6s ease-in-out infinite; }
+  #title .rule { width: min(260px, 40vw); height: 1px; background: rgba(255, 255, 255, .7); margin-top: 1.4em; }
+  @keyframes pulse { 50% { opacity: .62; } }
+  #title { text-shadow: 0 2px 18px rgba(0,0,0,.45), 0 1px 3px rgba(0,0,0,.5); }
+  #title .go { font-size: clamp(12px, 1.15vw, 16px); }
+  #card { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; transition: opacity 1.1s ease; padding-bottom: 24vh; box-sizing: border-box; }
+  #card .num { font-size: clamp(12px, 1.1vw, 16px); letter-spacing: .5em; margin-left: .5em; opacity: .85; }
+  #card .name { font-size: clamp(26px, 5vw, 76px); max-width: 92vw; padding: 0 12px; box-sizing: border-box; letter-spacing: .14em; margin: .25em 0 0 .14em; text-transform: uppercase; }
+  #card .sub { font-style: italic; font-size: clamp(14px, 1.6vw, 22px); margin-top: .5em; opacity: .9; }
+  #story { left: 0; right: 0; margin: 0 auto; bottom: 8.5%; width: fit-content; max-width: min(880px, 86vw); box-sizing: border-box; text-align: center; font-style: italic; font-size: clamp(18px, 2.2vw, 31px); line-height: 1.4; opacity: 0; transition: opacity 1.4s ease; text-wrap: balance;  padding: .5em 1.4em .55em; border-radius: 1.4em; background: radial-gradient(closest-side, rgba(10,9,16,.34) 0%, rgba(10,9,16,.18) 52%, rgba(10,9,16,0) 100%); text-shadow: 0 1px 3px rgba(0,0,0,.85), 0 0 14px rgba(0,0,0,.55), 0 0 30px rgba(0,0,0,.35); }
+  #hint { left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 92vw; box-sizing: border-box; bottom: 3.2%; font-size: clamp(14px, 1.15vw, 17px); letter-spacing: .22em; text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 0 12px rgba(0,0,0,.4); text-transform: uppercase; opacity: 0; transition: opacity 1.2s ease; white-space: nowrap; padding: .5em 1.3em .45em 1.5em; border-radius: 999px; background: rgba(14,12,20,.5); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+  body.seated #story { bottom: auto; top: 13%; background: radial-gradient(closest-side, rgba(10,9,16,.28) 0%, rgba(10,9,16,.14) 55%, rgba(10,9,16,0) 100%); }
+  body.lavcap #story { background: radial-gradient(closest-side, rgba(10,9,16,.5) 0%, rgba(10,9,16,.32) 58%, rgba(10,9,16,0) 100%); }
+  body.capshade #story { background: radial-gradient(closest-side, rgba(10,9,16,.6) 0%, rgba(10,9,16,.4) 58%, rgba(10,9,16,0) 100%); }
+  /* (rio, l28_rio.js) its captions at the top on a soft dark backing, over bright sky */
+  body.riocap #story { background: radial-gradient(closest-side, rgba(10,9,16,.55) 0%, rgba(10,9,16,.36) 58%, rgba(10,9,16,0) 100%); }
+  body.ckprompt #reach { background: rgba(8,6,10,.9) !important; box-shadow: 0 0 0 1px rgba(255,236,200,.18); }
+  #end { background: radial-gradient(ellipse 60% 48% at 50% 50%, rgba(8,8,14,.55) 0%, rgba(8,8,14,.28) 55%, rgba(8,8,14,0) 100%); text-shadow: 0 1px 3px rgba(0,0,0,.7), 0 0 18px rgba(0,0,0,.45); }
+  #title .sub, #title .go { text-shadow: 0 1px 3px rgba(0,0,0,.8), 0 0 16px rgba(0,0,0,.6); }
+  #title { background: radial-gradient(ellipse 58% 44% at 50% 50%, rgba(8,8,14,.5) 0%, rgba(8,8,14,.25) 58%, rgba(8,8,14,0) 100%); }
+  #title .go { font-size: clamp(13px, 1.2vw, 16px); } #title .sub { font-size: max(15px, 1em); }
+  @media (max-height: 520px) { #title h1 { font-size: min(8.5vw, 17vh); } }
+  #dots { left: 50%; top: 3%; transform: translateX(-50%); display: flex; gap: 12px; opacity: 0; transition: opacity 1.5s ease; }
+  #mute, #dots { text-shadow: 0 1px 3px rgba(0,0,0,.65), 0 0 10px rgba(0,0,0,.35); filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
+  #dots i { width: 6px; height: 6px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .8); box-sizing: border-box; transition: background .8s; }
+  #dots i.on { background: #fff; }
+  @media (max-width: 640px) { #dots { top: calc(3% + 34px); gap: min(8px, 1.4vw); } #dots i { width: 5px; height: 5px; } #hint { white-space: normal; max-width: 90vw; box-sizing: border-box; text-align: center; border-radius: 1.2em; letter-spacing: .16em; line-height: 1.6; text-wrap: balance; } #story { bottom: 12%; } }
+  #mute { position: fixed; right: 16px; top: 12px; pointer-events: auto; background: none; border: 0; color: #fff; font: inherit; font-size: 13px; letter-spacing: .24em; text-transform: uppercase; opacity: .6; cursor: pointer; padding: 8px; text-shadow: 0 1px 10px rgba(10, 16, 30, .6); }
+  #mute:hover { opacity: 1; }
+  #end { inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; transition: opacity 3s ease; }
+  #end .name { font-size: clamp(30px, 5vw, 76px); letter-spacing: .16em; margin-left: .16em; text-transform: uppercase; }
+  #end p { font-style: italic; font-size: clamp(14px, 1.6vw, 22px); margin: .8em 0 0; opacity: .9; }
+  #end .go { margin-top: 3em; font-style: normal; font-size: clamp(12px, 1.1vw, 15px); letter-spacing: .34em; text-transform: uppercase; opacity: .92; }
+  /* the chapter card's painting: it comes up over the scene while the next chapter loads, then dissolves into it */
+  #cardart { position: fixed; inset: 0; opacity: 0; pointer-events: none; will-change: opacity; overflow: hidden; background: #0b0d12; transition: opacity 1s ease; }
+  #cardart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  #cardart::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+  #cardart.dark::after { background: radial-gradient(ellipse 62% 30% at 50% 37%, rgba(10,8,14,.5) 0%, rgba(10,8,14,.3) 52%, rgba(10,8,14,0) 100%); }
+  #cardart.light::after { background: radial-gradient(ellipse 62% 30% at 50% 37%, rgba(255,246,228,.62) 0%, rgba(255,246,228,.36) 52%, rgba(255,246,228,0) 100%); }
+  #cardart.title::after { background: none; }
+  /* chapter menu (Esc), mainly for playtesting */
+  #menu { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(8, 9, 14, .62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); z-index: 20; padding: 16px; box-sizing: border-box; }
+  #menu.on { display: flex; }
+  #menu .mbox { width: min(440px, 100%); max-height: 100%; overflow-y: auto; background: rgba(18, 17, 26, .86); border: 1px solid rgba(255, 240, 215, .16); border-radius: 14px; padding: 18px 14px 14px; box-shadow: 0 18px 60px rgba(0, 0, 0, .5); box-sizing: border-box; }
+  #menu .mt { text-align: center; letter-spacing: .32em; text-transform: uppercase; font-size: 13px; opacity: .7; margin-bottom: 10px; }
+  #menu .mh { text-align: center; font-size: 12px; letter-spacing: .12em; opacity: .5; margin-top: 10px; }
+  #menu button { display: flex; align-items: baseline; gap: 12px; width: 100%; padding: 9px 12px; margin: 2px 0; border: 0; border-radius: 9px; background: transparent; color: #fff6e8; font: inherit; text-align: left; cursor: pointer; }
+  #menu button .n { width: 2.6em; flex: none; text-align: right; opacity: .55; font-size: 13px; letter-spacing: .08em; }
+  #menu button .t { font-size: 17px; }
+  #menu button .s { margin-left: auto; font-size: 12px; font-style: italic; opacity: .55; white-space: nowrap; }
+  #menu button.sel { background: rgba(255, 214, 150, .16); }
+  #menu button.cur .t::after { content: " ·"; opacity: .6; }
+  @media (max-width: 420px) { #menu button .s { display: none; } }
+  /* (X1c lead) the hint on its own layer: no square, text-less box for a frame while its opacity starts to rise */
+  #hint { will-change: opacity; isolation: isolate; }
+</style>
+</head>
+<body>
+<!-- TES-7942: Tesana's player counts the game as started once its largest canvas shows a picture. The title painting is an <img>, so it
+     didn't count: this canvas (1 px larger than the page, never seen: opacity 0) gets a copy of the painting once it is up (game/main.js
+     bootFrame), and goes when the game's own canvas starts drawing. -->
+<canvas id="gt-boot-frame" aria-hidden="true" style="position:fixed;left:-1px;top:-1px;width:calc(100% + 2px);height:calc(100% + 2px);opacity:0;pointer-events:none"></canvas>
+<canvas id="c"></canvas>
+<div id="cardart"></div>
+<div id="title" class="ui"><h1>Getting there</h1><div class="rule"></div><p>a short walk with a good dog</p><p class="go" id="go">painting the first morning</p></div>
+<div id="card" class="ui"><div class="num"></div><div class="name"></div><div class="sub"></div></div>
+<div id="story" class="ui"></div>
+<div id="hint" class="ui"></div>
+<div id="dots" class="ui"><i></i><i></i><i></i><i></i><i></i></div>
+<div id="menu"><div class="mbox"><div class="mt">Chapters</div><div id="mlist"></div><div class="mh">↑ ↓ choose · enter go · esc close</div></div></div>
+<div id="end" class="ui"><div class="name">Getting there</div><p>Thank you for walking with us.</p><p class="go">press R to walk it again</p></div>
+<button id="mute">sound on</button>
+<script>
+  // if a game file fails to arrive (flaky local server), reload once instead of sitting on the title forever
+  window.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'SCRIPT') { try { if (!sessionStorage.getItem('lrRetry')) { sessionStorage.setItem('lrRetry', '1'); location.reload(); } } catch (x) {} } }, true);
+  window.addEventListener('load', function () { setTimeout(function () { try { sessionStorage.removeItem('lrRetry'); } catch (x) {} }, 20000); });
+</script>
+<script type="module" src="game/main.js"></script>
+</body>
+</html>
