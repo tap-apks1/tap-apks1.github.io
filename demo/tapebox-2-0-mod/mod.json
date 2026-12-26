@@ -1,0 +1,9 @@
+{
+  "godMode": false,
+  "unlimitedAmmo": false,
+  "ammo": 999,
+  "reserve": 999,
+  "noReload": true,
+  "money": false,
+  "speed": false
+}
