@@ -1,0 +1,8 @@
+{
+  "presets": {
+    "ultra_low": { "label": "KENTANG", "scale": 0.58, "maxDpr": 1.0, "msaa": 0, "shadow": 0, "refl": 0, "reflEvery": 99, "bloom": 0, "impSize": 192 },
+    "low":       { "label": "LOW",     "scale": 0.72, "maxDpr": 1.0, "msaa": 0, "shadow": 512, "refl": 0.25, "reflEvery": 3, "bloom": 2, "impSize": 256 },
+    "medium":    { "label": "MEDIUM",  "scale": 0.85, "maxDpr": 1.25, "msaa": 0, "shadow": 1024, "refl": 0.35, "reflEvery": 2, "bloom": 3, "impSize": 320 },
+    "high":      { "label": "HIGH",    "scale": 1.0,  "maxDpr": 1.5, "msaa": 0, "shadow": 2048, "refl": 0.5, "reflEvery": 1, "bloom": 6, "impSize": 384 }
+  }
+}

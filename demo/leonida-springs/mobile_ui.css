@@ -1,0 +1,680 @@
+/* Leonida Springs — Premium Mobile Glass UI, Cinematic Drone Cam & Nexora Branding */
+
+#ls-topbar {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ls-pill {
+  height: 32px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(127, 227, 200, 0.36);
+  background: linear-gradient(180deg, rgba(16, 40, 34, 0.80), rgba(7, 20, 17, 0.84));
+  color: #e4fdf6;
+  font: 700 10px/1 system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.ls-pill svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+  flex-shrink: 0;
+  color: #7fe3c8;
+}
+.ls-pill.on {
+  border-color: #fcd34d;
+  background: linear-gradient(180deg, rgba(120, 78, 12, 0.84), rgba(52, 34, 6, 0.88));
+  color: #fef3c7;
+  box-shadow: 0 4px 18px rgba(251, 191, 36, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.ls-pill.on svg { color: #fcd34d; }
+.ls-pill:active { transform: scale(0.94); }
+
+/* Floating Restore-HUD eye button (only visible when HUD is hidden) */
+#ls-eye-restore {
+  position: fixed;
+  top: 10px;
+  right: 12px;
+  z-index: 10001;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(8, 18, 15, 0.38);
+  color: rgba(235, 255, 250, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  touch-action: manipulation;
+}
+#ls-eye-restore svg { width: 16px; height: 16px; }
+body.hud-hidden #ls-eye-restore { display: flex; }
+
+/* Pulsing Autopilot Badge (only visible during Demo) */
+#ls-auto-badge {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9997;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(251, 191, 36, 0.7);
+  background: rgba(24, 18, 6, 0.82);
+  color: #fde68a;
+  font: 700 10px/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  cursor: pointer;
+  animation: lsPulse 1.6s ease-in-out infinite;
+}
+#ls-auto-badge.show { display: inline-flex; }
+#ls-auto-badge .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+}
+@keyframes lsPulse {
+  0%, 100% { opacity: 0.95; }
+  50% { opacity: 0.62; }
+}
+
+/* Cinematic Drone Mode Top Telemetry Pill */
+#ls-cinema-badge {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9996;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(252, 211, 77, 0.5);
+  background: rgba(10, 22, 18, 0.72);
+  color: #fef3c7;
+  font: 700 9.5px/1 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  touch-action: manipulation;
+}
+#ls-cinema-badge .rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fbbf24;
+  box-shadow: 0 0 8px #fbbf24;
+  animation: lsPulse 1.5s ease-in-out infinite;
+}
+body.drone #ls-cinema-badge { display: inline-flex; }
+body.drone #map,
+body.drone #badges { opacity: 0 !important; pointer-events: none !important; transition: opacity 0.2s ease; }
+
+/* Subtle Cinema Viewfinder Corner Brackets */
+#ls-viewfinder {
+  position: fixed;
+  inset: 14px;
+  z-index: 8500;
+  pointer-events: none;
+  display: none;
+}
+body.drone #ls-viewfinder { display: block; }
+#ls-viewfinder i {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid rgba(254, 243, 199, 0.42);
+}
+#ls-viewfinder .tl { top: 0; left: 0; border-right: none; border-bottom: none; border-radius: 4px 0 0 0; }
+#ls-viewfinder .tr { top: 0; right: 0; border-left: none; border-bottom: none; border-radius: 0 4px 0 0; }
+#ls-viewfinder .bl { bottom: 0; left: 0; border-right: none; border-top: none; border-radius: 0 0 0 4px; }
+#ls-viewfinder .br { bottom: 0; right: 0; border-left: none; border-top: none; border-radius: 0 0 4px 0; }
+
+/* Subtle Always-On Creator Watermark (light, elegant, protects clips!) */
+#ls-watermark {
+  position: fixed;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 8800;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(6, 16, 14, 0.24);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(235, 255, 248, 0.56);
+  font: 700 8.5px/1 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+}
+#ls-watermark .wm-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(127, 227, 200, 0.72);
+}
+
+/* Hide UI chrome during clean cinematic recording, keeping watermark + eye restore */
+body.hud-hidden #ls-topbar,
+body.hud-hidden #ls-gfx-panel,
+body.hud-hidden #ls-auto-badge,
+body.hud-hidden #ls-cinema-badge,
+body.hud-hidden #ls-viewfinder,
+body.hud-hidden #ls-controls,
+body.hud-hidden #ls-drone-controls,
+body.hud-hidden #map,
+body.hud-hidden #badges {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Compact GFX Drawer */
+#ls-gfx-panel {
+  position: fixed;
+  top: 48px;
+  right: 12px;
+  z-index: 9999;
+  width: 248px;
+  max-height: calc(100vh - 60px);
+  overflow-y: auto;
+  padding: 10px 11px;
+  border-radius: 14px;
+  border: 1px solid rgba(127, 227, 200, 0.34);
+  background: linear-gradient(170deg, rgba(11, 28, 24, 0.94), rgba(6, 15, 13, 0.97));
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #e6fbf5;
+  font: 600 11px/1.3 system-ui, sans-serif;
+  display: none;
+  flex-direction: column;
+  gap: 7px;
+  box-sizing: border-box;
+}
+#ls-gfx-panel.open { display: flex; animation: lsPop 0.14s ease-out; }
+@keyframes lsPop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.ls-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: #8ce4cc;
+  text-transform: uppercase;
+}
+.ls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+.ls-chip {
+  height: 29px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cbe7df;
+  font: 700 10px/1 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+}
+.ls-chip.on {
+  background: linear-gradient(180deg, rgba(58, 173, 141, 0.42), rgba(28, 108, 86, 0.46));
+  border-color: #7fe3c8;
+  color: #fff;
+  box-shadow: inset 0 0 10px rgba(127, 227, 200, 0.18);
+}
+.ls-acts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.ls-act {
+  height: 25px;
+  border-radius: 7px;
+  border: 1px solid rgba(127, 227, 200, 0.24);
+  background: rgba(255, 255, 255, 0.05);
+  color: #dffcf4;
+  font: 700 9px/1 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+}
+.ls-act:active { background: rgba(127, 227, 200, 0.25); }
+.ls-stat {
+  font-size: 9.5px;
+  color: #9dc2b7;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ls-stat.bad { color: #fca5a5; }
+.ls-note { font-size: 8.8px; color: #7aa398; line-height: 1.28; }
+
+/* Premium Nexora Games Social Card inside GFX Drawer */
+.ls-creator {
+  border-top: 1px solid rgba(127, 227, 200, 0.16);
+  padding-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ls-creator-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: 700 8.5px/1 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9fead5;
+}
+.ls-creator-tag {
+  font: 600 8px/1 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  color: rgba(203, 231, 223, 0.6);
+  text-transform: none;
+}
+.ls-socials {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+.ls-soc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  height: 46px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  color: #e8fcf7;
+  text-decoration: none;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.12s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  touch-action: manipulation;
+}
+.ls-soc svg { width: 17px; height: 17px; display: block; }
+.ls-soc span {
+  font: 700 7.5px/1 system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.88;
+}
+.ls-soc:active { transform: scale(0.92); }
+.ls-soc.tiktok {
+  border-color: rgba(37, 244, 238, 0.36);
+  background: linear-gradient(155deg, rgba(37, 244, 238, 0.14), rgba(254, 44, 85, 0.12));
+}
+.ls-soc.tiktok svg { color: #f8fafc; filter: drop-shadow(-1px 0 0 #25f4ee) drop-shadow(1px 0 0 #fe2c55); }
+.ls-soc.youtube {
+  border-color: rgba(255, 59, 59, 0.42);
+  background: linear-gradient(155deg, rgba(239, 68, 68, 0.22), rgba(127, 29, 29, 0.20));
+}
+.ls-soc.youtube svg { color: #ff4d4d; }
+.ls-soc.telegram {
+  border-color: rgba(56, 189, 248, 0.42);
+  background: linear-gradient(155deg, rgba(56, 189, 248, 0.20), rgba(14, 116, 144, 0.20));
+}
+.ls-soc.telegram svg { color: #38bdf8; }
+.ls-soc.web {
+  border-color: rgba(127, 227, 200, 0.42);
+  background: linear-gradient(155deg, rgba(52, 211, 153, 0.20), rgba(16, 86, 68, 0.22));
+}
+.ls-soc.web svg { color: #7fe3c8; }
+
+/* Premium Touch Driving Controls (hidden in FREE drone mode!) */
+#ls-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9000;
+  display: none;
+}
+body.playing #ls-controls { display: block; }
+body.drone #ls-controls { display: none !important; }
+
+/* Slide-Across Smooth Steering Pad (bottom-left) */
+#ls-steer-pad {
+  position: fixed;
+  left: 18px;
+  bottom: 20px;
+  width: 152px;
+  height: 68px;
+  border-radius: 999px;
+  border: 1.25px solid rgba(145, 235, 212, 0.34);
+  background: linear-gradient(180deg, rgba(11, 30, 25, 0.50), rgba(5, 16, 13, 0.58));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  box-sizing: border-box;
+  pointer-events: auto;
+  touch-action: none;
+}
+.ls-steer-half {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(226, 252, 245, 0.85);
+  transition: color 0.12s ease, transform 0.12s ease, background 0.12s ease;
+  pointer-events: none;
+}
+.ls-steer-half svg { width: 26px; height: 26px; display: block; }
+#ls-steer-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  margin-left: -23px;
+  margin-top: -23px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(127, 227, 200, 0.6);
+  background: radial-gradient(circle at 35% 30%, rgba(160, 245, 222, 0.35), rgba(20, 72, 58, 0.62));
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+  transition: transform 0.08s ease-out, border-color 0.12s ease, box-shadow 0.12s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#ls-steer-knob svg { width: 20px; height: 20px; color: rgba(230, 255, 248, 0.9); }
+#ls-steer-pad.active #ls-steer-knob {
+  border-color: #9bf3db;
+  box-shadow: 0 0 16px rgba(127, 227, 200, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+#ls-steer-pad.left .ls-steer-left { color: #7fe3c8; transform: scale(1.1); }
+#ls-steer-pad.right .ls-steer-right { color: #7fe3c8; transform: scale(1.1); }
+
+/* Marine Throttle Cluster (bottom-right) */
+#ls-throttle-pad {
+  position: fixed;
+  right: 18px;
+  bottom: 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: auto;
+}
+.ls-btn {
+  border-radius: 50%;
+  border: 1.25px solid rgba(145, 235, 212, 0.36);
+  background: linear-gradient(160deg, rgba(16, 42, 35, 0.56), rgba(6, 18, 15, 0.64));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #e8fcf7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+}
+.ls-btn svg { display: block; pointer-events: none; }
+.ls-btn span {
+  font: 700 8.5px/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+  pointer-events: none;
+}
+.ls-btn.rev { width: 54px; height: 54px; }
+.ls-btn.rev svg { width: 22px; height: 22px; color: #b8e8dc; }
+.ls-btn.rev.active {
+  transform: scale(0.91);
+  border-color: #7fe3c8;
+  background: linear-gradient(160deg, rgba(50, 148, 122, 0.72), rgba(20, 74, 60, 0.78));
+  box-shadow: 0 0 18px rgba(127, 227, 200, 0.45);
+}
+.ls-btn.boost {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(251, 191, 36, 0.52);
+  background: linear-gradient(160deg, rgba(72, 46, 8, 0.56), rgba(32, 20, 4, 0.66));
+  color: #fef3c7;
+}
+.ls-btn.boost svg { width: 22px; height: 22px; color: #fbbf24; }
+.ls-btn.boost.active {
+  transform: scale(0.91);
+  border-color: #fcd34d;
+  background: linear-gradient(160deg, rgba(217, 119, 6, 0.84), rgba(146, 64, 14, 0.88));
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.62);
+}
+.ls-btn.gas {
+  width: 74px;
+  height: 74px;
+  border-width: 1.5px;
+  border-color: rgba(127, 227, 200, 0.62);
+  background: linear-gradient(160deg, rgba(28, 114, 90, 0.68), rgba(10, 46, 36, 0.74));
+}
+.ls-btn.gas svg { width: 30px; height: 30px; color: #a7f3de; }
+.ls-btn.gas.active {
+  transform: scale(0.92);
+  border-color: #b7ffec;
+  background: linear-gradient(160deg, rgba(56, 189, 152, 0.86), rgba(20, 108, 84, 0.90));
+  box-shadow: 0 0 24px rgba(127, 227, 200, 0.65);
+}
+
+/* Cinematic Drone Controls (only visible in FREE mode) */
+#ls-drone-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9010;
+  display: none;
+}
+body.drone #ls-drone-controls { display: block; }
+
+#ls-drone-joy {
+  position: fixed;
+  left: 22px;
+  bottom: 22px;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(252, 211, 77, 0.42);
+  background: radial-gradient(circle at center, rgba(252, 211, 77, 0.06), rgba(10, 22, 18, 0.56) 72%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  pointer-events: auto;
+  touch-action: none;
+}
+#ls-drone-joy::before,
+#ls-drone-joy::after {
+  content: '';
+  position: absolute;
+  background: rgba(254, 243, 199, 0.16);
+  pointer-events: none;
+}
+#ls-drone-joy::before { left: 50%; top: 14px; bottom: 14px; width: 1px; transform: translateX(-50%); }
+#ls-drone-joy::after { top: 50%; left: 14px; right: 14px; height: 1px; transform: translateY(-50%); }
+#ls-drone-puck {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin-left: -22px;
+  margin-top: -22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(252, 211, 77, 0.78);
+  background: radial-gradient(circle at 35% 30%, rgba(254, 243, 199, 0.42), rgba(146, 94, 18, 0.62));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fef3c7;
+}
+#ls-drone-puck svg { width: 18px; height: 18px; }
+#ls-drone-joy.active #ls-drone-puck {
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+.ls-joy-lbl {
+  position: absolute;
+  font: 700 8px/1 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  color: rgba(254, 243, 199, 0.58);
+  pointer-events: none;
+}
+.ls-joy-lbl.n { top: -14px; left: 50%; transform: translateX(-50%); }
+
+/* Right Drone Action Pod */
+#ls-drone-pad {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  pointer-events: auto;
+}
+.ls-dbtn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1.25px solid rgba(252, 211, 77, 0.42);
+  background: linear-gradient(160deg, rgba(42, 34, 14, 0.56), rgba(14, 18, 15, 0.66));
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  color: #fef3c7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.1s ease, background 0.12s ease, border-color 0.12s ease;
+}
+.ls-dbtn svg { width: 19px; height: 19px; pointer-events: none; }
+.ls-dbtn span {
+  font: 700 8px/1 system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.88;
+  pointer-events: none;
+}
+.ls-dbtn.active,
+.ls-dbtn:active {
+  transform: scale(0.91);
+  border-color: #fde68a;
+  background: linear-gradient(160deg, rgba(217, 155, 28, 0.72), rgba(120, 74, 10, 0.78));
+  box-shadow: 0 0 18px rgba(251, 191, 36, 0.45);
+}
+.ls-dbtn.sm { width: 44px; height: 44px; }
+.ls-dbtn.sm svg { width: 17px; height: 17px; }
+.ls-dbtn.alt { border-color: rgba(127, 227, 200, 0.42); color: #d8fcf1; }
+.ls-dcol { display: flex; flex-direction: column; gap: 8px; }
+
+@media (max-height: 430px) {
+  #ls-steer-pad { width: 138px; height: 60px; bottom: 16px; left: 14px; }
+  #ls-steer-knob { width: 42px; height: 42px; margin-left: -21px; margin-top: -21px; }
+  #ls-throttle-pad { bottom: 16px; right: 14px; gap: 8px; }
+  .ls-btn.rev { width: 48px; height: 48px; }
+  .ls-btn.boost { width: 50px; height: 50px; }
+  .ls-btn.gas { width: 66px; height: 66px; }
+  #ls-drone-joy { width: 98px; height: 98px; bottom: 18px; left: 16px; }
+  #ls-drone-puck { width: 38px; height: 38px; margin-left: -19px; margin-top: -19px; }
+  #ls-drone-pad { bottom: 18px; right: 14px; gap: 6px; }
+  .ls-dbtn { width: 46px; height: 46px; }
+  .ls-dbtn.sm { width: 40px; height: 40px; }
+}
+
+/* Title Card Polish on Mobile Landscape */
+#card .in { max-width: 90vw !important; padding: 14px 20px !important; }
+#card p { display: none !important; }
+#card button#go {
+  background: linear-gradient(180deg, rgba(56, 189, 152, 0.85), rgba(22, 112, 86, 0.9)) !important;
+  border-color: rgba(167, 243, 222, 0.85) !important;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* POV First-Person Mode Styles */
+.ls-pill.pov {
+  border-color: #7dd3fc;
+  background: linear-gradient(180deg, rgba(14, 96, 134, 0.84), rgba(8, 44, 68, 0.88));
+  color: #e0f2fe;
+  box-shadow: 0 4px 18px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.ls-pill.pov svg { color: #7dd3fc; }
+#ls-pov-badge {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 9996;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(125, 211, 252, 0.5);
+  background: rgba(8, 24, 34, 0.72);
+  color: #e0f2fe;
+  font: 700 9.5px/1 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  touch-action: manipulation;
+}
+#ls-pov-badge .pov-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+body.pov #ls-pov-badge { display: inline-flex; }
+body.hud-hidden #ls-pov-badge { opacity: 0 !important; pointer-events: none !important; }
