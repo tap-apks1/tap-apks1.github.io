@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b0e">
+<meta name="color-scheme" content="dark">
+<title>Gali Gali — ride through Old Delhi</title>
+<!-- Official address: galigali.games -->
+<meta name="description" content="Gali Gali (गली गली) is a free browser game by Freepi.ai. Ride a scooter through Chandni Chowk in Old Delhi, meet other riders, chat, race and deliver parcels. No download, app or sign-up.">
+<meta name="author" content="Freepi.ai">
+<link rel="canonical" href="https://galigali.games/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Gali Gali">
+<meta property="og:title" content="Gali Gali — ride through Old Delhi">
+<meta property="og:description" content="Ride a scooter through Chandni Chowk. A free browser game by Freepi.ai, no download.">
+<meta property="og:url" content="https://galigali.games/">
+<meta property="og:image" content="pack/b4fcb64a58286d8678b89492af8c7aa8cc9762592dd08435ac463096f3a44a9a/poster-wide.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1672">
+<meta property="og:image:height" content="941">
+<meta property="og:image:alt" content="Gali Gali, Desi GTA. Two scooters race through Chandni Chowk in a painted film poster.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Gali Gali","alternateName":["गली गली","Gali Gali Market"],
+"url":"https://galigali.games/","image":"pack/b4fcb64a58286d8678b89492af8c7aa8cc9762592dd08435ac463096f3a44a9a/poster-wide.webp",
+"description":"A free browser game. Ride a scooter through Chandni Chowk in Old Delhi, meet other riders, chat, race and deliver parcels.",
+"author":{"@type":"Organization","name":"Freepi.ai","url":"https://freepi.ai"},"publisher":{"@type":"Organization","name":"Freepi.ai","url":"https://freepi.ai"},"datePublished":"2026-12-12",
+"genre":["Driving","Open world"],"playMode":["SinglePlayer","MultiPlayer"],"gamePlatform":"Web browser",
+"applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090b0e'/%3E%3Cpath transform='translate(22 11) skewX(-9) scale(.46 .42)' d='M12 0H64L70 6V30H46V24H26V76H46V62H38V44H70V94L64 100H12L0 88V12Z' fill='%23ffb320'/%3E%3Cpath d='M6 40h8M3 47h10' stroke='%23ffb320' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+/* Heavy media (ride video, audio, 3D models, key art) is served from Cloudflare R2, not Vercel. Bump v1 when files change. */
+window.MEDIA='v1/';
+</script>
+<link rel="stylesheet" href="pack/94e971c5efd935a70df0609288552b17376393f39ace13ddf812fa1fb21f805c/ui.css">
+<link rel="preload" as="image" href="pack/27ebf3700e322b88c68eb6a606563ab895d5b212218e2f19754f6eff9fa07e62/poster-phone.webp" media="(orientation: portrait) and (max-width: 480px)" fetchpriority="high">
+<link rel="preload" as="image" href="pack/473afde05a6a86b4afa53b2bef730e56e28d27a43d57331aef5b8c72d60c57bf/poster-tall.webp" media="(orientation: portrait) and (min-width: 480.01px)" fetchpriority="high">
+<link rel="preload" as="image" href="pack/b4fcb64a58286d8678b89492af8c7aa8cc9762592dd08435ac463096f3a44a9a/poster-wide.webp" media="(orientation: landscape)" fetchpriority="high">
+
+
+<script>
+  // The hosted build uses Vercel's same-origin endpoint. Keep file launches and local previews offline.
+  if (location.protocol === 'https:' && !['localhost', '127.0.0.1', '[::1]'].includes(location.hostname)) {
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+    const insights = document.createElement('script');
+    insights.src = '/_vercel/insights/script.js';
+    insights.defer = true;
+    document.head.appendChild(insights);
+  }
+</script>
+</head>
+<body data-screen="menu" data-mode="free">
+
+<!-- Icon set: hand-drawn on a 24px grid, stroked via .ic -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M14.5 4.5 7 12l7.5 7.5"/><path d="M19.5 7.5 15 12l4.5 4.5" opacity=".45"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9.5 4.5 17 12l-7.5 7.5"/><path d="M4.5 7.5 9 12l-4.5 4.5" opacity=".45"/></symbol>
+  <symbol id="i-gas" viewBox="0 0 24 24"><path d="m5 12.5 7-7 7 7"/><path d="m5 19 7-7 7 7" opacity=".5"/></symbol>
+  <symbol id="i-brake" viewBox="0 0 24 24"><path d="M8.3 3h7.4L21 8.3v7.4L15.7 21H8.3L3 15.7V8.3Z"/><path d="M8 10.5h8M8 13.5h8"/></symbol>
+  <symbol id="i-horn" viewBox="0 0 24 24"><path d="M3 9.5v5h3.5l6.5 4.5v-14L6.5 9.5Z"/><path d="M16.5 9c1.2 1.6 1.2 4.4 0 6"/><path d="M19.5 6.5c2.6 3 2.6 8 0 11"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14M15.5 5v14"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12Z" fill="currentColor"/></symbol>
+  <symbol id="i-snd" viewBox="0 0 24 24"><path d="M3.5 9.5v5h3.5l5 4v-13l-5 4Z"/><path d="M15.5 9c1 1.7 1 4.3 0 6M18.5 6.5c2.3 3 2.3 8 0 11"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3.5 9.5v5h3.5l5 4v-13l-5 4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6-8.5 11.2-8.5 11.2Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4.5l3 1.8M9.5 2.5h5"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.5h12l-2.5 4 2.5 4H5" fill="currentColor" fill-opacity=".25"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13.5 2.5 5 13.5h6l-1 8 8.5-11h-6Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.2 8.3 7.5 9.7 4.3-1.4 7.5-5.1 7.5-9.7V5.8Z"/><path d="m8.8 12 2.3 2.3 4.4-4.6"/></symbol>
+  <symbol id="i-inf" viewBox="0 0 24 24"><path d="M7 8.5a3.5 3.5 0 1 0 0 7c3 0 7-7 10-7a3.5 3.5 0 1 1 0 7c-3 0-7-7-10-7Z"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5"/><path d="M4 3.5v4.5h4.5"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h10"/></symbol>
+  <symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M8 17.5h7.5c0-3.4 1.4-5.4 3.2-6L16.3 4.5H13.5"/><path d="M2.8 14c.8-2.3 3.4-3 7.2-2l1.8 3"/></symbol>
+</svg>
+
+<!-- World: the ride itself -->
+<div id="world" aria-hidden="true">
+  <video id="ride" playsinline muted preload="none"></video>
+  <div class="cover"></div>
+  <div class="fx fx-speed"></div>
+  <div class="fx fx-grade"></div>
+  <div class="fx fx-grain"></div>
+  <div class="edge edge-l"></div>
+  <div class="edge edge-r"></div>
+  <div class="edge edge-b"></div>
+  <div class="edge edge-h"></div>
+  <div class="flash"></div>
+</div>
+
+<!-- Global system buttons -->
+<div class="sys">
+  <button class="sysbtn" id="btn-mute" data-act="mute" aria-label="Sound off" aria-pressed="false">
+    <svg class="ic snd-on"><use href="#i-snd"/></svg><svg class="ic snd-off"><use href="#i-mute"/></svg>
+  </button>
+  <button class="sysbtn only-play" data-act="pause" aria-label="Pause" aria-keyshortcuts="Escape P" title="Pause and menu (Esc or P)"><svg class="ic"><use href="#i-pause"/></svg></button>
+</div>
+
+<!-- HUD -->
+<div id="hud" aria-live="off">
+  <div class="rail"><i class="rail-fill" id="h-prog"></i><i class="rail-dot" id="h-dot"></i><svg class="ic rail-end"><use href="#i-flag"/></svg></div>
+
+  <div class="hud-l">
+    <div class="score"><b id="h-score">0</b><span class="combo" id="h-combo"></span></div>
+    <div class="speed" id="h-speed">
+      <span class="spd-n" id="h-kmh">0</span><span class="spd-u">km/h</span>
+      <span class="spd-bar"><i id="h-spdbar"></i></span>
+    </div>
+  </div>
+
+  <div class="hud-r">
+    <div class="chip clock" id="h-clock"><svg class="ic"><use href="#i-clock"/></svg><b id="h-time">0:00</b></div>
+    <div class="lives" id="h-lives"></div>
+    <div class="chip lap" id="h-lap">Lap <b id="h-lapn">1</b></div>
+  </div>
+
+  <div class="cue" id="cue">
+    <div class="cue-ring">
+      <svg viewBox="0 0 120 120" class="ring"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="cue-arc" cx="60" cy="60" r="52"/></svg>
+      <svg class="ic cue-ic"><use id="cue-use" href="#i-left"/></svg>
+      <span class="cue-n" id="cue-n">3</span>
+    </div>
+    <div class="cue-word" id="cue-word">Left</div>
+    <div class="cue-name" id="cue-name"></div>
+  </div>
+
+  <div class="toast" id="toast"><b id="toast-pts"></b><span id="toast-msg"></span></div>
+
+  <div class="buddy" id="buddy">
+    <svg class="buddy-face" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="34" r="22" fill="#b97a4c"/>
+      <path d="M10 30c0-12 9.5-19 22-19s22 7 22 19c-6-3-14-4.5-22-4.5S16 27 10 30Z" fill="#ffb320"/>
+      <path d="M44 27c5 .2 10 1.4 14 3.4-2.6 1.4-7.6 1.4-14 .2Z" fill="#e8901a"/>
+      <circle cx="32" cy="14" r="2.6" fill="#ff4d8d"/>
+      <g class="eyes" fill="#1b0f08"><ellipse cx="24.5" cy="36" rx="2.6" ry="3.2"/><ellipse cx="39.5" cy="36" rx="2.6" ry="3.2"/></g>
+      <g class="brows" stroke="#1b0f08" stroke-width="2.2" stroke-linecap="round" fill="none"><path class="br-l" d="M20.5 30.5q4-2 8 0"/><path class="br-r" d="M35.5 30.5q4-2 8 0"/></g>
+      <circle cx="19" cy="43" r="3" fill="#e06a5a" opacity=".45"/><circle cx="45" cy="43" r="3" fill="#e06a5a" opacity=".45"/>
+      <path class="m m-idle" d="M27 46q5 3 10 0" stroke="#1b0f08" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <path class="m m-happy" d="M24.5 44.5q7.5 9 15 0Z" fill="#1b0f08"/>
+      <ellipse class="m m-shock" cx="32" cy="47" rx="3.6" ry="4.6" fill="#1b0f08"/>
+      <path class="m m-call" d="M26 44.5q6 7 12 0q-6 2-12 0Z" fill="#1b0f08"/>
+    </svg>
+    <div class="bubble" id="bubble"></div>
+  </div>
+
+  <div class="keys" id="keys">
+    <span class="k" data-k="left">←</span><span class="k" data-k="right">→</span><em>steer</em>
+    <span class="k" data-k="gas">↑</span><em>gas</em>
+    <span class="k" data-k="brake">↓</span><em>brake</em>
+    <span class="k k-wide" data-k="horn">space</span><em>horn</em>
+    <span class="k">Esc</span><em>pause</em>
+  </div>
+
+  <div class="pads pads-l">
+    <button class="pad pad-steer" data-hold="left" aria-label="Steer left"><svg class="ic"><use href="#i-left"/></svg></button>
+    <button class="pad pad-steer" data-hold="right" aria-label="Steer right"><svg class="ic"><use href="#i-right"/></svg></button>
+  </div>
+  <div class="pads pads-r">
+    <button class="pad pad-horn" data-hold="horn" aria-label="Horn"><svg class="ic"><use href="#i-horn"/></svg></button>
+    <button class="pad pad-brake" data-hold="brake" aria-label="Brake"><svg class="ic"><use href="#i-brake"/></svg></button>
+    <button class="pad pad-gas" data-hold="gas" aria-label="Gas"><svg class="ic"><use href="#i-gas"/></svg></button>
+  </div>
+</div>
+
+<!-- Conversation with a person in the market (Free Roam, live chat deployments only) -->
+<aside id="npc-chat" hidden aria-label="Conversation">
+  <header class="npc-head">
+    <div class="npc-who"><b id="npc-name"></b><span id="npc-meta"></span></div>
+    <button id="npc-close" type="button" aria-label="End conversation"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2 2 12"/></svg></button>
+  </header>
+  <div id="npc-history" aria-label="What they remember"></div>
+  <p id="npc-reply" class="npc-reply" aria-live="polite"></p>
+  <form id="npc-form" autocomplete="off">
+    <input id="npc-input" type="text" maxlength="160" enterkeyhint="send" spellcheck="false" placeholder="Say something… (Enter)" aria-label="Your reply" aria-describedby="npc-note">
+    <button id="npc-send" type="submit" aria-label="Send"><svg class="ic"><use href="#i-right"/></svg></button>
+  </form>
+  <footer class="npc-foot"><span id="npc-note">Sent to AI · Saved on this device</span><button id="npc-forget" type="button" hidden>Forget</button></footer>
+</aside>
+
+<!-- Title / mode select -->
+<section class="screen" id="scr-menu" aria-label="Main menu">
+  <div class="menu-wrap">
+    <h1 class="logo-h">
+      <svg class="logo" viewBox="-30 -46 318 272" role="img" aria-label="Gali Gali">
+        <defs>
+          <path id="word" fill-rule="evenodd" d="M12 0H64L70 6V30H46V24H26V76H46V62H38V44H70V94L64 100H12L0 88V12Z M98 0H132L152 100H126L122 80H108L104 100H78Z M110 60H120L115 30Z M160 0H186V76H222V100H160Z M230 0H256V100H230Z"/>
+          <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd25a"/><stop offset=".55" stop-color="#ffb320"/><stop offset="1" stop-color="#ff7a1a"/></linearGradient>
+        </defs>
+        <g transform="skewX(-9)">
+          <text x="2" y="-14" class="logo-dev">गली गली</text>
+          <use href="#word" x="7" y="7" fill="#123a7a"/>
+          <use href="#word" fill="url(#lg)"/>
+          <path d="M18 44H64M30 60H64" stroke="#090b0e" stroke-width="3" opacity=".22"/>
+          <g transform="translate(34 118)">
+            <use href="#word" x="5" y="5" fill="#4c9dff" opacity=".35"/>
+            <use href="#word" fill="none" stroke="#f5eee0" stroke-width="3.4" stroke-linejoin="miter"/>
+          </g>
+          <path d="M-22 138h40M-34 156h48M-16 174h30" stroke="#ffb320" stroke-width="5" stroke-linecap="round"/>
+        </g>
+      </svg>
+    </h1>
+
+    <div class="modes" role="group" aria-label="Ride through Delhi"></div>
+
+    <div class="howto howto-free">
+      <div class="keyrow only-fine">
+        <span><span class="k">W</span><span class="k">A</span><span class="k">S</span><span class="k">D</span><em>ride</em>
+          <span class="k k-wide">space</span><em>horn</em><span class="k">E</span><em>talk</em></span>
+        <span><span class="k">X</span><em>walk / drive</em>
+          <span class="k">L</span><em>race</em><span class="k">R</span><em>reset</em></span>
+      </div>
+      <div class="keyrow only-touch">
+        <svg class="ic"><use href="#i-left"/></svg><em>left thumb steers</em>
+        <svg class="ic"><use href="#i-gas"/></svg><em>right thumb rides</em>
+        <svg class="ic"><use href="#i-talk"/></svg><em>talk</em>
+      </div>
+      <p class="credit">Free browser game by <a href="https://freepi.ai?utm_source=gali-gali-market&amp;utm_medium=credit" target="_blank" rel="noopener">Freepi.ai</a> · Ride filmed by @sushil_chik · No app needed</p>
+    </div>
+  </div>
+</section>
+
+<!-- Loading -->
+<section class="screen" id="scr-loading" aria-label="Loading">
+  <div class="load">
+    <svg class="ic load-ic"><use href="#i-scooter"/></svg>
+    <div class="load-m" id="load-mode" role="status">Gali Gali</div>
+    <div class="load-bar"><i></i></div>
+  </div>
+</section>
+
+<!-- Pause -->
+<section class="screen" id="scr-pause" aria-label="Paused">
+  <div class="panel">
+    <div class="display">Paused</div>
+    <div class="p-score"><span id="p-mode">Gali Gali</span> · <b id="p-score">0</b></div>
+    <div class="btns">
+      <button class="btn primary" data-act="resume"><svg class="ic"><use href="#i-play"/></svg>Resume</button>
+      <button class="btn" id="tilt-toggle" data-act="tilt" aria-pressed="false" hidden>Tilt steering off</button>
+      <button class="btn" id="time-toggle" data-act="time">Time: Day</button>
+      <button class="btn" id="tilt-center" data-act="recenter" hidden>Recenter steering</button>
+      <div class="hint" id="tilt-status" role="status" hidden></div>
+      <button class="btn" id="ad-bonus" data-act="adBonus" hidden>Watch ad · +₹50</button>
+      <button class="btn" data-act="retry"><svg class="ic"><use href="#i-retry"/></svg>Restart</button>
+      <button class="btn" data-act="menu"><svg class="ic"><use href="#i-home"/></svg>Menu</button>
+    </div>
+    <div class="hint only-fine">Esc or P to ride on</div>
+  </div>
+</section>
+
+<!-- Finish / failed -->
+<section class="screen" id="scr-result" aria-label="Results">
+  <div class="panel res">
+    <div class="res-mode" id="r-mode">Rush</div>
+    <div class="display" id="r-title">Made it</div>
+    <div class="res-reason" id="r-reason"></div>
+    <div class="res-score"><b id="r-score">0</b><span class="stamp" id="r-best">New best</span></div>
+    <div class="res-prev" id="r-prev"></div>
+    <div class="stats">
+      <div><b id="r-hits">0</b><span>clean calls</span></div>
+      <div><b id="r-miss">0</b><span>misses</span></div>
+      <div><b id="r-combo">0</b><span>best combo</span></div>
+      <div><b id="r-time">0:00</b><span>time</span></div>
+      <div class="st-lap"><b id="r-lap">1</b><span>laps</span></div>
+    </div>
+    <div class="btns row">
+      <button class="btn primary" data-act="retry"><svg class="ic"><use href="#i-retry"/></svg>Ride again</button>
+      <button class="btn" data-act="menu"><svg class="ic"><use href="#i-home"/></svg>Menu</button>
+    </div>
+  </div>
+</section>
+
+<!-- Error -->
+<section class="screen" id="scr-error" aria-label="Error">
+  <div class="panel">
+    <svg class="ic err-ic"><use href="#i-scooter"/></svg>
+    <div class="display small">Engine won’t start</div>
+    <div class="res-reason" id="e-reason">The street could not load.</div>
+    <div class="btns row">
+      <button class="btn primary" data-act="retry"><svg class="ic"><use href="#i-retry"/></svg>Try again</button>
+      <button class="btn" data-act="menu"><svg class="ic"><use href="#i-home"/></svg>Menu</button>
+    </div>
+  </div>
+</section>
+
+<noscript><div class="nojs">Gali Gali needs JavaScript to ride.</div></noscript>
+
+
+<script src="pack/0036f90905c1402a779cb8766708b3e44bb9946cda60b7687df1b06d7fedf037/menu.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+<a class="promo" href="https://freepi.ai?utm_source=gali-gali-market&amp;utm_medium=banner" target="_blank" rel="noopener">
+  <svg class="promo-mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#ffffff"/><path d="M216 245L204 379" fill="none" stroke="#F5A03C" stroke-width="100" stroke-linecap="round" stroke-linejoin="round"/><path d="M332 245V335Q332 383 372 383" fill="none" stroke="#F5A03C" stroke-width="100" stroke-linecap="round" stroke-linejoin="round"/><path d="M146 181H398" fill="none" stroke="#F5A03C" stroke-width="148" stroke-linecap="round" stroke-linejoin="round"/><path d="M184 217L172 351" fill="none" stroke="#3B82F6" stroke-width="100" stroke-linecap="round" stroke-linejoin="round"/><path d="M300 217V307Q300 355 340 355" fill="none" stroke="#3B82F6" stroke-width="100" stroke-linecap="round" stroke-linejoin="round"/><path d="M114 153H366" fill="none" stroke="#3B82F6" stroke-width="148" stroke-linecap="round" stroke-linejoin="round"/><path d="M182 121L220 153L182 185" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/><rect x="260" y="115" width="40" height="76" rx="20" fill="#07152B"/></svg>
+  <strong>Freepi</strong>
+  <span class="promo-start">Build your own game for free</span>
+  <span class="promo-ride"><span class="promo-question">Want to build a game like this?</span><span class="promo-lead">Then <span class="promo-action">Code for free with Freepi!</span></span></span>
+  <svg class="promo-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg>
+</a>
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body>
+</html>

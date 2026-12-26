@@ -1,0 +1,1282 @@
+/* Gali Gali — scooter arcade. Palette pulled from the ride: marigold stalls,
+   shutter blue, the scooter's blue dash glow. */
+:root{
+  --ink:#090b0e; --paper:#f5eee0; --mari:#ffb320; --mari2:#ff7a1a;
+  --neon:#4c9dff; --neon2:#8fe0ff; --pink:#ff4d8d; --ok:#57f0a0; --bad:#ff4a3d;
+  --glass:rgba(9,11,14,.52); --line:rgba(245,238,224,.16);
+  --display:"Impact","Haettenschweiler","Arial Narrow Bold","Roboto Condensed","Helvetica Neue",system-ui,sans-serif;
+  --st:env(safe-area-inset-top,0px); --sb:env(safe-area-inset-bottom,0px);
+  --sl:env(safe-area-inset-left,0px); --sr:env(safe-area-inset-right,0px);
+  --pad:clamp(12px,2.4vmin,26px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;color:var(--paper);overflow:hidden;
+  font:600 16px/1.25 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;
+  -webkit-touch-callout:none;touch-action:manipulation;overscroll-behavior:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus{outline:none}
+button:focus-visible{outline:2px solid var(--mari);outline-offset:3px}
+.ic{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- World ---------- */
+#world{position:fixed;inset:0;overflow:hidden;background:#000}
+/* Reserve the street for single-finger camera drags. Keep browser pinch zoom. */
+body[data-mode=free][data-screen=play] #world{touch-action:pinch-zoom}
+/* Roam attaches the street canvas and cockpit while models are loading.
+   Keep their layout for the first draw, then reveal them together on play. */
+body:not([data-screen=play],[data-screen=pause]) #world > :not(.cover){visibility:hidden}
+#ride{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  transform:scale(1.16);transform-origin:50% 56%;will-change:transform;background:#000}
+/* Keep the painted names, front wheel and framing intact while the street
+   loads. Let CSS select just one file. The sponsor has its own strip. */
+:root{
+  --bill:calc(48px + var(--sb));
+  --stage:calc(100dvh - var(--st) - var(--bill));
+  --art-w:min(100vw, var(--stage) * 1.87);
+  --art-h:min(var(--stage),59vw);
+  --opening-left:max(var(--sl) + 14px,(100vw - var(--art-w)) / 2 + var(--art-w) * .035);
+  --opening-width:clamp(244px,var(--art-w) * .24,400px)
+}
+@media(max-height:500px) and (orientation:landscape){
+  :root{--bill:calc(36px + var(--sb))}
+}
+@media(orientation:portrait){
+  :root{
+    --art-h:max(0px,min(150vw,var(--stage) - clamp(254px,31dvh,276px)));
+    --art-w:min(100vw,var(--art-h) * 2 / 3);
+    --opening-width:min(400px,100vw - 2 * var(--pad) - var(--sl) - var(--sr))
+  }
+}
+:is([data-screen=menu],[data-screen=loading]) #world{
+  background:radial-gradient(ellipse at center,color-mix(in srgb,var(--ink) 72%,var(--neon2)),var(--ink))}
+:is([data-screen=menu],[data-screen=loading]) #world :is(.fx,.edge){display:none}
+.cover{position:absolute;inset:var(--st) 0 auto;height:var(--art-h);
+  background:url("../../pack/473afde05a6a86b4afa53b2bef730e56e28d27a43d57331aef5b8c72d60c57bf/poster-tall.webp") center/var(--art-w) 100% no-repeat;transition:opacity .35s ease}
+@media(orientation:portrait) and (max-width:480px){
+  .cover{background-image:url("../../pack/27ebf3700e322b88c68eb6a606563ab895d5b212218e2f19754f6eff9fa07e62/poster-phone.webp")}
+}
+@media(orientation:landscape){
+  .cover{background-image:url("../../pack/b4fcb64a58286d8678b89492af8c7aa8cc9762592dd08435ac463096f3a44a9a/poster-wide.webp");margin:auto;bottom:var(--bill)}
+}
+.cover-fallback{background-size:cover}
+[data-screen=play] .cover,[data-screen=pause] .cover{opacity:0;animation:none}
+.fx{position:absolute;pointer-events:none}
+.fx-grade{inset:0;background:
+  radial-gradient(120% 90% at 50% 58%,transparent 45%,rgba(4,5,8,.55) 100%),
+  linear-gradient(180deg,rgba(4,5,8,.45),transparent 18%,transparent 78%,rgba(4,5,8,.4))}
+.fx-grain{inset:-50%;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain .5s steps(4) infinite}
+@keyframes grain{0%{transform:translate3d(0,0,0)}25%{transform:translate3d(-3%,2%,0)}50%{transform:translate3d(2%,-3%,0)}75%{transform:translate3d(-2%,-1%,0)}}
+.fx-speed{inset:-15%;opacity:0;
+  background:repeating-conic-gradient(from 0deg at 50% 54%,transparent 0 4deg,rgba(255,248,230,.22) 4deg 4.5deg,transparent 4.5deg 11deg);
+  -webkit-mask:radial-gradient(circle at 50% 54%,transparent 0 30%,#000 72%);
+          mask:radial-gradient(circle at 50% 54%,transparent 0 30%,#000 72%);
+  animation:streak .22s linear infinite}
+@keyframes streak{from{transform:scale(1)}to{transform:scale(1.07)}}
+.edge{position:absolute;pointer-events:none;opacity:0;transition:opacity .25s}
+.edge-l{left:0;top:0;bottom:0;width:26vw;background:linear-gradient(90deg,rgba(255,179,32,.55),transparent)}
+.edge-r{right:0;top:0;bottom:0;width:26vw;background:linear-gradient(270deg,rgba(255,179,32,.55),transparent)}
+.edge-b{left:0;right:0;bottom:0;height:34vh;background:linear-gradient(0deg,rgba(255,74,61,.5),transparent)}
+.edge-h{inset:0;box-shadow:inset 0 0 12vmin rgba(255,179,32,.55)}
+body.c-left .edge-l,body.c-right .edge-r,body.c-brake .edge-b,body.c-horn .edge-h{opacity:.55;animation:edgep .7s ease-in-out infinite alternate}
+body.c-now .edge{animation-duration:.22s}
+@keyframes edgep{from{opacity:.25}to{opacity:.8}}
+.flash{position:absolute;inset:0;pointer-events:none;opacity:0}
+.flash.ok{animation:fok .45s ease-out}
+.flash.bad{animation:fbad .6s ease-out}
+@keyframes fok{0%{opacity:1;box-shadow:inset 0 0 14vmin rgba(87,240,160,.55)}100%{opacity:0;box-shadow:inset 0 0 14vmin rgba(87,240,160,0)}}
+@keyframes fbad{0%{opacity:1;background:rgba(255,74,61,.22);box-shadow:inset 0 0 18vmin rgba(255,74,61,.8)}100%{opacity:0}}
+
+/* ---------- System buttons ---------- */
+.sys{position:fixed;z-index:30;top:calc(var(--st) + var(--pad));right:calc(var(--sr) + var(--pad));display:flex;gap:10px}
+.sysbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:20px;
+  background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .15s,background .15s}
+.sysbtn:hover{background:rgba(30,34,42,.7)}
+.sysbtn:active{transform:scale(.92)}
+.sysbtn .snd-off,body.muted .sysbtn .snd-on{display:none}
+body.muted .sysbtn .snd-off{display:block;color:var(--mari)}
+.only-play{display:none}
+[data-screen=play] .only-play{display:grid}
+
+/* ---------- HUD ---------- */
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .4s}
+[data-screen=play] #hud,[data-screen=pause] #hud{opacity:1;visibility:visible}
+[data-screen=pause] #hud{opacity:.35}
+.rail{position:absolute;top:var(--st);left:0;right:0;height:4px;background:rgba(245,238,224,.12)}
+.rail-fill{position:absolute;inset:0;background:linear-gradient(90deg,var(--neon),var(--mari));transform-origin:0 50%;transform:scaleX(0)}
+.rail-dot{position:absolute;top:50%;left:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--paper);box-shadow:0 0 10px var(--mari)}
+.rail-end{position:absolute;right:4px;top:7px;font-size:14px;color:var(--paper);opacity:.7}
+
+.hud-l{position:absolute;top:calc(var(--st) + var(--pad));left:calc(var(--sl) + var(--pad))}
+.score{display:flex;align-items:baseline;gap:10px}
+.score b{font:italic 900 clamp(30px,5.2vmin,52px)/1 var(--display);letter-spacing:.01em;font-variant-numeric:tabular-nums;
+  text-shadow:0 2px 0 rgba(0,0,0,.45),0 0 24px rgba(0,0,0,.5)}
+.combo{font:italic 900 clamp(18px,3vmin,28px)/1 var(--display);color:var(--ink);background:var(--mari);padding:3px 8px 2px;
+  transform:skewX(-9deg);border-radius:3px;opacity:0;transition:opacity .2s}
+.combo.on{opacity:1}
+.combo.bump{animation:bump .35s cubic-bezier(.2,1.8,.4,1)}
+@keyframes bump{0%{transform:skewX(-9deg) scale(1.5)}100%{transform:skewX(-9deg) scale(1)}}
+.speed{display:grid;grid-template-columns:auto auto;align-items:baseline;column-gap:5px;margin-top:6px;width:max-content}
+.spd-n{font:italic 900 clamp(18px,2.8vmin,26px)/1 var(--display);font-variant-numeric:tabular-nums;min-width:1.4em;text-align:right;transition:color .2s}
+.spd-u{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.7}
+.spd-bar{grid-column:1/3;display:block;width:clamp(84px,13vmin,130px);height:4px;margin-top:5px;border-radius:2px;background:rgba(245,238,224,.18);overflow:hidden;
+  transform:skewX(-20deg)}
+.spd-bar i{display:block;height:100%;background:var(--neon2);transform-origin:0 50%;transform:scaleX(.5);transition:background .2s}
+.speed.gas .spd-n{color:var(--mari)} .speed.gas .spd-bar i{background:var(--mari);box-shadow:0 0 8px var(--mari)}
+.speed.brk .spd-n{color:var(--bad)} .speed.brk .spd-bar i{background:var(--bad)}
+
+.hud-r{position:absolute;top:calc(var(--st) + var(--pad));right:calc(var(--sr) + var(--pad) + 108px);display:flex;align-items:center;gap:10px;height:44px}
+[data-screen=pause] .hud-r{right:calc(var(--sr) + var(--pad) + 54px)}
+.chip{display:flex;align-items:center;gap:6px;height:34px;padding:0 12px;border-radius:17px;background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.chip b{font:italic 900 20px/1 var(--display);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.chip .ic{font-size:17px;color:var(--mari)}
+.clock.low{border-color:var(--bad);color:#fff;background:rgba(120,14,8,.6)}
+.clock.low .ic{color:#fff}
+.clock.hit{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.lives{display:flex;gap:3px;font-size:20px;color:var(--pink);filter:drop-shadow(0 1px 4px rgba(0,0,0,.6))}
+.lives .ic.lost{color:rgba(245,238,224,.22)}
+.lives .ic.drop{animation:drop .6s ease-out}
+@keyframes drop{0%{transform:scale(1.6);color:var(--bad)}100%{transform:scale(1)}}
+.clock,.lives,.lap{display:none}
+[data-mode=rush] .clock,[data-mode=safe] .clock,[data-mode=endless] .clock{display:flex}
+[data-mode=safe] .lives,[data-mode=endless] .lives{display:flex}
+[data-mode=endless] .lap{display:flex}
+
+/* Cue: the call before each corner */
+.cue{position:absolute;left:50%;top:19%;display:grid;justify-items:center;transform:translate(-50%,-50%) scale(.6);opacity:0;
+  transition:opacity .16s,transform .25s cubic-bezier(.2,1.5,.4,1)}
+.cue.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.cue-ring{position:relative;width:clamp(68px,11vmin,98px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle,rgba(9,11,14,.72) 58%,rgba(9,11,14,0) 72%)}
+.ring{position:absolute;inset:0;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:7}
+.ring-bg{stroke:rgba(245,238,224,.16)}
+.ring-fg{stroke:var(--mari);stroke-linecap:round;stroke-dasharray:326.73;stroke-dashoffset:0;filter:drop-shadow(0 0 6px rgba(255,179,32,.7))}
+.cue-ic{font-size:clamp(30px,5vmin,42px);color:var(--paper);stroke-width:2.8}
+.cue-n{position:absolute;bottom:13%;font:italic 900 clamp(12px,2vmin,16px)/1 var(--display);opacity:.75;font-variant-numeric:tabular-nums}
+.cue-word{margin-top:8px;font:italic 900 clamp(28px,4.6vmin,44px)/.9 var(--display);text-transform:uppercase;letter-spacing:.02em;
+  text-shadow:0 3px 0 rgba(0,0,0,.5),0 0 30px rgba(0,0,0,.6)}
+.cue-name{margin-top:6px;padding:4px 10px;border-radius:3px;background:var(--paper);color:var(--ink);font-size:clamp(11px,1.7vmin,14px);
+  font-weight:800;letter-spacing:.1em;text-transform:uppercase;transform:skewX(-9deg)}
+.cue-name:empty{display:none}
+.cue[data-a=brake] .ring-fg{stroke:var(--bad);filter:drop-shadow(0 0 6px rgba(255,74,61,.7))}
+.cue[data-a=brake] .cue-word{color:#ffd1cc}
+.cue[data-a=horn] .cue-ic{color:var(--mari)}
+.cue.now .cue-ring{animation:throb .22s ease-in-out infinite alternate}
+.cue.now .cue-word{color:var(--mari)}
+.cue.now[data-a=brake] .cue-word{color:var(--bad)}
+@keyframes throb{to{transform:scale(1.1)}}
+.cue.locked .ring-fg{stroke:var(--ok);filter:drop-shadow(0 0 8px rgba(87,240,160,.8))}
+.cue.locked .cue-ic{color:var(--ok)}
+.cue.locked .cue-word{color:var(--ok)}
+
+.toast{position:absolute;left:50%;top:44%;display:grid;justify-items:center;transform:translate(-50%,-50%);opacity:0;pointer-events:none}
+.toast b{font:italic 900 clamp(34px,7vmin,68px)/1 var(--display);text-shadow:0 3px 0 rgba(0,0,0,.5)}
+.toast span{font-size:clamp(13px,2vmin,17px);font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-top:2px;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.toast.ok b{color:var(--ok)} .toast.bad b{color:var(--bad)}
+.toast.go{animation:toast 1.05s cubic-bezier(.2,.9,.3,1) forwards}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-30%) scale(.7)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}30%{transform:translate(-50%,-50%) scale(1)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-90%) scale(.96)}}
+
+/* Chhotu, the pillion passenger */
+.buddy{position:absolute;left:calc(var(--sl) + var(--pad));bottom:calc(var(--sb) + var(--pad));display:flex;align-items:center;gap:10px}
+.buddy-face{width:clamp(48px,8vmin,64px);height:auto;border-radius:50%;background:rgba(9,11,14,.6);border:2px solid var(--line);
+  box-shadow:0 4px 18px rgba(0,0,0,.5);transition:transform .2s}
+.buddy .m{display:none} .buddy .m-idle{display:inline}
+.buddy.happy .m-idle,.buddy.shock .m-idle,.buddy.call .m-idle{display:none}
+.buddy.happy .m-happy,.buddy.shock .m-shock,.buddy.call .m-call{display:inline}
+.buddy.shock .brows{transform:translateY(-3px)}
+.buddy.happy .eyes{transform:translateY(1px) scaleY(.55);transform-origin:32px 36px}
+.buddy.happy .buddy-face{transform:rotate(-8deg) translateY(-3px)}
+.buddy.shock .buddy-face{animation:shake .4s;border-color:var(--bad)}
+.buddy.call .buddy-face{border-color:var(--mari)}
+.bubble{max-width:min(44vw,260px);padding:8px 12px;border-radius:12px 12px 12px 3px;background:var(--paper);color:var(--ink);font-weight:800;font-size:clamp(12px,1.9vmin,15px);
+  line-height:1.2;opacity:0;transform:translateX(-6px) scale(.9);transform-origin:0 100%;transition:opacity .18s,transform .2s cubic-bezier(.2,1.5,.4,1)}
+.bubble.on{opacity:1;transform:none}
+
+/* Desktop key legend: lights up as keys are held */
+.keys{position:absolute;right:calc(var(--sr) + var(--pad));bottom:calc(var(--sb) + var(--pad));display:flex;align-items:center;gap:6px;
+  font-size:12px;transition:opacity 1.2s;opacity:.9}
+#keys{background:color-mix(in srgb,var(--ink) 84%,transparent);border-radius:10px;padding:6px 8px;opacity:1}
+#keys em{opacity:1}
+#keys .k:last-of-type{text-transform:none}
+@media(max-width:940px){body:not(.touch) .buddy{bottom:calc(var(--sb) + var(--pad) + 46px)}}
+@media(max-width:540px){
+  body:not(.touch) .buddy{bottom:calc(var(--sb) + var(--pad) + 80px)}
+  #keys{max-width:calc(100vw - var(--sl) - var(--sr) - 2 * var(--pad));flex-wrap:wrap;justify-content:center;gap:4px}
+  #keys em{margin-right:3px;letter-spacing:0}
+}
+.k{display:inline-grid;place-items:center;min-width:26px;height:26px;padding:0 6px;border-radius:5px;background:rgba(9,11,14,.6);
+  border:1px solid rgba(245,238,224,.3);border-bottom-width:3px;font:800 12px/1 system-ui,sans-serif;text-transform:uppercase;transition:transform .08s,background .08s,color .08s}
+.k.on{background:var(--mari);color:var(--ink);border-color:var(--mari);transform:translateY(2px);border-bottom-width:1px}
+.k-wide{min-width:54px;font-size:10px;letter-spacing:.1em}
+.keys em,.keyrow em{font-style:normal;opacity:.7;margin-right:8px;letter-spacing:.06em}
+body.touch .keys,body.touch .only-fine{display:none}
+body:not(.touch) .only-touch{display:none}
+
+/* Touch pads */
+.pads{position:absolute;bottom:calc(var(--sb) + var(--pad));display:none;pointer-events:auto}
+body.touch .pads{display:block}
+/* The passenger speaks just above the top edge of the gas and horn pads. */
+.pads-r,.buddy{--g:clamp(78px,15vmin,104px);--b:clamp(60px,11vmin,80px);--h:clamp(48px,8.6vmin,62px)}
+body.touch .buddy{bottom:calc(var(--sb) + var(--pad) + var(--g) + var(--h))}
+.pad{position:absolute;display:grid;place-items:center;border-radius:50%;background:rgba(9,11,14,.42);border:1.5px solid rgba(245,238,224,.28);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);touch-action:none;transition:transform .08s,background .08s,border-color .08s}
+.pad-gas,.pad-brake,.pad-horn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.pad .ic{width:44%;height:44%;stroke-width:2.6}
+.pad-gas::after,.pad-brake::after,.pad-horn::after{font:800 9px/1 system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase}
+.pad.on{transform:scale(.92);background:rgba(255,179,32,.85);border-color:var(--mari);color:var(--ink)}
+.pad-brake.on{background:rgba(255,74,61,.85);border-color:var(--bad);color:#fff}
+body.touch[data-screen=play][data-mode=free]:not(.fr-foot):not(.fr-lane):not(.fr-zombies) .pad-gas::after{content:"Gas"}
+body.touch[data-screen=play][data-mode=free]:not(.fr-foot):not(.fr-lane):not(.fr-zombies) .pad-brake::after{content:"Brake"}
+body.touch[data-screen=play][data-mode=free]:not(.fr-foot):not(.fr-lane):not(.fr-zombies) .pad-horn::after{content:"Horn"}
+body.touch[data-screen=pause].fr-foot .pad-horn::after{content:none}
+.pads-l{left:calc(var(--sl) + var(--pad));width:calc(var(--ps)*2 + 14px);height:var(--ps);--ps:clamp(68px,13vmin,92px)}
+.pad-steer{width:var(--ps);height:var(--ps);bottom:0}
+.pad-steer:first-child{left:0} .pad-steer:last-child{right:0}
+.pads-r{right:calc(var(--sr) + var(--pad));
+  width:calc(var(--g) + var(--b) + 12px);height:calc(var(--g) + var(--h) - 6px)}
+.pad-gas{width:var(--g);height:var(--g);right:0;bottom:calc(var(--h) - 6px)}
+.pad-brake{width:var(--b);height:var(--b);left:0;bottom:0}
+.pad-horn{width:var(--h);height:var(--h);left:calc(var(--b) * .1);bottom:calc(var(--b) + 10px)}
+.pad-horn .ic{width:50%;height:50%}
+
+/* ---------- Screens ---------- */
+.screen{position:fixed;inset:0;z-index:20;display:none;padding:calc(var(--st) + var(--pad)) calc(var(--sr) + var(--pad)) calc(var(--sb) + var(--pad)) calc(var(--sl) + var(--pad))}
+.screen.on{display:flex;animation:fadein .35s ease-out}
+@keyframes fadein{from{opacity:0}}
+
+/* ---------- Opening poster ---------- */
+#scr-menu,#scr-loading{align-items:center;top:var(--st);bottom:var(--bill);
+  padding:0 var(--sr) 0 var(--opening-left);overflow:auto}
+.menu-wrap,.load{width:var(--opening-width);flex:none}
+.menu-wrap{display:flex;flex-direction:column;gap:16px;margin-block:auto;padding-block:8px;container-type:inline-size}
+.logo-h{position:absolute;width:1px;height:1px;margin:0;clip-path:inset(50%);overflow:hidden}
+body:has(.cover-fallback) .logo-h{position:static;width:auto;height:auto;clip-path:none;overflow:visible;line-height:0}
+.logo{display:block;width:auto;max-width:100%;height:clamp(86px,21vh,220px);margin:auto;overflow:visible;
+  filter:drop-shadow(0 6px 12px var(--ink));animation:logoin .9s ease-out}
+@keyframes logoin{from{opacity:0;transform:translateX(-24px) skewX(8deg)}}
+.logo-dev{font:800 25px/1 "Kohinoor Devanagari","Noto Sans Devanagari","Mangal",system-ui,sans-serif;fill:var(--mari);letter-spacing:.04em}
+.modes{display:flex;flex-direction:column;gap:1px}
+.mode{position:relative;display:grid;grid-template-columns:22px 1fr auto auto;grid-template-areas:"ic name rec go" ". desc desc desc";
+  align-items:center;column-gap:14px;row-gap:5px;text-align:left;padding:10px 14px 10px 16px;border-left:2px solid transparent;border-radius:0 3px 3px 0;
+  color:rgba(245,238,224,.84);transition:color .2s,background .2s,border-color .2s}
+.mode-ic{grid-area:ic;font-size:18px;color:rgba(245,238,224,.5);transition:color .2s}
+.mode-name{grid-area:name;font:700 clamp(14px,1.75vmin,17px)/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+  white-space:nowrap;transition:color .2s}
+.mode-rec{grid-area:rec;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(245,238,224,.5);
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.mode-rec:empty{display:none}
+.mode-desc{grid-area:desc;display:none;font-size:13px;font-weight:500;line-height:1.45;color:rgba(245,238,224,.74)}
+.mode-go{grid-area:go;display:none;align-items:center;gap:6px;padding:7px 12px 6px;border-radius:3px;background:var(--mari);color:var(--ink);
+  font:italic 900 14px/1 var(--display);text-transform:uppercase;letter-spacing:.08em;transform:skewX(-9deg);white-space:nowrap}
+.mode-go .ic{font-size:11px}
+.mode:hover{color:var(--paper);background:rgba(245,238,224,.04)}
+.mode.sel{color:var(--paper);border-left-color:var(--mari);background:linear-gradient(90deg,rgba(255,179,32,.15),rgba(255,179,32,.03) 70%,rgba(255,179,32,0))}
+.mode.sel .mode-ic,.mode.sel .mode-name{color:var(--mari)}
+.mode.sel .mode-desc{display:block}
+.mode.sel .mode-go{display:flex}
+/* Free Roam: the featured mode */
+.mode-delhi{grid-template-columns:26px 1fr auto auto;padding:14px 14px 14px 16px;margin-bottom:4px}
+.mode-delhi .mode-ic{font-size:24px}
+.mode-delhi .mode-name{font-size:clamp(21px,3vmin,28px);font-weight:800;letter-spacing:.1em}
+.mode-delhi .mode-desc{font-size:14px}
+.modes-sub{display:flex;align-items:center;gap:12px;margin:12px 0 4px 18px;font-size:10.5px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:rgba(245,238,224,.76)}
+.modes-sub::after{content:"";flex:1;height:1px;background:rgba(245,238,224,.13)}
+/* Controls sit in the shadow of the painted shop. */
+.howto{font-size:12px;color:var(--paper);padding:9px 5px;border-radius:4px;
+  background:color-mix(in srgb,var(--ink) 77%,transparent)}
+.keyrow,.keyrow>span{display:flex;align-items:center;gap:4px;white-space:nowrap}
+.keyrow{flex-direction:column;gap:6px}
+.keyrow.only-touch{flex-flow:row wrap;justify-content:center}
+.keyrow em{font-style:normal;opacity:1;margin-right:9px;letter-spacing:.02em}
+.keyrow em:last-child{margin-right:0}
+.keyrow .ic{font-size:17px;color:var(--mari)}
+.howto .k{min-width:22px;height:22px;padding:0 5px;font-size:11px;border-bottom-width:2px;background:rgba(245,238,224,.06);border-color:rgba(245,238,224,.28)}
+.howto .k-wide{min-width:46px}
+/* Maker credit under the desktop key hints. */
+.credit{margin:8px auto 0;font-size:12px;line-height:1.45;color:var(--paper);text-align:center;text-wrap:balance}
+.credit a{color:var(--paper);text-decoration:underline;text-underline-offset:2px}.credit a:focus-visible{outline:2px solid var(--paper);outline-offset:2px}
+@container (max-width:296px){
+  .howto .keyrow{display:none}
+  .credit{margin-top:0}
+}
+@media(orientation:portrait),(max-height:610px){
+  .howto{display:none}
+}
+@media(orientation:portrait){
+  #scr-menu,#scr-loading{top:calc(var(--st) + var(--art-h));justify-content:center;
+    padding-inline:var(--sl) var(--sr);background:linear-gradient(color-mix(in srgb,var(--ink) 85%,var(--neon2)),var(--ink))}
+  body:has(.cover-fallback) .logo-h{position:fixed;top:var(--st);left:0;right:0;height:var(--art-h);display:grid;align-items:center}
+}
+
+/* Loading replaces the menu without covering the rider or either title. */
+.load{display:grid;justify-items:center;gap:8px;padding:16px;margin-block:auto;text-align:center;
+  border-radius:12px;background:color-mix(in srgb,var(--ink) 90%,transparent)}
+.load-ic{font-size:38px;color:var(--mari);animation:putt .3s ease-in-out infinite alternate}
+@keyframes putt{to{transform:translate(2px,-2px) rotate(-3deg)}}
+.load-m{font:italic 900 clamp(21px,2.8vmin,28px)/1.15 var(--display);text-wrap:balance;text-transform:uppercase}
+.load-bar{width:100%;height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:6px}
+.load-bar i{display:block;width:100%;height:100%;background:var(--mari);
+  transform:scaleX(0);transform-origin:left;transition:transform .18s ease-out}
+
+/* Panels: pause, results, error */
+#scr-pause,#scr-result,#scr-error{align-items:center;justify-content:center;background:rgba(5,6,9,.62);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2)}
+.panel{display:grid;justify-items:center;text-align:center;width:min(92vw,640px);max-height:100%;overflow:auto}
+.display{font:italic 900 clamp(52px,12vmin,120px)/.88 var(--display);text-transform:uppercase;letter-spacing:.01em;color:var(--mari);
+  transform:skewX(-9deg);text-shadow:5px 5px 0 #123a7a,0 0 40px rgba(0,0,0,.6)}
+.display.small{font-size:clamp(34px,7vmin,64px)}
+#scr-result.failed .display{color:var(--paper);text-shadow:5px 5px 0 #7a1a12,0 0 40px rgba(0,0,0,.6)}
+.p-score{margin:14px 0 22px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.p-score b{font:italic 900 22px/1 var(--display);color:var(--paper);letter-spacing:.02em}
+.btns{display:grid;gap:10px;width:min(100%,300px)}
+.btns.row{grid-auto-flow:column;grid-auto-columns:1fr;width:min(100%,420px);margin-top:24px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;padding:0 20px;border-radius:4px;border:1.5px solid rgba(245,238,224,.35);
+  background:rgba(9,11,14,.4);font:italic 900 20px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;transform:skewX(-9deg);transition:background .15s,transform .1s,border-color .15s}
+.btn .ic{font-size:18px}
+.btn:hover,.btn:focus-visible{border-color:var(--paper);background:rgba(245,238,224,.1)}
+.btn:active{transform:skewX(-9deg) scale(.96)}
+.btn.primary{background:var(--mari);border-color:var(--mari);color:var(--ink)}
+.btn.primary:hover,.btn.primary:focus-visible{background:#ffc54d}
+.btn:focus-visible{outline-offset:4px}
+.hint{margin-top:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.55}
+.res-mode{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;opacity:.8;margin-bottom:8px}
+.res-reason{margin-top:14px;font-size:clamp(14px,2vmin,17px);font-weight:700;opacity:.9;max-width:460px}
+.res-reason:empty{display:none}
+.res-score{position:relative;margin-top:14px}
+.res-score b{font:italic 900 clamp(56px,11vmin,104px)/1 var(--display);font-variant-numeric:tabular-nums;letter-spacing:.01em}
+.stamp{position:absolute;right:-18px;top:-6px;transform:translateX(100%) rotate(-8deg);padding:5px 10px;border:2.5px solid var(--mari);color:var(--mari);
+  font:italic 900 15px/1 var(--display);text-transform:uppercase;letter-spacing:.08em;border-radius:3px;display:none;white-space:nowrap}
+.stamp.on{display:block;animation:stamp .5s .8s cubic-bezier(.2,1.8,.4,1) both}
+@keyframes stamp{from{opacity:0;transform:translateX(100%) rotate(-8deg) scale(2.2)}}
+.res-prev{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.6;margin-top:2px}
+.stats{display:flex;justify-content:center;gap:clamp(14px,4vw,40px);margin-top:22px;padding-top:18px;border-top:1px solid var(--line);width:100%}
+.stats div{display:grid;justify-items:center;gap:4px}
+.stats b{font:italic 900 clamp(24px,4vmin,34px)/1 var(--display);font-variant-numeric:tabular-nums}
+.stats span{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.65}
+.st-lap{display:none!important}
+[data-mode=endless] .st-lap{display:grid!important}
+.err-ic{font-size:56px;color:var(--mari);margin-bottom:10px}
+.nojs{position:fixed;inset:0;display:grid;place-items:center;z-index:99;background:#090b0e;font-size:18px}
+
+/* ---------- Portrait & small screens ---------- */
+@media (orientation:portrait){
+  .cue{top:22%}
+  .toast{top:41%}
+  .hud-r{flex-direction:column;align-items:flex-end;height:auto;gap:6px;right:calc(var(--sr) + var(--pad));top:calc(var(--st) + var(--pad) + 54px)}
+  [data-screen=pause] .hud-r{right:calc(var(--sr) + var(--pad))}
+  .bubble{max-width:min(60vw,260px)}
+  .stats{flex-wrap:wrap;row-gap:14px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .display{font-size:clamp(40px,14vmin,80px)}
+  .stats{margin-top:12px;padding-top:10px}
+  .btns.row{margin-top:14px}
+  .cue{top:24%}
+}
+@media (prefers-reduced-motion:reduce){
+  .cover,.fx-grain,.fx-speed,.load-ic,.screen.on,.logo,.combo.bump,.stamp.on{animation:none}
+  .load-bar i{transition:none}
+  .cue.now .cue-ring{animation:none}
+  .cue,.bubble{transition:none}
+}
+
+/* Freepi sponsorship uses one link in the menu and on the road. */
+.promo{position:fixed;z-index:50;left:0;right:0;bottom:0;display:flex;align-items:center;
+  justify-content:center;gap:10px;min-height:48px;padding:9px var(--pad) calc(9px + var(--sb));
+  color:var(--paper);background:var(--ink);border-top:1px solid var(--line);
+  font:650 15px/1.25 system-ui,sans-serif;text-decoration:none}
+.promo strong{font-size:1.15em;letter-spacing:-.03em;font-weight:850}
+.promo-mark{display:block;width:1.85em;height:1.85em;flex:none}
+.promo-arrow{width:1.1em;height:1.1em;color:var(--mari);flex:none}
+.promo-start{color:var(--paper);font-weight:600}
+.promo-ride{display:none;align-items:center;gap:.35em}
+.promo-question{color:var(--paper);font-weight:600}
+.promo-action{color:var(--mari);font-weight:850}
+.promo:hover :is(.promo-start,.promo-ride){text-decoration:underline;text-underline-offset:3px}
+.promo:focus-visible{outline:3px solid var(--mari);outline-offset:-4px}
+:is([data-screen=play],[data-screen=pause]) .promo{
+  min-height:calc(36px + var(--sb));padding:7px var(--pad) calc(7px + var(--sb));gap:7px;font-size:13px}
+:is([data-screen=play],[data-screen=pause]) .promo-start{display:none}
+:is([data-screen=play],[data-screen=pause]) .promo>strong{display:none}
+:is([data-screen=play],[data-screen=pause]) .promo-ride{display:flex}
+:is([data-screen=play],[data-screen=pause]) .promo-mark{width:20px;height:20px}
+/* Keep room below the driving controls even on a narrow desktop window. */
+:is([data-screen=play],[data-screen=pause]) #hud{--sb:calc(env(safe-area-inset-bottom,0px) + 36px)}
+@media(min-width:1400px){
+  body:not(.touch):is([data-screen=play],[data-screen=pause]) #hud{--sb:env(safe-area-inset-bottom,0px)}
+  body:not(.touch):is([data-screen=play],[data-screen=pause]) .promo{
+    left:50%;right:auto;transform:translateX(-50%);width:max-content;
+    bottom:calc(var(--sb) + var(--pad) / 3);padding:2px 12px calc(2px + var(--sb));
+    font-size:12px;line-height:1.15;border:1px solid var(--line);
+    border-radius:999px;background:color-mix(in srgb,var(--ink) 94%,transparent)}
+  body:not(.touch):is([data-screen=play],[data-screen=pause]) .promo-ride{
+    min-width:0;flex-direction:column;gap:0;text-align:center}
+  .promo-question,.promo-lead{display:block}
+}
+@media(max-width:760px){.promo{font-size:13px;gap:7px}}
+@media(max-width:365px){.promo{font-size:12px;gap:5px}}
+@media(max-width:580px){
+  :is([data-screen=play],[data-screen=pause]) .promo{font-size:12px;line-height:1.15;
+    padding-block:2px calc(2px + var(--sb))}
+  :is([data-screen=play],[data-screen=pause]) .promo-ride{min-width:0;flex-direction:column;gap:0;text-align:center}
+  .promo-question,.promo-lead{display:block}
+}
+@media(max-height:500px) and (orientation:landscape){.promo{min-height:36px;font-size:12px;padding-block:5px}}
+
+/* free.css — Free Roam menu entry and HUD. Loaded after style.css. */
+
+/* Use the painted poster's quiet shopfront for the ride controls. */
+#scr-menu .modes{gap:10px}
+#scr-menu .mode-delhi.sel{margin:0;border:0;border-radius:8px;background:var(--mari);color:var(--ink);
+  padding:14px 16px;grid-template-columns:auto 1fr;grid-template-areas:"ic name" "ic desc";
+  box-shadow:0 4px 0 color-mix(in srgb,var(--bad) 75%,var(--ink)),0 7px 12px var(--glass)}
+#scr-menu .mode-delhi.sel:hover{background:color-mix(in srgb,var(--mari) 78%,var(--paper))}
+#scr-menu .mode-delhi.sel :is(.mode-name,.mode-ic,.mode-desc){color:var(--ink)}
+#scr-menu .mode-delhi .mode-desc{font-weight:600;line-height:1.3;text-wrap:balance;font-size:13px}
+#scr-menu .mode-delhi .mode-name{font:italic 900 clamp(22px,2.9vmin,28px)/1.1 var(--display);
+  letter-spacing:.01em;white-space:normal;text-wrap:balance}
+#scr-menu .mode-delhi .mode-ic{fill:currentColor;font-size:21px}
+#scr-menu button:focus-visible{outline:3px solid var(--paper);outline-offset:3px;box-shadow:0 0 0 6px var(--ink)}
+#scr-menu .mode-extras{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#scr-menu .btn{transform:none;border-radius:8px;padding:4px 6px;
+  font-size:clamp(18px,2.25vmin,22px);letter-spacing:.025em;line-height:1.08;
+  background:color-mix(in srgb,var(--ink) 91%,transparent);color:var(--paper)}
+#scr-menu .mode-extras .btn{font-size:clamp(16px,2vmin,19px)}
+#scr-menu .mode-desi{border-color:var(--mari);color:var(--mari)}
+#scr-menu .btn:is(:hover,:focus-visible){color:var(--ink);background:var(--paper)}
+#scr-menu .mode-market{grid-column:1/-1}
+@media(orientation:portrait),(max-height:600px),(max-width:1100px){
+  #scr-menu .modes{gap:8px}
+  #scr-menu .btn{height:44px}
+  #scr-menu .mode-delhi.sel{padding:10px 12px;gap:3px 10px}
+  #scr-menu .mode-delhi .mode-desc{font-size:12px}
+}
+@container (max-width:300px){
+  #scr-menu .mode-delhi .mode-name{font-size:18px}
+  #scr-menu .mode-extras .btn{font-size:14px}
+}
+@media(orientation:landscape) and (max-height:460px){
+  #scr-menu .mode-delhi.sel{grid-template-areas:"ic name";min-height:48px}
+  #scr-menu .mode-delhi .mode-desc{display:none}
+}
+@media(orientation:landscape) and (max-height:350px){
+  /* Keep the painted Gali Gali wordmark clear on a short phone. */
+  #scr-menu .menu-wrap{margin-block-start:calc(var(--art-h) * .16)}
+}
+#scr-pause .btn[hidden]{display:none}
+#scr-pause .btn[aria-pressed=true]{border-color:var(--mari);color:var(--mari)}
+#scr-pause{padding-bottom:calc(var(--sb) + var(--pad) + 36px)}
+#scr-pause #tilt-status{margin:0;color:var(--paper);font-size:14px;line-height:1.35;letter-spacing:normal;
+  text-transform:none;opacity:1;text-wrap:balance}
+#scr-pause .btns{max-width:calc(100% - 20px)}
+@media(max-height:620px){
+  #scr-pause .p-score{margin:6px 0 10px}
+  #scr-pause .btns{gap:8px}
+  #scr-pause .btn{min-height:44px;height:auto;padding:6px 10px;font-size:18px}
+}
+@media(max-height:540px) and (min-width:500px){
+  #scr-pause .display{font-size:clamp(34px,10vmin,52px)}
+  #scr-pause .btns{width:min(100%,500px);grid-template-columns:repeat(2,minmax(0,1fr))}
+  #scr-pause :is(.primary,#tilt-status,.btns:not(:has(#tilt-center:not([hidden]))) #tilt-toggle){grid-column:1/-1}
+  #scr-pause .hint.only-fine{margin-top:8px}
+}
+/* ---------- In-game: hide film-mode layers ---------- */
+#fr{display:none;position:absolute;inset:0;pointer-events:none}
+#fr-interact{pointer-events:auto}
+body[data-mode=free] #fr{display:block}
+#fr .fr-lane-stats,#fr .fr-restart,#fr .fr-horde{display:none}
+body[data-mode=free] #hud .rail,body[data-mode=free] #hud .hud-l,body[data-mode=free] #hud .hud-r,
+body[data-mode=free] #hud .cue,body[data-mode=free] #hud .toast,body[data-mode=free] #hud .buddy,
+body[data-mode=free] #hud .keys{display:none}
+body[data-mode=free][data-screen=play] #ride,body[data-mode=free][data-screen=pause] #ride,
+body[data-mode=free][data-screen=play] #world .fx,body[data-mode=free][data-screen=pause] #world .fx,
+body[data-mode=free][data-screen=play] #world .edge,body[data-mode=free][data-screen=pause] #world .edge,
+body[data-mode=free][data-screen=play] #world .flash,body[data-mode=free][data-screen=pause] #world .flash{display:none}
+
+/* Street controls are shared by every lane. */
+body.fr-lane #fr :is(.fr-radar,.fr-trip,.fr-map,.fr-ride,.fr-delhi-credit,#fr-interact,.fr-hail),
+body.fr-lane:not(.fr-foot) #fr .fr-act{display:none}
+/* During a sprint the rider stays beside the fallen scooter until pickup. */
+body.fr-lane.fr-foot .pads,body.fr-lane.fr-foot #fr .fr-keys{display:none}
+body.fr-lane.fr-foot.touch #fr .fr-act{
+  left:50%;transform:translateX(-50%);bottom:calc(var(--sb) + var(--pad) + 24px);width:max-content}
+body.fr-lane.fr-foot.touch #fr .fr-note{
+  top:calc(var(--st) + var(--pad) + 210px);max-width:88vw;padding:5px 10px;border-radius:8px;
+  background:color-mix(in srgb,var(--ink) 88%,transparent)}
+body.fr-lane #fr .fr-dash.boosted{color:var(--mari);box-shadow:0 0 20px rgba(255,179,32,.68)}
+body.fr-lane #fr .fr-lane-stats{position:absolute;left:50%;transform:translateX(-50%);top:calc(var(--st) + var(--pad));
+  display:flex;align-items:center;gap:12px;padding:6px 10px;border:1px solid rgba(245,238,224,.16);border-radius:4px;
+  background:rgba(9,11,14,.64);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px);font-variant-numeric:tabular-nums;
+  text-shadow:0 1px 8px rgba(0,0,0,.8);white-space:nowrap}
+body.fr-lane .fr-lane-stats span{display:flex;align-items:baseline;gap:5px}
+body.fr-lane .fr-lane-stats b{font:800 14px/1 var(--display);color:var(--paper)}
+body.fr-lane .fr-lane-stats em{font-size:8px;font-style:normal;font-weight:800;letter-spacing:.14em;opacity:.62}
+body.fr-lane #fr .fr-restart{display:flex;position:absolute;z-index:3;top:calc(var(--st) + var(--pad) + 54px);right:calc(var(--sr) + var(--pad));
+  align-items:center;gap:7px;height:38px;padding:0 12px;border:1px solid rgba(245,238,224,.24);border-radius:20px;
+  color:var(--paper);background:rgba(9,11,14,.72);font:700 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;
+  pointer-events:auto;touch-action:manipulation}
+body.fr-lane .fr-restart .ic{font-size:15px;color:var(--mari)}
+body.fr-lane .fr-restart .k{min-width:21px;height:21px;font-size:10px}
+body[data-screen=pause].fr-lane .fr-restart{pointer-events:none}
+body.fr-lane .fr-keys .fr-fo,body.fr-lane .fr-keys [data-k=horn],body.fr-lane .fr-keys [data-k=sprint],
+body.fr-lane .fr-keys [data-k=talk],body.fr-lane .fr-keys [data-k=horn]+em,body.fr-lane .fr-keys [data-k=sprint]+em,
+body.fr-lane .fr-keys [data-k=talk]+em{display:none}
+body.fr-lane .fr-lane-stats .fr-best-speed{color:var(--mari)}
+@media (orientation:portrait){body.fr-lane .fr-place{max-width:42vw}}
+
+/* The attribution travels with the full map. */
+.fr-map .fr-delhi-credit{font:500 12px/1.5 system-ui,sans-serif;color:var(--paper);text-align:center}
+.fr-map .fr-delhi-credit a{display:inline-block;padding:3px;color:inherit;text-underline-offset:2px}
+
+/* The pause panel shows the score for the current ride. */
+body[data-mode=free] .p-score{font-size:16px}
+body[data-mode=free] #p-mode{font-size:14px;letter-spacing:.14em}
+body[data-mode=free] .res-score,body[data-mode=free] .res-prev,body[data-mode=free] .stats{display:none}
+
+/* ---------- Radar + place ---------- */
+.fr-nav{position:absolute;z-index:1;top:calc(var(--st) + var(--pad));left:calc(var(--sl) + var(--pad));display:grid;justify-items:start;gap:8px}
+.fr-radar{position:relative;width:clamp(112px,17vmin,164px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(245,238,224,.22);box-shadow:0 6px 24px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.4)}
+.fr-radar canvas{display:block;width:100%;height:100%;border-radius:50%;opacity:.9}
+.fr-radar::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--mari);opacity:0}
+.fr-radar.honk::after{animation:frhonk .55s ease-out}
+@keyframes frhonk{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(1.22)}}
+.fr-place{display:grid;gap:3px;max-width:clamp(150px,26vmin,240px);text-shadow:0 1px 8px rgba(0,0,0,.85)}
+.fr-loc{font:italic 900 clamp(17px,2.6vmin,24px)/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.fr-loc:empty{display:none}
+.fr-dist{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.fr-coins{color:var(--mari);font:800 15px/1.35 system-ui,sans-serif;font-variant-numeric:tabular-nums;transform-origin:left}
+.fr-coins:empty{display:none}
+.fr-tally{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap;font-size:14px;font-variant-numeric:tabular-nums}
+.fr-score{font-weight:800}
+.fr-riders{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--paper);font-variant-numeric:tabular-nums}
+.fr-riders::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);flex:none}
+.fr-riders[hidden]{display:none}
+.fr-points{color:var(--ok);font-size:13px}
+.fr-points:empty{display:none}
+.fr-points.loss{color:color-mix(in srgb,var(--bad) 64%,var(--paper))}
+.fr-pickup{position:absolute;pointer-events:none;left:50%;top:65%;margin:-17px;z-index:0;display:grid;place-items:center;
+  width:34px;height:34px;border-radius:50%;font:900 22px/1 var(--display);background:var(--mari);color:var(--ink);
+  border:3px solid var(--paper);box-shadow:0 4px 0 var(--mari2)}
+@media(prefers-reduced-motion:no-preference){.fr-points.pop{animation:frloc .24s ease-out}}
+.fr-sprint{pointer-events:auto;display:flex;gap:8px;align-items:center;border-radius:20px;font-size:14px;
+  color:var(--ink);background:var(--mari);font-weight:800;min-height:40px;padding:8px 14px;max-width:100%}
+.fr-sprint[hidden],body.touch .fr-sprint .k{display:none}
+.fr-sprint:hover{background:var(--paper)}
+.fr-sprint .k{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:none}
+#fr .fr-race{font-weight:800;color:var(--mari);font-size:15px}
+body.fr-lane .fr-lane-stats em{opacity:1;font-size:11px;letter-spacing:.05em}
+#fr .fr-place{max-width:min(255px,36vw);padding:7px 11px;border-radius:10px;
+  background:color-mix(in srgb,var(--ink) 85%,transparent);text-shadow:none}
+#fr .fr-place .fr-loc{white-space:normal;overflow-wrap:anywhere}
+#fr .fr-dash{background:color-mix(in srgb,var(--ink) 82%,transparent);color:var(--paper)}
+body:not(.touch) #fr .fr-dash{top:auto;bottom:calc(var(--sb) + var(--pad) + 46px);left:auto;
+  right:calc(var(--sr) + var(--pad));transform:none}
+body:not(.touch) #fr #fr-interact{bottom:calc(var(--sb) + var(--pad) + 123px)}
+@media (prefers-reduced-motion:no-preference){
+  #fr .fr-points.pop{animation:frpoints .23s ease-out}
+  @keyframes frpoints{from{transform:translateY(3px)}}
+}
+#dj .dj-btn{display:none}
+@media(max-width:760px), (pointer:coarse){
+  #hud{--fr-place-width:39vw}
+  #fr .fr-place{max-width:var(--fr-place-width);gap:3px;padding:6px 8px}
+  #fr .fr-place .fr-loc{font-size:15px}
+  #fr .fr-tally{font-size:12px;gap:2px 8px}
+  #fr .fr-coins{font-size:14px}
+  #fr .fr-points{font-size:12px}
+  #fr .fr-dist{display:none}
+  #fr .fr-sprint{max-width:38vw;font-size:13px;padding:8px 12px}
+  body.fr-lane #fr .fr-place{max-width:min(50vw,240px)}
+  body.fr-lane.touch #fr .fr-dash{left:auto;right:calc(var(--sr) + var(--pad));transform:none;top:calc(var(--st) + var(--pad) + 52px)}
+  body.fr-lane.touch #fr .fr-restart{top:calc(var(--st) + var(--pad) + 112px);height:44px}
+  body.fr-lane.touch #fr .fr-restart .k{display:none}
+  body.fr-lane #fr .fr-lane-stats{left:calc(var(--sl) + var(--pad));transform:none;top:calc(var(--st) + var(--pad) + 166px)}
+  body.fr-lane #fr .fr-lane-stats span:not(.fr-race){display:none}
+  #fr .fr-race{font-size:13px}
+}
+@media(max-height:520px){
+  #fr .fr-nav{gap:4px}
+  #fr .fr-radar{width:74px}
+  #fr .fr-place .fr-dist,#fr .fr-place .fr-loc{display:none}
+  #fr .fr-sprint{min-height:32px;padding:5px 12px}
+}
+/* Keep the remaining delivery time and heading in the location readout
+   even when a short screen would normally omit distance. */
+#fr .fr-place.fr-delivery :is(.fr-loc,.fr-dist){display:block}
+#fr .fr-place.fr-delivery .fr-dist{font-size:13px;letter-spacing:0;text-transform:none;line-height:1.25}
+@media(prefers-reduced-motion:no-preference){.fr-coins.collected{animation:frloc .35s ease-out}}
+.fr-place.new .fr-loc{animation:frplace .3s ease-out}
+@keyframes frplace{from{transform:translateX(-5px)}}
+@keyframes frloc{from{opacity:0;transform:translateX(-10px)}}
+
+/* ---------- Speed ---------- */
+.fr-dash{position:absolute;left:50%;bottom:calc(var(--sb) + var(--pad));transform:translateX(-50%);display:grid;
+  grid-template-columns:auto auto auto;align-items:baseline;column-gap:6px;text-shadow:0 2px 10px rgba(0,0,0,.75)}
+.fr-gear{align-self:center;display:grid;place-items:center;width:22px;height:22px;border-radius:4px;border:1.5px solid rgba(245,238,224,.4);
+  font:800 12px/1 system-ui,sans-serif;text-shadow:none;transition:background .15s,border-color .15s,color .15s}
+.fr-kmh{font:italic 900 clamp(30px,5vmin,46px)/1 var(--display);font-variant-numeric:tabular-nums;min-width:1.3em;text-align:right}
+.fr-u{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.65}
+.fr-bar{grid-column:1/4;justify-self:center;display:block;width:clamp(90px,14vmin,140px);height:3px;margin-top:6px;border-radius:2px;
+  background:rgba(245,238,224,.16);overflow:hidden;transform:skewX(-20deg)}
+.fr-bar i{display:block;height:100%;background:var(--neon2);transform-origin:0 50%;transform:scaleX(0)}
+.fr-dash.rev .fr-gear{background:var(--bad);border-color:var(--bad);color:#fff}
+.fr-dash.rev .fr-kmh{color:#ffd1cc}
+.fr-dash.rev .fr-bar i{background:var(--bad)}
+
+/* ---------- Talk prompt (button for touch) ---------- */
+.fr-options{position:absolute;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 2 * var(--pad));
+  bottom:calc(var(--sb) + var(--pad) + 150px);display:flex;align-items:center;justify-content:center;gap:8px}
+.fr-talk,.fr-ride{display:none;align-items:center;gap:9px;min-height:44px;
+  padding:7px 14px 7px 7px;border-radius:22px;background:rgba(9,11,14,.62);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:14px;font-weight:800;letter-spacing:.04em;
+  color:var(--paper);
+  pointer-events:none;touch-action:none}
+.fr-talk.on,.fr-ride.on{display:flex;pointer-events:auto}
+.fr-talk .k,.fr-ride .k{min-width:28px;height:28px;border-radius:14px;background:var(--mari);color:var(--ink);border-color:var(--mari);border-bottom-width:1px}
+.fr-talk .ic,.fr-ride .ic{display:none;font-size:20px;color:var(--mari);margin-left:5px}
+.fr-talk:active,.fr-ride:active{background:rgba(255,179,32,.3)}
+body.touch .fr-talk,body.touch .fr-ride{padding:10px 18px 10px 12px;font-size:15px}
+body.touch .fr-talk .k,body.touch .fr-ride .k{display:none}
+body.touch .fr-talk .ic,body.touch .fr-ride .ic{display:block}
+/* Ride pill: an outlined twin of Talk (secondary action), so the pair reads as two choices, not one bar.
+   Beside Talk the two centre together; alone it takes Talk's place. Drop-off goes marigold-filled. */
+.fr-ride{white-space:nowrap}
+.fr-ride .k{background:transparent;color:var(--mari);border:1.5px solid var(--mari)}
+.fr-ride-t i{font-style:normal;color:var(--mari)}
+.fr-ride.fr-drop{border-color:rgba(255,179,32,.6)}
+.fr-ride.fr-drop .k{background:var(--mari);color:var(--ink)}
+@media (max-width:520px){#fr.fr-pair .fr-ride-t i{display:none}}
+/* Looking back at the passenger: clear the middle of the frame. Speed steps away, and
+   on keyboard the Drop-off/Talk pills and subtitle drop to the bottom edge, one legend row up. */
+#fr.fr-looking .fr-dash{opacity:0;visibility:hidden}
+:where(body:not(.touch)) #fr.fr-looking .fr-options{bottom:calc(var(--sb) + var(--pad) + 44px)}
+:where(body:not(.touch)) #fr.fr-looking .fr-sub{bottom:calc(var(--sb) + var(--pad) + 96px)}
+
+/* ---------- Walk / Ride + Whistle (bottom-left row: free in Free Roam; above the steer pads on touch) ---------- */
+.fr-act{position:absolute;left:calc(var(--sl) + var(--pad));bottom:calc(var(--sb) + var(--pad));display:flex;align-items:center;gap:6px}
+.fr-walk{pointer-events:auto;
+  display:flex;align-items:center;gap:7px;height:36px;padding:0 13px 0 6px;border-radius:18px;font-size:13px;font-weight:800;
+  letter-spacing:.04em;white-space:nowrap;background:var(--glass);border:1px solid var(--line);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .2s,transform .15s,background .15s,border-color .2s}
+.fr-walk:hover{background:rgba(30,34,42,.7)}
+.fr-walk:active{transform:scale(.94)}
+.fr-walk .k{min-width:24px;height:24px;padding:0;border-radius:12px;background:var(--mari);color:var(--ink);border-color:var(--mari);border-bottom-width:1px}
+.fr-walk-ic{display:none;font-size:18px;color:var(--mari)}
+.fr-walk-arw{display:none;width:16px;height:16px;fill:var(--neon2)}
+.fr-walk em{font-style:normal;color:var(--neon2);font-variant-numeric:tabular-nums}
+.fr-walk em:empty{display:none}
+/* Switch ink and backing together as the target changes under a thumb. */
+#fr .fr-walk:is(.ride,.busy,.take,.cab,.rider,.driver,.far,.find){
+  opacity:1;background:color-mix(in srgb,var(--ink) 94%,transparent);
+  transition:opacity .2s,transform .15s,border-color .2s}
+#fr .fr-walk:is(.ride,.busy){border-color:color-mix(in srgb,var(--paper) 38%,var(--ink))}
+.fr-walk:is(.near,.back){border-color:var(--mari);box-shadow:0 0 0 3px rgba(255,179,32,.18)}
+.fr-walk.far .k{background:rgba(245,238,224,.55);border-color:transparent}
+.fr-walk.far .fr-walk-arw{display:block}
+.fr-walk.nudge{animation:shake .4s}
+[data-screen=pause] .fr-walk,[data-screen=pause] .fr-hail{pointer-events:none}
+body.touch .fr-act{bottom:calc(var(--sb) + var(--pad) + clamp(68px,13vmin,92px) + 14px)}
+body.touch .fr-walk{height:44px;padding:0 16px 0 12px;font-size:14px}
+body.touch .fr-walk .k{display:none}
+body.touch .fr-walk-ic{display:block}
+body.touch .fr-walk.far .fr-walk-ic{display:none}
+/* On foot, show the whistle shortcut or a short name below its touch icon. */
+.fr-hail{display:none;pointer-events:auto;align-items:center;gap:6px;height:36px;padding:0 10px 0 6px;border-radius:18px;
+  background:var(--glass);border:1px solid var(--line);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  transition:transform .15s,background .15s}
+#fr.foot .fr-hail:not([hidden]){display:flex}
+.fr-hail:hover{background:rgba(30,34,42,.7)}
+.fr-hail:active{transform:scale(.94)}
+.fr-hail .k{min-width:24px;height:24px;padding:0;border-radius:12px;background:rgba(245,238,224,.14);border-color:rgba(245,238,224,.3);border-bottom-width:1px}
+.fr-hail .ic{font-size:18px;color:var(--mari)}
+.fr-hail.blow{animation:frblow .5s ease-out}
+@keyframes frblow{0%{box-shadow:0 0 0 0 rgba(255,179,32,.55)}100%{box-shadow:0 0 0 10px rgba(255,179,32,0)}}
+body.touch .fr-hail{width:56px;height:44px;padding:0;flex-direction:column;gap:2px;justify-content:center;border-radius:18px}
+body.touch .fr-hail::after{content:"Whistle";font:800 10px/1 system-ui,sans-serif;color:var(--paper)}
+body.touch .fr-hail .k{display:none}
+body.touch .fr-hail .ic{font-size:21px}
+
+/* On foot: no scooter dashboard, legend swaps ride/horn for walk/jog, the touch horn pad becomes Jog */
+#fr.foot .fr-dash,#fr.foot .fr-ro,#fr:not(.foot) .fr-fo{display:none}
+body.fr-foot .pad-horn .ic{display:none}
+body.fr-foot .pad-horn::after{content:"Jog";font:800 11px/1 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+
+/* ---------- Dialogue + notices ---------- */
+.fr-sub{position:absolute;left:50%;bottom:calc(var(--sb) + var(--pad) + 84px);width:max-content;max-width:min(78vw,620px);
+  transform:translate(-50%,6px);text-align:center;opacity:0;transition:opacity .25s,transform .3s}
+.fr-sub.on{opacity:1;transform:translate(-50%,0)}
+.fr-sub b{display:block;width:fit-content;margin:0 auto 3px;background:var(--ink);padding:2px 6px;border-radius:3px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mari)}
+.fr-sub b:empty{display:none}
+.fr-sub.help b{color:var(--neon2)}
+.fr-sub span{display:inline;padding:3px 9px;border-radius:3px;background:rgba(9,11,14,.66);font-size:clamp(15px,2.2vmin,19px);line-height:1.6;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone}
+.fr-note{position:absolute;left:50%;top:calc(var(--st) + var(--pad) + 64px);transform:translate(-50%,-6px);width:max-content;max-width:min(56vw,560px);text-align:center;
+  font:italic 900 clamp(18px,3vmin,28px)/1 var(--display);text-transform:uppercase;letter-spacing:.03em;
+  text-shadow:0 2px 0 rgba(0,0,0,.5),0 0 18px rgba(0,0,0,.6);opacity:0;transition:opacity .3s,transform .3s}
+.fr-note.on{opacity:1;transform:translate(-50%,0);transition-duration:.12s}
+body.fr-story:has(#market-story.on.compact) .fr-note,
+.fr-note.cup{padding:6px 10px;border-radius:10px;background:var(--ink);color:var(--paper);text-shadow:none;line-height:1.2}
+@media(max-width:670px){
+  body.touch #fr .fr-note.cup{top:calc(var(--st) + var(--pad) + 110px);
+    left:calc(var(--sl) + var(--pad) + var(--fr-place-width,39vw) + 8px);right:calc(var(--sr) + var(--pad));
+    transform:none;margin-inline:auto;width:fit-content;max-width:none;font-size:16px}
+}
+.fr-note.bad{color:#ffb0a8}
+.fr-note.near{color:var(--mari)}
+.fr-note.find{color:#8ff0c4}
+
+/* The radar is also the street-map button */
+.fr-mapbtn{position:absolute;inset:0;border-radius:50%;pointer-events:auto;cursor:zoom-in;background:none;border:0;padding:0;touch-action:none}
+.fr-mapbtn:hover{box-shadow:inset 0 0 0 2px rgba(245,238,224,.28)}
+
+/* ---------- Trip chip (radar column while someone rides pillion): name · km · look back ---------- */
+.fr-trip{display:none;align-items:center;gap:7px;height:30px;padding:0 3px 0 9px;border-radius:15px;background:rgba(9,11,14,.72);
+  border:1px solid rgba(255,179,32,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap}
+.fr-trip.on{display:flex;animation:frloc .4s ease-out}
+.fr-trip > .ic{font-size:16px;color:var(--mari)}
+.fr-trip-n{font:800 11px/1 system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.fr-trip-km{font-size:12px;font-variant-numeric:tabular-nums;opacity:.7}
+.fr-look{pointer-events:auto;touch-action:none;display:flex;align-items:center;gap:5px;height:24px;padding:0 9px 0 2px;border-radius:12px;
+  font-size:12px;font-weight:800;letter-spacing:.03em;background:rgba(245,238,224,.1);transition:background .15s,color .15s,transform .15s}
+.fr-look:hover{background:rgba(245,238,224,.18)}
+.fr-look:active{transform:scale(.94)}
+.fr-look .k{min-width:20px;height:20px;padding:0;border-radius:10px;font-size:11px;border-bottom-width:1px;
+  background:rgba(245,238,224,.18);border-color:rgba(245,238,224,.4)}
+.fr-look .ic{display:none;font-size:16px}
+#fr.fr-looking .fr-look{background:var(--mari);color:var(--ink)}
+#fr.fr-looking .fr-look .k{background:var(--ink);color:var(--mari);border-color:var(--ink)}
+body.touch .fr-look{height:32px;padding:0 12px 0 10px;border-radius:16px}
+body.touch .fr-look .k{display:none}
+body.touch .fr-look .ic{display:block}
+body.touch .fr-trip{height:38px;border-radius:19px}
+[data-screen=pause] .fr-look,[data-screen=pause] .fr-ride{pointer-events:none}
+/* The chip joins the radar column, so the rider-bars speed plate steps down one more row (see --fr-al below). */
+
+[data-screen=pause] .fr-mapbtn,[data-screen=pause] .fr-map{pointer-events:none}
+
+/* ---------- Street map (tap the radar; tap again to close) ---------- */
+.fr-map{position:absolute;z-index:2;left:50%;top:50%;width:min(88vw,560px);height:min(88vh,760px);padding:0;border-radius:16px;
+  background:rgba(11,17,23,.96);border:1px solid var(--line);box-shadow:0 18px 60px rgba(0,0,0,.6);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);cursor:zoom-out;touch-action:none;
+  opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-48%) scale(.97);
+  transition:opacity .2s,transform .25s ease-out,visibility .2s}
+.fr-map.on{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,-50%)}
+.fr-map canvas{position:absolute;inset:34px 10px 10px;width:calc(100% - 20px);height:calc(100% - 44px)}
+.fr-map-t{position:absolute;left:14px;top:11px;right:14px;display:flex;justify-content:space-between;
+  font:800 11px/1 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--mari)}
+.fr-map-t em{font-style:normal;color:var(--paper);letter-spacing:.08em}
+#fr .fr-map{width:min(92vw,920px);height:min(86dvh,650px);display:flex;flex-direction:column;
+  background:color-mix(in srgb,var(--ink) 96%,transparent);padding:10px;gap:8px;cursor:default;touch-action:manipulation}
+.fr-close{position:relative;flex:1;min-height:110px;border-radius:10px;cursor:zoom-out}
+.fr-map .fr-map-t{letter-spacing:.08em;gap:6px;align-items:center}
+.fr-map .fr-map-t span{color:var(--paper)}
+.fr-stops,.fr-stops [role=group]{display:flex;gap:6px}
+.fr-legend{display:flex;align-items:center;justify-content:center;gap:clamp(6px,2.5vw,24px);
+  font:600 12px/1.5 system-ui,sans-serif;color:var(--paper);flex-wrap:wrap}
+.fr-legend span{display:inline-flex;align-items:center;gap:4px}
+.fr-legend :is(b,.ic){color:var(--mari)}
+.fr-legend span:nth-child(3) b{color:var(--paper)}
+.fr-legend .ic{font-size:16px}
+.fr-stops [role=group]{flex:1;flex-wrap:wrap}
+.fr-stops [role=group]::before{content:attr(aria-label);flex-basis:100%;padding-inline:2px;
+  font:750 11px/1.15 system-ui,sans-serif;color:var(--paper);text-transform:uppercase;letter-spacing:.08em}
+.fr-stops[hidden]{display:none}
+.fr-stops [role=group][hidden]{display:none}
+.fr-stops button{flex:1;min-height:44px;line-height:1.25;font-size:14px;padding:6px;
+  color:var(--paper);background:color-mix(in srgb,var(--ink) 82%,var(--paper));border-radius:10px}
+.fr-stops [role=group]:first-child button{color:var(--mari)}
+.fr-stops button:hover,.fr-stops [role=group] button:focus-visible{background:var(--paper);color:var(--ink)}
+@media (max-width:720px){
+  .fr-stops{flex-direction:column}
+  .fr-stops button{font-size:13px}
+  #fr .fr-map{height:min(85dvh,580px)}
+  .fr-map .fr-map-t{left:6px;right:6px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.fr-map,.fr-map.on{transition:none}}
+@media(max-height:520px){
+  #fr .fr-map{height:calc(100dvh - 60px - var(--sb));top:calc(50% - 18px);padding:6px;gap:4px;overflow:auto}
+  .fr-map .fr-close{min-height:72px}
+  .fr-stops{flex-direction:row}
+  .fr-stops button{font-size:12px;padding:3px}
+  .fr-stops [role=group]{gap:3px}
+}
+
+
+/* ---------- Lost bike: walk button turns into the recovery compass ---------- */
+.fr-walk.find .fr-walk-arw{display:block;fill:#5fe0a8}
+.fr-walk.find em{color:#8ff0c4}
+.fr-walk.find .k{background:rgba(245,238,224,.55);border-color:transparent}
+.fr-walk:is(.take,.cab){border-color:#5fe0a8;box-shadow:0 0 0 3px rgba(95,224,168,.2)}
+.fr-walk:is(.take,.cab) .k{background:#5fe0a8;border-color:#5fe0a8}
+#fr .fr-walk:is(.near,.back,.lift,.recover){background:var(--mari);color:var(--ink);border-color:var(--mari);
+  box-shadow:0 0 0 3px rgba(255,179,32,.2);transition-property:transform,opacity}
+#fr .fr-walk:is(.near,.back,.lift,.recover) :is(.fr-walk-ic,.fr-walk-arw){color:var(--ink);fill:var(--ink)}
+#fr .fr-walk:is(.near,.back,.lift,.recover) .k{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.fr-walk.none{opacity:.5}
+body.touch .fr-walk.find .fr-walk-ic{display:none}
+
+/* ---------- Key legend (desktop) ---------- */
+.fr-keys{position:absolute;right:calc(var(--sr) + var(--pad));bottom:calc(var(--sb) + var(--pad));display:flex;align-items:center;gap:6px;
+  padding:6px 10px;border-radius:8px;background:color-mix(in srgb,var(--ink) 94%,transparent);
+  font-size:14px;transition:background 1.2s}
+.fr-keys .k{font-size:13px}
+.fr-keys .k-wide{font-size:12px}
+.fr-keys em{font-style:normal}
+.fr-keys.dim{background:color-mix(in srgb,var(--ink) 84%,transparent)}
+body.touch .fr-keys{display:none}
+/* The chapter shows the same scooter through Pick up & ride. Keep B usable
+   from the keyboard without advertising a second pickup button. */
+body.fr-story #fr:has(.fr-walk.lift) #fr-interact.pickup,
+body.fr-delhi #fr.fr-driving #fr-interact,
+body.fr-story:has(#market-story.on:not(.compact)) #fr #fr-interact{display:none}
+body.touch.fr-story #fr .fr-dist{display:none}
+
+/* ---------- Touch + portrait ---------- */
+body.touch .fr-dash{top:calc(var(--st) + var(--pad));bottom:auto}
+body.touch .fr-sub{bottom:calc(var(--sb) + var(--pad) + clamp(150px,30vmin,190px))}
+body.touch .fr-options{bottom:calc(var(--sb) + var(--pad) + clamp(210px,40vmin,260px))}
+body.touch .fr-note{top:calc(var(--st) + var(--pad) + 92px)}
+/* Clear the centered chapter on wide screens. Phones leave a slot above it. */
+body.fr-story:has(#market-story.on.compact) .fr-note{top:calc(var(--st) + var(--pad) + 128px)}
+@media(max-width:760px){
+  body.fr-story:has(#market-story.on.compact) .fr-note{
+    top:calc(var(--st) + var(--pad) + 72px);font-size:16px}
+}
+body.fr-foot:not(.fr-lane) #fr:has(.fr-walk:is(.lift,.recover)) .fr-note{
+  color:var(--mari);background:color-mix(in srgb,var(--ink) 90%,transparent);
+  padding:7px 11px;border-radius:10px;line-height:1.15}
+@media (max-width:760px) and (orientation:portrait){
+  body.fr-foot:not(.fr-lane) .fr-note{top:35%;max-width:78vw}
+}
+@media (orientation:portrait){
+  .fr-radar{width:clamp(96px,26vmin,132px)}
+  .fr-place{max-width:40vw}
+}
+
+/* Zombie Horde reuses the ride HUD, with wave status and combat controls in place of street offers. */
+body.fr-zombies #fr .fr-alert{display:none!important}
+body.fr-zombies #fr :is(.fr-sprint,.fr-hail,.fr-options,.fr-trip,.fr-sub),
+body.fr-zombies #fr-interact{display:none!important}
+body.fr-zombies #fr .fr-keys :is([data-k=talk],[data-k=talk]+em,[data-k=sprint],[data-k=sprint]+em),
+body.fr-zombies #fr .fr-keys :is([data-k=horn],[data-k=horn]+em),body.fr-zombies #fr .fr-keys .fr-fo{display:none!important}
+body.fr-zombies #fr .fr-map .fr-stops,body.fr-zombies #fr .fr-map .fr-legend span:last-child{display:none!important}
+body.fr-zombies #fr .fr-horde{position:absolute;z-index:2;top:calc(var(--st) + var(--pad) + 4px);left:50%;right:auto;transform:translateX(-50%);
+  width:min(420px,calc(100vw - var(--sl) - var(--sr) - 320px));min-height:42px;display:grid;
+  grid-template-columns:auto repeat(3,minmax(38px,auto));align-items:center;justify-content:space-between;gap:10px;
+  padding:5px 10px;border:1px solid rgba(245,238,224,.2);border-radius:5px;background:rgba(9,11,14,.88);
+  box-shadow:0 5px 18px rgba(0,0,0,.35);font-variant-numeric:tabular-nums;text-shadow:0 1px 8px rgba(0,0,0,.85)}
+body.fr-zombies #fr:not(.horde-on) .fr-horde{display:none}
+body.fr-zombies #fr .fr-horde-wave{font:italic 900 13px/1 var(--display);letter-spacing:.08em;color:var(--mari);white-space:nowrap}
+body.fr-zombies #fr .fr-horde span{display:grid;gap:2px;justify-items:center}
+body.fr-zombies #fr .fr-horde em{font-size:12px;font-style:normal;font-weight:800;letter-spacing:.02em;color:var(--paper)}
+body.fr-zombies #fr .fr-horde strong{font:800 15px/1 var(--display);color:var(--paper)}
+body.fr-zombies #fr .fr-horde-next{font-size:12px;font-weight:800;letter-spacing:.02em;color:var(--mari);white-space:nowrap}
+@media(max-width:760px), (max-height:500px) and (orientation:landscape){
+  body.fr-zombies #fr .fr-horde{left:auto;right:calc(var(--sr) + var(--pad));top:calc(var(--st) + var(--pad) + 62px);
+    transform:none;width:min(204px,52vw);grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-areas:"wave wave" "left down" "next next";justify-content:stretch;gap:5px 8px;padding:7px 9px}
+  body.fr-zombies #fr .fr-horde-wave{grid-area:wave;justify-self:center}
+  body.fr-zombies #fr .fr-horde > span:nth-of-type(1){grid-area:left}
+  body.fr-zombies #fr .fr-horde > span:nth-of-type(2){grid-area:down}
+  body.fr-zombies #fr .fr-horde-next{grid-area:next;justify-self:center}
+}
+@media(max-width:760px){
+  body:is(.fr-zombies,.fr-desi):not(.touch) #fr .fr-arm{left:auto;right:calc(var(--sr) + var(--pad));
+    top:calc(var(--st) + var(--pad) + 136px)}
+}
+
+/* Horde health, aim and attack feedback. The controls sit above the right steer pad on touch. */
+.fr-hurt{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .12s;
+  box-shadow:inset 0 0 22vmin rgba(200,30,20,.82)}
+.fr-aim{position:absolute;z-index:1;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;
+  opacity:0;transform:scale(1.25);pointer-events:none;transition:opacity .15s,transform .2s cubic-bezier(.2,1.4,.4,1)}
+.fr-aim.on{opacity:.88;transform:scale(1)}
+.fr-aim::before,.fr-aim::after,.fr-aim i::before,.fr-aim i::after{content:"";position:absolute;width:8px;height:8px;border:2px solid var(--paper);filter:drop-shadow(0 0 2px rgba(0,0,0,.8))}
+.fr-aim::before{left:0;top:0;border-right:0;border-bottom:0}.fr-aim::after{right:0;top:0;border-left:0;border-bottom:0}
+.fr-aim i::before{left:0;bottom:0;border-right:0;border-top:0}.fr-aim i::after{right:0;bottom:0;border-left:0;border-top:0}
+.fr-aim.hit{animation:fraim .32s ease-out}
+.fr-aim.hit::before,.fr-aim.hit::after,.fr-aim.hit i::before,.fr-aim.hit i::after{border-color:var(--mari)}
+@keyframes fraim{0%{transform:scale(.7)}60%{transform:scale(1.18)}100%{transform:scale(1)}}
+.fr-hp{position:absolute;inset:-6px;border-radius:50%;opacity:0;pointer-events:none;transition:opacity .35s;
+  background:conic-gradient(#8ff0c4 calc(var(--hp,1)*360deg),rgba(245,238,224,.18) 0);
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px));
+  mask:radial-gradient(farthest-side,transparent calc(100% - 3.5px),#000 calc(100% - 3px))}
+.fr-hp.on{opacity:1}
+.fr-hp.low{background:conic-gradient(var(--bad) calc(var(--hp,1)*360deg),rgba(245,238,224,.18) 0);animation:frpulse 1s ease-in-out infinite}
+.fr-arm{display:none;position:absolute;z-index:3;right:calc(var(--sr) + var(--pad));top:calc(var(--st) + var(--pad) + 52px);bottom:auto;
+  align-items:center;gap:4px;padding:4px;border:1px solid rgba(245,238,224,.24);border-radius:22px;
+  background:rgba(9,11,14,.9);box-shadow:0 6px 22px rgba(0,0,0,.4);color:var(--paper)}
+body:is(.fr-zombies,.fr-desi) #fr.armed .fr-arm{display:flex}
+.fr-arm button{pointer-events:auto;touch-action:manipulation;color:inherit;font:inherit}
+.fr-wpn,.fr-strike{display:flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 12px 0 4px;
+  border:1px solid transparent;border-radius:18px;background:transparent;color:inherit;font-size:14px;font-weight:800}
+.fr-wpn .k,.fr-strike .k{min-width:24px;height:24px;padding:0;border-radius:12px}
+.fr-wpn .k{background:rgba(245,238,224,.16);color:var(--paper)}
+.fr-wpn .ic,.fr-strike .ic{font-size:20px;color:var(--mari)}
+.fr-wpn b{min-width:3.6em;text-align:left}
+.fr-slots{display:flex;gap:2px;padding:0 6px;border-inline:1px solid rgba(245,238,224,.2)}
+.fr-slots button{width:24px;height:30px;padding:0;border:1px solid transparent;border-radius:5px;background:none;color:var(--paper);font-weight:800}
+.fr-slots button.on{border-color:var(--mari);color:var(--mari);background:rgba(255,179,32,.13)}
+.fr-strike{position:relative;overflow:hidden;padding:0 8px 0 4px}
+.fr-strike .k{background:var(--mari);color:var(--ink)}
+.fr-strike::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:conic-gradient(rgba(9,11,14,.62) calc(var(--cd,0)*360deg),transparent 0)}
+.fr-strike.wait .k{background:color-mix(in srgb,var(--mari) 55%,var(--ink))}
+body:is(.fr-zombies,.fr-desi) #fr :is(.fr-wpn,.fr-strike,.fr-slots button):focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+[data-screen=pause] .fr-arm button{pointer-events:none}
+body.touch .fr-arm{top:auto;bottom:calc(var(--sb) + var(--pad) + clamp(78px,15vmin,104px) + clamp(48px,8.6vmin,62px) + 6px);gap:10px;
+  padding:0;border:0;background:none;box-shadow:none}
+body.touch .fr-arm .k,body.touch .fr-slots{display:none}
+body.touch .fr-arm :is(.fr-wpn,.fr-strike){flex-direction:column;gap:2px;font:800 12px/1.1 system-ui,sans-serif}
+body.touch .fr-wpn b{min-width:0;text-align:center}
+body.touch .fr-strike::before{content:attr(aria-label);order:1}
+body.touch .fr-wpn::after{content:attr(aria-label);font-weight:600;color:var(--mari)}
+body.touch .fr-wpn,body.touch .fr-strike{border-color:rgba(245,238,224,.4);background:rgba(9,11,14,.86);backdrop-filter:blur(6px)}
+body.touch .fr-wpn{min-width:94px;height:60px;padding:0 8px;border-radius:18px}
+body.touch .fr-strike{width:60px;height:60px;padding:0;border-color:var(--mari);border-radius:30px;background:rgba(40,28,6,.9)}
+body.touch .fr-strike .ic{font-size:28px}
+body.fr-fight.touch .fr-strike{box-shadow:0 0 0 4px rgba(255,179,32,.2)}
+.fr-down{position:absolute;z-index:5;inset:0;display:grid;place-content:center;justify-items:center;gap:8px;
+  opacity:0;visibility:hidden;background:radial-gradient(circle,rgba(9,11,14,.35),rgba(9,11,14,.88));transition:opacity .35s,visibility .35s}
+.fr-down.on{opacity:1;visibility:visible}
+.fr-down b{font:italic 900 clamp(40px,9vmin,84px)/1 var(--display);text-transform:uppercase;letter-spacing:.02em;color:#ffb0a8}
+.fr-down span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper);font-variant-numeric:tabular-nums}
+body:has(.fr-down.on) #fr>*:not(.fr-down):not(.fr-hurt){opacity:0}
+@media(prefers-reduced-motion:reduce){.fr-hp.low,.fr-aim.hit,.fr-arm.swap .fr-wpn{animation:none}}
+/* Tall/narrow views: the film-route gate banner (a 3D sign ~2.7 m up, delivery.js) sweeps through the
+   top-left column as you ride under it, and its text read straight into the place name. A dark plate
+   keeps the name legible; the negative margins cancel the padding, so nothing below it moves. */
+@media (orientation:portrait),(max-width:760px){
+  .fr-place{padding:4px 10px;margin:0;border-radius:10px;background:rgba(9,11,14,.72);
+    -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+}
+@media (max-height:500px) and (orientation:landscape){
+  .fr-radar{width:clamp(84px,22vmin,112px)}
+  .fr-options{bottom:calc(var(--sb) + var(--pad) + 120px)}
+  .fr-sub{bottom:calc(var(--sb) + var(--pad) + 70px)}
+  body.touch .fr-sub{bottom:calc(var(--sb) + var(--pad) + 120px)}
+  body.touch .fr-options{bottom:calc(var(--sb) + var(--pad) + 170px)}
+}
+/* Narrow keyboard screens: the ~410px key legend reaches bottom centre, so lift the speed
+   readout (and the dialogue/talk stack above it) one legend row; let the legend wrap if needed. */
+/* :where() keeps these at single-class weight so body.touch and later skins still win. */
+@media (max-width:1000px){
+  :where(body:not(.touch)) .fr-keys{max-width:calc(100vw - var(--sl) - var(--sr) - 2 * var(--pad));flex-wrap:wrap;justify-content:flex-end;row-gap:6px}
+  :where(body:not(.touch)) .fr-dash{bottom:calc(var(--sb) + var(--pad) + 40px)}
+  :where(body:not(.touch)) .fr-sub{bottom:calc(var(--sb) + var(--pad) + 124px)}
+  :where(body:not(.touch)) .fr-options{bottom:calc(var(--sb) + var(--pad) + 190px)}
+  :where(body:not(.touch)) .fr-act{bottom:calc(var(--sb) + var(--pad) + 40px)}
+}
+@media (max-width:460px){
+  :where(body:not(.touch)) .fr-dash{bottom:calc(var(--sb) + var(--pad) + 74px)}
+  :where(body:not(.touch)) .fr-sub{bottom:calc(var(--sb) + var(--pad) + 158px)}
+  :where(body:not(.touch)) .fr-options{bottom:calc(var(--sb) + var(--pad) + 224px)}
+  :where(body:not(.touch)) .fr-act{bottom:calc(var(--sb) + var(--pad) + 74px)}
+}
+/* ---------- WebGL rider bars (body.rider-bars: seated, bars drawing) ----------
+   The bars fill the bottom ~31vh; the dial window starts ~20-22vh up. :where() keeps every rule here at
+   single-class weight, so portrait.css (the social capture, loaded later) wins wherever it sets a value;
+   it resets the placement props changed below. */
+
+/* Speed + gear on a dark glass plate: readable over sun, skin, road and the bars alike. */
+:where(body.rider-bars,body.fr-cab) .fr-dash{padding:6px 12px 7px 8px;border-radius:12px;text-shadow:none;
+  background:rgba(9,11,14,.7);border:1px solid rgba(245,238,224,.16);box-shadow:0 4px 18px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+:where(body.rider-bars) .fr-gear{border-color:rgba(245,238,224,.7)}
+:where(body.rider-bars) .fr-u{opacity:.85}
+:where(body.rider-bars) .fr-bar{justify-self:stretch;width:auto}
+
+/* Keyboard: the plate leaves the bars entirely and sits under the radar + place name (top-left
+   column; #dj keeps a 150px left gutter for it on narrow screens). Top = radar + gap + one-line
+   place block (loc <=24px + dist ~14px) + gap. Touch keeps its top-centre speed. */
+/* --fr-al: while someone rides pillion (body.fr-with-guest) the trip chip joins that column, so the
+   plate steps down one chip. */
+body{--fr-al:0px}
+body.fr-with-guest{--fr-al:38px}
+:where(body.rider-bars:not(.touch),body.fr-cab:not(.touch)) .fr-dash{left:calc(var(--sl) + var(--pad));bottom:auto;transform:none;
+  top:calc(var(--st) + var(--pad) + clamp(112px,17vmin,164px) + 89px + var(--fr-al));transition:top .25s}
+:where(body.rider-bars:not(.touch),body.fr-cab:not(.touch)) .fr-loc{white-space:nowrap}
+@media (orientation:portrait){
+  :where(body.rider-bars:not(.touch),body.fr-cab:not(.touch)) .fr-dash{top:calc(var(--st) + var(--pad) + clamp(96px,26vmin,132px) + 89px + var(--fr-al))}
+}
+@media (max-height:500px) and (orientation:landscape){
+  :where(body.rider-bars:not(.touch),body.fr-cab:not(.touch)) .fr-dash{top:calc(var(--st) + var(--pad) + clamp(84px,22vmin,112px) + 84px + var(--fr-al))}
+}
+
+/* Talk pill rests on the top of the fairing, just above the dial window, so it stays off a close
+   speaker's body; the subtitle grows upward from just above the pill, so the two never overlap.
+   Floors keep both clear of the legend/Walk rows (keyboard) and the steer pads (touch). */
+:where(body.rider-bars) .fr-options{bottom:max(calc(var(--sb) + var(--pad) + 40px), 23vh)}
+:where(body.rider-bars) .fr-sub{bottom:calc(max(var(--sb) + var(--pad) + 40px, 23vh) + 52px)}
+@media (max-width:1000px){
+  :where(body.rider-bars:not(.touch)) .fr-options{bottom:max(calc(var(--sb) + var(--pad) + 86px), 23vh)}
+  :where(body.rider-bars:not(.touch),body.fr-cab:not(.touch)) .fr-sub{bottom:calc(max(var(--sb) + var(--pad) + 86px, 23vh) + 52px)}
+}
+@media (max-width:460px){
+  :where(body.rider-bars:not(.touch)) .fr-options{bottom:max(calc(var(--sb) + var(--pad) + 120px), 23vh)}
+  :where(body.rider-bars:not(.touch),body.fr-cab:not(.touch)) .fr-sub{bottom:calc(max(var(--sb) + var(--pad) + 120px, 23vh) + 52px)}
+}
+body.rider-bars.touch .fr-options{bottom:max(calc(var(--sb) + var(--pad) + clamp(150px,30vmin,190px)), 23vh)}
+body.rider-bars.touch .fr-sub{bottom:calc(max(var(--sb) + var(--pad) + clamp(150px,30vmin,190px), 23vh) + 58px)}
+@media (max-height:500px) and (orientation:landscape){
+  body.rider-bars.touch .fr-options{bottom:max(calc(var(--sb) + var(--pad) + 120px), 23vh)}
+  body.rider-bars.touch .fr-sub{bottom:calc(max(var(--sb) + var(--pad) + 120px, 23vh) + 58px)}
+}
+@media (prefers-reduced-motion:reduce){
+  .fr-radar.honk::after,.fr-place.new .fr-loc,.fr-walk.nudge,.fr-hail.blow,.fr-trip.on{animation:none}
+}
+
+/* Keep the odometer readable against the light stone paving. */
+body:not(.fr-lane) .fr-place{background:color-mix(in srgb,var(--ink) 78%,transparent);
+  padding:6px 10px;border-radius:10px;text-shadow:none}
+
+#fr :is(button,a):focus-visible,#market-story button:focus-visible{outline:3px solid var(--paper);
+  box-shadow:0 0 0 5px var(--ink);outline-offset:1px}
+#fr .fr-map.on{z-index:12;box-shadow:0 0 0 100vmax rgba(9,11,14,.54)}
+body.fr-mapping #fr > :not(.fr-map),body.fr-mapping .pads,body.fr-mapping #market-story,
+body.fr-mapping .sys{visibility:hidden}
+
+/* The Last Screening uses the existing story card for dialogue and collapses
+   to the current destination between hand-offs, keeping the street clear. */
+#market-story{position:absolute;display:none;left:50%;transform:translateX(-50%);
+  top:calc(var(--st) + var(--pad));width:min(510px,56vw);z-index:6;
+  color:var(--paper);font:500 15px/1.45 system-ui,sans-serif;pointer-events:none}
+#market-story.on{display:block}
+.ms-card{padding:16px 18px;border-radius:12px;border:1px solid var(--line);
+  background:color-mix(in srgb,var(--ink) 94%,transparent);box-shadow:0 4px 18px var(--glass)}
+.ms-head,.ms-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ms-head{justify-content:space-between;flex-wrap:nowrap}
+.ms-title{font:italic 900 22px/1.1 var(--display);text-transform:uppercase;letter-spacing:.03em}
+.ms-count,.ms-hint{font-size:12px;font-weight:700;letter-spacing:.08em;white-space:nowrap}
+.ms-status{font-size:14px;color:var(--mari);font-weight:700;margin-top:4px;font-variant-numeric:tabular-nums}
+.ms-copy{margin:10px 0 14px}
+.ms-copy b{color:var(--mari);margin-right:4px}
+.ms-actions button{border-radius:6px;padding:9px 12px;min-height:44px;font-size:14px;font-weight:800;
+  color:var(--ink);background:var(--mari);border:1px solid transparent;pointer-events:auto}
+.ms-actions button.secondary,.ms-actions button:disabled{background:var(--ink);border-color:var(--paper);color:var(--paper)}
+.ms-actions button:disabled{color:var(--mari);border-style:dashed;cursor:default}
+.ms-actions button:enabled:hover{background:var(--paper);color:var(--ink)}
+#market-story.compact{width:max-content;max-width:52vw}
+.compact .ms-card{padding:10px 14px}
+.compact .ms-copy{margin:3px 0 0;font-size:13px;font-weight:700}
+.compact .ms-title{font-size:18px}
+.compact .ms-count{margin-left:12px}
+.ms-status:empty,.ms-copy:empty,.ms-actions:empty,body.touch .ms-hint{display:none}
+/* Leave the hanging poster visible while the last choice changes the film. */
+body.fr-story:has(#market-story.on.finale) #fr .fr-sprint,
+body.touch.fr-story:has(#market-story.on.finale) #fr .fr-loc{display:none}
+@media(min-width:761px) and (min-height:610px){
+  #market-story.finale{top:auto;bottom:calc(var(--sb) + var(--pad) + 150px)}
+  body.fr-story:has(#fr :is(.fr-talk,.fr-ride).on) #market-story.on.finale{
+    bottom:max(calc(var(--sb) + var(--pad) + 214px),calc(23vh + 58px))}
+  @media (width < 1240px){
+    body.fr-story:has(#fr .fr-sub.on) #market-story.on.finale{
+      bottom:max(calc(var(--sb) + var(--pad) + 214px),calc(23vh + 136px))}
+  }
+  body.touch.fr-story:has(#fr :is(.fr-talk,.fr-ride,.fr-sub).on) #market-story.on.finale{
+    bottom:max(calc(var(--sb) + var(--pad) + 312px),calc(23vh + 136px));max-height:calc(100% - var(--sb) - var(--st) - 360px);
+    overflow-y:auto;pointer-events:auto}
+}
+/* At a large desktop stop, keep roadside remarks beside the choices so
+   the buttons stay put while someone is reading or reaching for one. */
+@media(min-width:1240px) and (min-height:610px){
+  body.fr-story:not(.touch):has(#market-story.on.finale) #fr .fr-sub{
+    left:15%;max-width:26vw}
+}
+@media(max-width:760px){
+  #market-story{top:auto;bottom:calc(var(--sb) + var(--pad) + 140px);width:calc(100% - 2 * var(--pad));font-size:14px}
+  /* Keep the dialogue choices above a nearby person's controls. */
+  body.fr-story:has(#fr :is(.fr-talk,.fr-ride,.fr-sub).on) #market-story.on:not(.compact){
+    bottom:max(calc(var(--sb) + var(--pad) + 302px),calc(23vh + 144px));
+    max-height:max(96px,calc(100dvh - var(--st) - var(--sb) - 505px));
+    overflow-y:auto;pointer-events:auto}
+  body.touch .fr-options{gap:5px}
+  body.touch .fr-options button{min-width:0;gap:6px;padding:8px 12px;font-size:14px}
+  .fr-options .ic{flex-shrink:0}
+  .ms-card{padding:12px 14px}
+  .ms-title{font-size:19px}
+  .ms-copy{margin:7px 0 10px}
+  /* Leave room for the reel timer to the right of the passenger control. */
+  body.touch.fr-story .fr-trip{max-width:var(--fr-place-width);height:50px;border-radius:25px;gap:4px}
+  body.touch.fr-story .fr-trip :is(.fr-trip-km,.ic){display:none}
+  body.touch.fr-story .fr-look{height:44px;padding:0 8px;border-radius:22px;flex-shrink:0}
+  /* The destination and score share the row between the two screen insets. */
+  #market-story.compact{width:fit-content;left:auto;right:calc(var(--sr) + var(--pad));transform:none;
+    max-width:min(58vw,calc(100% - var(--fr-place-width) - var(--sl) - var(--sr) - 2 * var(--pad) - 8px));
+    top:calc(var(--st) + var(--pad) + 112px);bottom:auto}
+  .compact .ms-card{padding:8px 10px}
+  .compact .ms-title{font-size:16px}
+  .compact .ms-count{margin-left:0}
+  .ms-status{font-size:13px}
+}
+@media(max-height:520px){
+  #market-story,body.fr-story:has(#fr :is(.fr-talk,.fr-ride,.fr-sub).on) #market-story.on:not(.compact){top:calc(var(--st) + var(--pad));bottom:auto;max-height:calc(100% - 155px);
+    left:50%;transform:translateX(-50%);width:52vw;overflow:auto;pointer-events:auto;font-size:13px}
+  .ms-card{padding:8px 12px}
+  .ms-title{font-size:17px}
+  .ms-copy{margin:5px 0 7px}
+  /* Keep the guest button in the space above the keyboard legend. */
+  body.fr-story:not(.touch):has(#market-story.on:not(.compact)) #fr .fr-options:has(.fr-ride.on){
+    bottom:calc(var(--sb) + var(--pad) + 52px)}
+  body.fr-story:has(#fr .fr-ride.on) #market-story.on:not(.compact){
+    max-height:calc(100% - var(--st) - var(--sb) - 2 * var(--pad) - 104px)}
+}
+/* Landscape phones leave a gap between the two banks of thumb controls.
+   Use it for stationary actions or the speedometer, keeping the route above. */
+@media(max-height:520px) and (orientation:landscape){
+  body.touch.fr-story:has(#market-story.on.compact) .fr-note{top:calc(var(--st) + var(--pad) + 128px)}
+  body.touch.fr-story #market-story.compact{top:calc(var(--st) + var(--pad));right:auto;left:50%;
+    transform:translateX(-50%);max-width:45vw;width:max-content;pointer-events:none}
+  body.touch.fr-story #fr .fr-dash{top:auto;bottom:calc(var(--sb) + var(--pad))}
+  body.touch.fr-story #fr:has(:is(.fr-ride,.fr-talk).on) .fr-dash{display:none}
+  body.touch.fr-story #fr .fr-options{bottom:calc(var(--sb) + var(--pad))}
+  body.touch.fr-story #fr :is(.fr-sub,.fr-options){
+    max-width:clamp(186px,100% - 344px,56vw)}
+  body.touch.fr-story #fr .fr-sub{bottom:calc(var(--sb) + var(--pad) + 58px)}
+  body.touch.fr-story #fr.fr-pair .fr-ride{flex-shrink:0}
+  body.touch.fr-story #fr.fr-pair .fr-ride-t i{display:none}
+  body.touch.fr-story .fr-talk-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  body.touch.fr-story:has(#fr .fr-ride.on) #market-story.on:not(.compact){
+    max-height:calc(100% - var(--st) - var(--sb) - 2 * var(--pad) - 52px)}
+}
+@media(max-height:360px) and (orientation:landscape){
+  body.touch.fr-story.fr-with-guest #fr .fr-place{display:none}
+}
+
+
+/* Let thumbs reach both the walking controls and the accelerator on small phones. */
+body.touch #fr #fr-interact{top:calc(var(--st) + var(--pad) + 55px);bottom:auto;
+  width:auto;height:44px;padding:0 12px;font-size:13px}
+body.touch #fr-interact .k{display:none}
+body.touch .pad{background:color-mix(in srgb,var(--ink) 71%,transparent)}
+body.touch .pad.on{background:var(--mari)}
+body.touch .pad-brake.on{background:var(--bad);color:var(--ink)}
+body.touch .fr-walk,body.touch .fr-hail{background:color-mix(in srgb,var(--ink) 82%,transparent)}
+@media(max-width:420px){
+  /* Reserve the right-hand pad so Jog stays clear of both on-foot actions. */
+  body.touch.fr-foot .fr-act{max-width:calc(100% - var(--sl) - var(--sr) - 2 * var(--pad) - 150px)}
+  body.touch .fr-hail{flex:none}
+  body.touch .fr-walk{min-width:0;white-space:normal;padding:0 10px;line-height:1.05}
+  body.touch .fr-walk-ic{flex:none}
+  body.touch .fr-walk.recover .fr-walk-ic{display:none}
+}
+@media(max-width:370px){
+  body.touch .pads-l{--ps:59px;width:calc(var(--ps)*2 + 9px)}
+  body.touch .pads-r{--g:70px;--b:54px}
+  body.touch .fr-walk{font-size:12px;padding:0 9px;gap:4px}
+  body.touch.fr-foot .fr-act{max-width:calc(100% - var(--sl) - var(--sr) - 2 * var(--pad) - 136px)}
+  body.touch .fr-radar{width:82px}
+  body.touch:not(.fr-lane) .fr-dash{left:calc(50% - 8px)}
+  body.touch .fr-dash{column-gap:3px;font-size:12px;padding:5px}
+  body.touch .fr-dash .fr-bar{width:68px}
+  body.touch .fr-gear{width:18px}
+  body.touch .fr-u{font-size:10px}
+}
+
+/* chats.css — the conversation card for a person in the market (Free Roam, live chat only). */
+#npc-chat{position:fixed;z-index:30;top:calc(var(--st) + var(--pad) + 56px);right:calc(var(--sr) + var(--pad));
+  width:clamp(270px,27vw,340px);max-height:min(58vh,440px);display:grid;grid-template-rows:auto minmax(0,1fr) auto auto auto;
+  border-radius:14px;background:rgba(9,11,14,.74);border:1px solid rgba(245,238,224,.16);
+  box-shadow:0 10px 32px rgba(0,0,0,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  font-size:14px;line-height:1.45;color:#f5eee0;pointer-events:auto;user-select:text;-webkit-user-select:text;
+  animation:npcin .28s cubic-bezier(.2,.9,.3,1)}
+#npc-chat[hidden],body:not([data-screen=play]) #npc-chat,body:not([data-mode=free]) #npc-chat{display:none}
+@keyframes npcin{from{opacity:0;transform:translateY(-6px)}}
+
+.npc-head{display:flex;align-items:center;gap:10px;padding:10px 8px 8px 14px;border-bottom:1px solid rgba(245,238,224,.1)}
+.npc-who{min-width:0;flex:1;display:grid}
+#npc-name{font:italic 900 19px/1.05 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--mari)}
+#npc-meta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#npc-meta:empty{display:none}
+#npc-close{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:15px;color:inherit;opacity:.7;
+  background:transparent;border:0;cursor:pointer;transition:opacity .15s,background .15s}
+#npc-close:hover{opacity:1;background:rgba(245,238,224,.1)}
+#npc-close svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+
+#npc-history{overflow-y:auto;overscroll-behavior:contain;padding:8px 14px 2px;display:grid;align-content:start;gap:6px;scrollbar-width:thin}
+#npc-history p{margin:0;overflow-wrap:anywhere}
+#npc-history button{min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;
+  font:inherit;font-weight:700;text-align:left;background:var(--ink);color:var(--mari);cursor:pointer}
+#npc-history button:enabled:hover{color:var(--ink);background:var(--paper)}
+#npc-history button:disabled{color:var(--paper);opacity:.72;cursor:default}
+#npc-chat :is(button,input):focus-visible{outline:2px solid var(--mari);outline-offset:2px}
+#npc-form[hidden]{display:none}
+#npc-history b{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800}
+.npc-bio{font-style:italic;opacity:.72}
+.npc-mem{padding:6px 9px;border-radius:8px;background:rgba(77,228,196,.07);opacity:.9}
+.npc-mem b{display:block;color:var(--neon2)}
+.npc-you{opacity:.86}
+.npc-them b{color:var(--mari)}
+.npc-empty{opacity:.82;font-style:italic}
+
+.npc-reply{margin:0;padding:8px 14px 10px;min-height:1.45em;font-size:15px}
+.npc-reply b{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--mari)}
+.npc-reply:empty{display:none}
+.npc-reply.pending{opacity:.7}
+.npc-reply.error{color:#ffb0a8;font-size:13.5px}
+.npc-dots{display:inline-block;width:1.5em;text-align:left}
+.npc-dots::after{content:"…";animation:npcdots 1.1s steps(4) infinite;display:inline-block;overflow:hidden;vertical-align:bottom;width:0}
+@keyframes npcdots{to{width:1.2em}}
+
+#npc-form{display:flex;gap:6px;margin:0 10px;padding:4px;border-radius:10px;background:rgba(245,238,224,.07);
+  border:1px solid rgba(245,238,224,.14);transition:border-color .15s}
+#npc-form:focus-within{border-color:var(--mari)}
+#npc-input{flex:1;min-width:0;padding:6px 8px;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;outline:none}
+#npc-input::placeholder{color:var(--paper);opacity:.84}
+#npc-send{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:8px;border:0;cursor:pointer;
+  background:var(--mari);color:var(--ink);transition:opacity .15s,transform .12s}
+#npc-send .ic{width:18px;height:18px}
+#npc-send:active{transform:scale(.92)}
+#npc-send:disabled{opacity:.35;cursor:default}
+
+.npc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px 9px;font-size:12px;letter-spacing:.02em;opacity:.86}
+#npc-note{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* While talking, the courier (F) and film route (G) buttons and courier notices share the card's top-right
+   corner: hide them so they never cover it or take its taps. The active route card stays top-centre on wide
+   keyboard screens; on touch and narrow screens it stacks in the same corner, so it steps aside too. */
+body:has(#npc-chat:not([hidden])) #dj .dj-btn,
+body:has(#npc-chat:not([hidden])) #dj .dj-msg{display:none}
+body.touch:has(#npc-chat:not([hidden])) #dj .dj-card{display:none}
+/* The card already shows each line and is the conversation: the subtitle and talk prompt would only repeat it. */
+body:has(#npc-chat:not([hidden])) #market-story .ms-hint,
+body:has(#npc-chat:not([hidden])) #fr .fr-sub,
+body:has(#npc-chat:not([hidden])) #fr .fr-talk,
+body:has(#npc-chat:not([hidden])) #fr .fr-ride{visibility:hidden;pointer-events:none}
+/* ...and so is the legend's "E talk" (riding and on foot) */
+body:has(#npc-chat:not([hidden])) #fr .fr-keys [data-k=talk],
+body:has(#npc-chat:not([hidden])) #fr .fr-keys [data-k=talk] + em{display:none}
+@media (max-width:760px),(orientation:portrait){
+  /* Leave the lower half of the frame free for the person speaking. */
+  body:has(#npc-chat:not([hidden])) #market-story.on,
+  body:has(#npc-chat:not([hidden])) #dj .dj-card{display:none}
+}
+/* Portrait: the card spans the width over the speed readout (stopped while talking anyway) */
+@media (orientation:portrait){
+  body:has(#npc-chat:not([hidden])) #fr .fr-dash{visibility:hidden}
+}
+#npc-forget{padding:2px 0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-decoration:underline;
+  text-underline-offset:2px;cursor:pointer}
+#npc-forget:hover{color:#ffb0a8}
+#npc-forget[hidden]{display:none}
+
+body.touch #npc-input{font-size:16px} /* no iOS zoom on focus */
+body.touch #npc-send,body.touch #npc-close{width:40px;height:40px}
+@media (orientation:portrait){
+  #npc-chat{top:calc(var(--st) + var(--pad) + clamp(96px,26vmin,132px) + 62px);left:calc(var(--sl) + var(--pad));width:auto;max-height:40vh}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #npc-chat{top:calc(var(--st) + var(--pad) + 46px);max-height:calc(100vh - var(--st) - var(--sb) - 2 * var(--pad) - 46px - clamp(68px,13vmin,92px))}
+  .npc-bio{display:none}
+}
+@media (prefers-reduced-motion:reduce){#npc-chat,.npc-dots::after{animation:none}.npc-dots::after{width:auto}}
+/* garage paint swatches: one compact row so the shop fits the card */
+#npc-history .npc-paints{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#npc-history .npc-paints button{display:grid;justify-items:center;gap:2px;padding:6px 2px;min-width:0;font-size:11px}
+#npc-history .npc-paints i{width:22px;height:22px;border-radius:50%;border:2px solid var(--paper)}
+#npc-history .npc-paints button[aria-pressed=true]{border-color:var(--mari);box-shadow:inset 0 0 0 1px var(--mari)}
