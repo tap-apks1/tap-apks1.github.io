@@ -1,0 +1,221 @@
+{
+ "shot": [
+  "shot_00.ogg",
+  "shot_01.ogg",
+  "shot_02.ogg",
+  "shot_03.ogg"
+ ],
+ "tail": [
+  "tail_00.ogg",
+  "tail_01.ogg"
+ ],
+ "reload_in": [
+  "reload_in_00.ogg"
+ ],
+ "magout": [
+  "magout_00.ogg",
+  "magout_01.ogg"
+ ],
+ "magin": [
+  "magin_00.ogg",
+  "magin_01.ogg"
+ ],
+ "slide": [
+  "slide_00.ogg",
+  "slide_01.ogg"
+ ],
+ "dry": [
+  "dry_00.ogg",
+  "dry_01.ogg"
+ ],
+ "casing": [
+  "casing_00.ogg",
+  "casing_01.ogg",
+  "casing_02.ogg"
+ ],
+ "impact": [
+  "impact_00.ogg",
+  "impact_01.ogg"
+ ],
+ "chip": [
+  "chip_00.ogg",
+  "chip_01.ogg",
+  "chip_02.ogg"
+ ],
+ "steel": [
+  "steel_00.ogg",
+  "steel_01.ogg",
+  "steel_02.ogg"
+ ],
+ "clang": [
+  "clang_00.ogg",
+  "clang_01.ogg"
+ ],
+ "flesh": [
+  "flesh_00.ogg",
+  "flesh_01.ogg",
+  "flesh_02.ogg"
+ ],
+ "meat": [
+  "meat_00.ogg",
+  "meat_01.ogg"
+ ],
+ "gore": [
+  "gore_00.ogg"
+ ],
+ "splat": [
+  "splat_00.ogg",
+  "splat_01.ogg"
+ ],
+ "hard": [
+  "hard_00.ogg",
+  "hard_01.ogg",
+  "hard_02.ogg",
+  "hard_03.ogg",
+  "hard_04.ogg"
+ ],
+ "rubble": [
+  "rubble_00.ogg",
+  "rubble_01.ogg",
+  "rubble_02.ogg",
+  "rubble_03.ogg",
+  "rubble_04.ogg"
+ ],
+ "kick": [
+  "kick_00.ogg",
+  "kick_01.ogg",
+  "kick_02.ogg"
+ ],
+ "gear": [
+  "gear_00.ogg",
+  "gear_01.ogg",
+  "gear_02.ogg",
+  "gear_03.ogg"
+ ],
+ "far": [
+  "far_00.ogg",
+  "far_01.ogg",
+  "far_02.ogg"
+ ],
+ "cry": [
+  "cry_00.ogg",
+  "cry_01.ogg",
+  "cry_02.ogg",
+  "cry_03.ogg",
+  "cry_04.ogg",
+  "cry_05.ogg"
+ ],
+ "hurt": [
+  "hurt_00.ogg",
+  "hurt_01.ogg",
+  "hurt_02.ogg",
+  "hurt_03.ogg"
+ ],
+ "bite": [
+  "bite_00.ogg",
+  "bite_01.ogg",
+  "bite_02.ogg"
+ ],
+ "feet": [
+  "feet_00.ogg",
+  "feet_01.ogg",
+  "feet_02.ogg",
+  "feet_03.ogg"
+ ],
+ "hcry": [
+  "hcry_00.ogg",
+  "hcry_01.ogg",
+  "hcry_02.ogg"
+ ],
+ "hhurt": [
+  "hhurt_00.ogg",
+  "hhurt_01.ogg"
+ ],
+ "hdie": [
+  "hdie_00.ogg",
+  "hdie_01.ogg"
+ ],
+ "tread": [
+  "tread_00.ogg",
+  "tread_01.ogg",
+  "tread_02.ogg"
+ ],
+ "thud": [
+  "thud_00.ogg",
+  "thud_01.ogg"
+ ],
+ "creak": [
+  "creak_00.ogg",
+  "creak_01.ogg",
+  "creak_02.ogg"
+ ],
+ "steeldoor": [
+  "steeldoor_00.ogg"
+ ],
+ "boards": [
+  "boards_00.ogg",
+  "boards_01.ogg"
+ ],
+ "shutter": [
+  "shutter_00.ogg"
+ ],
+ "lever": [
+  "lever_00.ogg"
+ ],
+ "power": [
+  "power_00.ogg"
+ ],
+ "ammo": [
+  "ammo_00.ogg"
+ ],
+ "pickup": [
+  "pickup_00.ogg"
+ ],
+ "tin": [
+  "tin_00.ogg",
+  "tin_01.ogg"
+ ],
+ "crate": [
+  "crate_00.ogg"
+ ],
+ "torch": [
+  "torch_00.ogg"
+ ],
+ "loops": [
+  "site.ogg",
+  "wind.ogg",
+  "drips.ogg",
+  "breath.ogg"
+ ],
+ "heart": [
+  "heart_00.ogg"
+ ],
+ "ui_move": [
+  "ui_move_00.ogg",
+  "ui_move_01.ogg"
+ ],
+ "ui_tick": [
+  "ui_tick_00.ogg",
+  "ui_tick_01.ogg"
+ ],
+ "ui_choose": [
+  "ui_choose_00.ogg",
+  "ui_choose_01.ogg"
+ ],
+ "ui_back": [
+  "ui_back_00.ogg",
+  "ui_back_01.ogg"
+ ],
+ "ui_on": [
+  "ui_on_00.ogg"
+ ],
+ "ui_rec": [
+  "ui_rec_00.ogg"
+ ],
+ "ui_pause": [
+  "ui_pause_00.ogg"
+ ],
+ "ui_resume": [
+  "ui_resume_00.ogg"
+ ]
+}
