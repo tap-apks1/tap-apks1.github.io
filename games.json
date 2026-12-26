@@ -2849,5 +2849,27 @@
       "demo\/leonida-springs\/tex\/veg\/meta.json"
     ],
     "demoChunks": []
+  },
+  {
+    "name": "KingBokep",
+    "cat": "Tool, VPN",
+    "size": "78,14M",
+    "version": "2.5",
+    "desc": "KINGBOKEP adalah aplikasi streaming video ringan dan cepat tanpa iklan mengganggu. Tonton video favorit dengan kualitas terbaik, download video langsung ke HP dalam format MP4, dan jelajahi konten dengan tampilan bersih seperti browser modern.\n\nFitur:\n• Tanpa iklan pop-up mengganggu\n• Download video MP4 kualitas asli\n• Pemutar video cepat dan stabil\n• Tampilan bersih premium\n• Ringan dan hemat kuota\n\nDeveloper: Nexora Games\nMode: Online\nKategori: Entertainment",
+    "icon": "covers\/kingbokep.jpg",
+    "shots": [
+      "screenshots\/kingbokep-c6f4e139.jpg",
+      "screenshots\/kingbokep-2f2cad7e.jpg",
+      "screenshots\/kingbokep-79218422.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/kingbokep",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/kingokep.apk",
+    "video": "",
+    "mode": "online",
+    "demoUrl": "",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoFiles": [],
+    "demoChunks": []
   }
 ]
