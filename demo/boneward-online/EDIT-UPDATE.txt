@@ -1,0 +1,18 @@
+CARA UPDATE + ANTI-DOWNGRADE BONEWARD Online
+=============================================
+URL JSON: https://pastebin.com/raw/pvuccUUd
+Game cek tiap 30 detik SELAMA MAIN.
+
+ANTI-DOWNGRADE (v3.2):
+- Versi HP di bawah latestVersion/versionCode Pastebin = layar HITAM
+  terkunci, cuma tombol DOWNLOAD UPDATE, tidak bisa main.
+- minVersionCode di Pastebin lebih besar dari versi HP = sama, hitam.
+  Naikkan minVersionCode tiap rilis penting supaya versi lama mati total.
+- Pernah jalan versi baru lalu install versi lama (downgrade) = terdeteksi
+  dari catatan versi tertinggi di HP, layar hitam walau offline.
+- Modder edit versi di JS/manifest biar kelihatan baru = versi JS tidak
+  sama dengan versionCode asli APK = layar hitam (tamper).
+
+Cara rilis: upload APK baru, edit paste naikkan latestVersion+versionCode
++minVersionCode, ganti changelog/size/downloadUrl, simpan.
+Versi APK ini: 3.2 (versionCode 32).

@@ -1,0 +1,95 @@
+EDIT AUDIO - Boneward Online
+Semua suara game ada di folder ini sebagai file MP3 (85 file).
+Cara ganti: timpa file dengan MP3/WAV lain, NAMA FILE HARUS SAMA PERSIS (tetap .mp3).
+Musik (music-*.mp3) diputar loop, pakai file yang ujungnya nyambung.
+
+DAFTAR FILE:
+- anvil.mp3
+- boss-roar.mp3
+- bounce.mp3
+- burrow.mp3
+- buy.mp3
+- chest.mp3
+- clank.mp3
+- clear.mp3
+- combo.mp3
+- crawl.mp3
+- deny.mp3
+- dodge.mp3
+- door-close.mp3
+- door-open.mp3
+- dry-fire.mp3
+- elite.mp3
+- emerge.mp3
+- escape.mp3
+- explosion.mp3
+- footstep-run.mp3
+- footstep.mp3
+- fuse.mp3
+- gas-tick.mp3
+- gen-down.mp3
+- gen-hit.mp3
+- gen-hum.mp3
+- headshot.mp3
+- heartbeat.mp3
+- hit.mp3
+- hurt.mp3
+- kick-hit.mp3
+- kick.mp3
+- kill.mp3
+- knife-hit.mp3
+- knife.mp3
+- land.mp3
+- leap-warn.mp3
+- leap.mp3
+- legend.mp3
+- lift.mp3
+- music-boss.mp3
+- music-calm.mp3
+- music-combat.mp3
+- music-title.mp3
+- mythic.mp3
+- perk.mp3
+- pickup-ammo.mp3
+- pickup-hp.mp3
+- pin.mp3
+- power-on.mp3
+- refund.mp3
+- reload-a.mp3
+- reload-b.mp3
+- ricochet.mp3
+- rumble.mp3
+- scream-wind.mp3
+- scream.mp3
+- shield-hit.mp3
+- shock.mp3
+- shot-arc.mp3
+- shot-dmr.mp3
+- shot-launcher.mp3
+- shot-lmg.mp3
+- shot-mythic.mp3
+- shot-pistol.mp3
+- shot-rail.mp3
+- shot-revolver.mp3
+- shot-rifle.mp3
+- shot-shotgun.mp3
+- shot-smg.mp3
+- slam.mp3
+- splat.mp3
+- split.mp3
+- sting-lose.mp3
+- sting-win.mp3
+- surge.mp3
+- swap.mp3
+- ui-move.mp3
+- ui-ok.mp3
+- vent.mp3
+- zap.mp3
+- zombie-attack.mp3
+- zombie-groan.mp3
+- zombie-rise.mp3
+- zombie-spit.mp3
+
+VERSI AUDIO BARU: 86 file dari audio-4a7ac6ae.zip + jump.mp3, mastering premium
+stereo 48kHz 192kbps, spatial HRTF 3D, reverb ruangan + early reflection,
+musik ducking otomatis saat tembakan/ledakan.
