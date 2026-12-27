@@ -1434,5 +1434,31 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "RUPTURE",
+    "cat": "Action, Fight",
+    "size": "17,17M",
+    "version": "1.0",
+    "desc": "First-person martial arts against suited wardens in a rain-soaked midnight courtyard.",
+    "icon": "covers\/rupture.jpg",
+    "shots": [
+      "screenshots\/rupture-638a772a.jpg",
+      "screenshots\/rupture-b4a90da1.jpg",
+      "screenshots\/rupture-99c35364.jpg",
+      "screenshots\/rupture-2e60b61b.jpg",
+      "screenshots\/rupture-7f38449d.jpg",
+      "screenshots\/rupture-982e1bfe.jpg",
+      "screenshots\/rupture-27a75a13.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/rupture",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/rupture-offline.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/rupture-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/rupture\/index.html",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
