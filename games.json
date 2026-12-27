@@ -3311,5 +3311,35 @@
         "size": 11891361
       }
     ]
+  },
+  {
+    "name": "Kanpur Bhaukaal City",
+    "cat": "",
+    "size": "180,00M",
+    "version": "1.6.1",
+    "desc": "KANPUR: BHAUKAAL CITY adalah game GTA India open world paling realistis. Jelajahi kota India yang hidup naik motor, mobil, dan bajaj, selesaikan misi, dan MABAR ONLINE bareng teman. Pilih karakter cowok atau cewek, ganti warna baju, lalu keliling kota bareng — bus, traffic, NPC pejalan kaki, pawai tahun baru, dan kereta sinkron sama persis di kedua HP.\n\nCara main multiplayer: buka MOD menu, pilih ROOM ONLINE, pilih karakter, buat room publik\/privat atau klik MASUK room teman. Langsung respawn beriringan di kota.\n\nFitur:\n• Open world kota India realistis, NPC rame\n• Online multiplayer ROOM ONLINE publik\/privat\n• Pilih cowok\/cewek, warna baju beda tiap player\n• Subtitle bahasa Indonesia gaul\n• MOD menu + ikon Nexora Games\n• Bisa offline single player juga\n\nUkuran: 188 MB\nMode: Offline+Online\nKategori: Open World \/ Action\nDeveloper: Nexora Games\nDisarankan HP spek tinggi+low mabar versi sama",
+    "icon": "covers\/kanpur-bhaukaal-city.jpg",
+    "shots": [
+      "screenshots\/kanpur-bhaukaal-city-90b8723e.jpg",
+      "screenshots\/kanpur-bhaukaal-city-a1088db7.jpg",
+      "screenshots\/kanpur-bhaukaal-city-0fa2efeb.jpg",
+      "screenshots\/kanpur-bhaukaal-city-07742264.jpg",
+      "screenshots\/kanpur-bhaukaal-city-ab4c962b.jpg",
+      "screenshots\/kanpur-bhaukaal-city-797c2479.jpg",
+      "screenshots\/kanpur-bhaukaal-city-36ef7463.jpg",
+      "screenshots\/kanpur-bhaukaal-city-4c510632.jpg",
+      "screenshots\/kanpur-bhaukaal-city-21136992.jpg",
+      "screenshots\/kanpur-bhaukaal-city-524470ac.jpg",
+      "screenshots\/kanpur-bhaukaal-city-f184ea5e.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/iVXXr",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Kanpur_Bhaukaal_City_1.6.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/kanpur-bhaukaal-city-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/kanpur-bhaukaal-cityv1.6.1.zip",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoFiles": [],
+    "demoChunks": []
   }
 ]
