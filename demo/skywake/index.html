@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>SKYWAKE</title>
+<style>html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#1a1033}canvas{display:block}</style>
+<style>@font-face{font-family:Mouse Memoirs;font-weight:400;font-display:swap;src:url(assets/fonts/mouse-memoirs.woff2)format("woff2")}@font-face{font-family:Alegreya Sans;font-weight:500;font-display:swap;src:url(assets/fonts/alegreya-sans-500.woff2)format("woff2")}@font-face{font-family:Alegreya Sans;font-weight:700;font-display:swap;src:url(assets/fonts/alegreya-sans-700.woff2)format("woff2")}:root{--ink:#0f1c33;--bone:#f8ecd2;--gold:#ffd978;--font-display:"Mouse Memoirs", "Arial Narrow", sans-serif;--font-body:"Alegreya Sans", "Trebuchet MS", sans-serif}*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}html,body{width:100%;height:100%;font-family:var(--font-body);font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizelegibility;color:var(--bone);touch-action:none;background:#0f1c33;margin:0;padding:0;overflow:hidden}button{font:inherit;color:inherit}#scene{width:100%;height:100%;display:block;position:fixed;inset:0}#paper-grain{pointer-events:none;z-index:2;background:radial-gradient(circle,#fff2c800 72%,#08090b33 100%);position:fixed;inset:0}#ui{pointer-events:none;z-index:5;position:fixed;inset:0}[data-ui-interactive=true]{pointer-events:auto}#loading[hidden],[hidden]{display:none!important}#loading{z-index:20;color:var(--bone);text-align:center;background:radial-gradient(60% 46% at 50% 44%,#e3ab3e29 0%,#e3ab3e00 70%),radial-gradient(at 50% 40%,#1f3557 0%,#0f1c33 62%,#0a1324 100%);flex-direction:column;justify-content:center;align-items:center;gap:10px;padding:16px;transition:opacity .25s;display:flex;position:fixed;inset:0}.sw-load-logo{aspect-ratio:720/487;filter:drop-shadow(0 8px 14px #0509128c);background:url(assets/ui/kit6/logo.webp) 50%/contain no-repeat;width:min(440px,80vw);animation:.8s ease-out both sw-load-in}.sw-load-word{clip:rect(0 0 0 0);width:1px;height:1px;margin:0;font-weight:400;position:absolute;overflow:hidden}.sw-load-eyebrow{font:400 22px/1 var(--font-display);letter-spacing:.1em;color:var(--bone);text-transform:uppercase}.sw-load-rule{background:url(assets/ui/kit6/bar-frame.webp) 50%/100% 100% no-repeat;width:min(300px,70vw);height:25px;margin-top:6px;position:relative}.sw-load-rule span{clip-path:inset(0 100% 0 0 round 6px);background:url(assets/ui/kit6/bar-fill.webp) 0/100% 100% no-repeat;width:93.6%;animation:6s cubic-bezier(.15,.6,.3,1) forwards sw-load-fill;position:absolute;top:22%;bottom:22%;left:3.2%}.sw-load-rule span+span{display:none}.sw-load-note{font:400 19px/1 var(--font-display);letter-spacing:.12em;color:#f8ecd2b3;text-transform:uppercase}@keyframes sw-load-fill{0%{clip-path:inset(0 100% 0 0 round 6px)}to{clip-path:inset(0 8% 0 0 round 6px)}}@keyframes sw-load-in{0%{opacity:0;transform:translateY(6px)scale(.98)}to{opacity:1;transform:none}}@media (max-height:460px){.sw-load-logo{width:min(300px,60vw)}}@media (prefers-reduced-motion:reduce){.sw-load-rule span,.sw-load-logo{animation:none}}
+ @media (max-height: 460px) { #ui .sw-top-right-dock { right: calc(max(18px, env(safe-area-inset-right)) + 88px); } #sw-comic-overlay .swc-skip { right: calc(max(18px, env(safe-area-inset-right)) + 88px); } } </style>
+
+</head><body>
+<div id="loading" role="status" aria-live="polite">
+<div class="sw-load-logo" aria-hidden="true"></div>
+<h1 class="sw-load-word">SKYWAKE</h1>
+<div class="sw-load-eyebrow">Kite &amp; Mo’s Big Flight</div>
+<div class="sw-load-rule" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="sw-load-note">Preparing flight</div>
+</div>
+<canvas id="scene"></canvas>
+<div id="paper-grain"></div>
+<div id="ui"></div>
+<script type="module">import "./assets/index-CjgEwQlO.js";</script>
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body></html>

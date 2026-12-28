@@ -1,0 +1,65 @@
+import{U as e,j as t}from"./core-BnValYRQ.js";import{d as n,g as r}from"./filmCache-BsxGelTR.js";import{K as i,M as a,Mt as o,U as s,Un as c,X as l,_ as u,_t as d,bt as f,hr as p,l as m,tr as h,u as g,xt as _,yt as v,zt as y}from"./three.core-C_RNi_yL.js";function b(e,t={}){let n=new s;n.name=`Act2EnergyOrbs`,n.userData.noOutline=!0,n.userData.solid=!1;let r=e.length,d=new Uint8Array(r).fill(1),f=e.map(e=>e.base.clone()),p=e=>e===`explorer`?1.35:e===`column`?1.2:1,b=new i(t.core??.3,2),x=new _({color:16777215}),S=new l(b,x,r);S.name=`Act2OrbCores`;let C=new h(1.15,t.ringTube??.035,5,40),w=new _({color:t.ringColor??16773312}),T=new l(C,w,r);T.name=`Act2OrbRings`;let E=new u(16773320),D=new u(15269878);e.forEach((e,t)=>{S.setColorAt(t,e.kind===`explorer`?D:E)}),S.instanceColor&&(S.instanceColor.needsUpdate=!0);let O=new Float32Array(r*3),k=new Float32Array(r),A=new Float32Array(r);e.forEach((e,t)=>{k[t]=p(e.kind),A[t]=e.kind===`main`?0:1});let j=new g,M=new m(O,3).setUsage(a),N=new m(k,1).setUsage(a);j.setAttribute(`position`,M),j.setAttribute(`aSize`,N),j.setAttribute(`aKind`,new m(A,1));let P=new c({uniforms:{uPixel:{value:Math.min(2,typeof window<`u`?window.devicePixelRatio:1)},uHalo:{value:t.halo??.75}},transparent:!0,depthWrite:!1,blending:2,vertexShader:`
+      attribute float aSize; attribute float aKind; uniform float uPixel;
+      varying float vKind; varying float vA;
+      void main() {
+        vKind = aKind;
+        vec4 mv = modelViewMatrix * vec4( position, 1.0 );
+        float d = -mv.z;
+        gl_PointSize = clamp( aSize * 1200.0 / max( d, 1.0 ), 0.0, 44.0 ) * uPixel;
+        vA = step( 0.01, aSize ) * smoothstep( 11.0, 20.0, d );
+        gl_Position = projectionMatrix * mv;
+      }
+    `,fragmentShader:`
+      uniform float uHalo; varying float vKind; varying float vA;
+      void main() {
+        float r = length( gl_PointCoord - 0.5 ) * 2.0;
+        float glow = pow( max( 0.0, 1.0 - r ), 2.4 );
+        vec3 mint = vec3( 0.25, 0.85, 0.7 );
+        vec3 warm = vec3( 1.0, 0.62, 0.18 );
+        vec3 col = mix( mix( mint, warm, 0.35 ), warm, vKind );
+        gl_FragColor = vec4( col * glow * uHalo * vA, 1.0 );
+      }
+    `}),F=new y(j,P);F.name=`Act2OrbHalos`;for(let e of[S,T,F])e.frustumCulled=!1,e.userData.noOutline=!0,e.userData.solid=!1;T.renderOrder=1,F.renderOrder=3,n.add(F,S,T);let I=new o,L=new v().makeScale(0,0,0);return{group:n,specs:e,pos:f,setVisible(e,t){d[e]=+!!t},isVisible(e){return d[e]===1},update(t,n){for(let t=0;t<r;t++){if(!d[t]){S.setMatrixAt(t,L),T.setMatrixAt(t,L),k[t]=0;continue}let r=p(e[t].kind),i=t*.85;I.position.copy(f[t]),I.position.y+=Math.sin(n*2.6+i)*.4,I.rotation.set(0,0,0),I.scale.setScalar(r*(1+Math.sin(n*5+i)*.08)),I.updateMatrix(),S.setMatrixAt(t,I.matrix),I.rotation.set(Math.PI*.3+Math.sin(n*1.7+i)*.35,n*2.2+i,0),I.scale.setScalar(r),I.updateMatrix(),T.setMatrixAt(t,I.matrix),I.position.toArray(O,t*3),k[t]=r}S.instanceMatrix.needsUpdate=!0,T.instanceMatrix.needsUpdate=!0,M.needsUpdate=!0,N.needsUpdate=!0},dispose(){b.dispose(),x.dispose(),C.dispose(),w.dispose(),j.dispose(),P.dispose(),S.dispose(),T.dispose()}}}var x=1.2,S=3,C=[],w=0,T=-99;function E(e,t=`info`){C.some(t=>t.text===e)||C.push({text:e,tone:t,at:w})}function D(e){for(w+=e;C.length>0&&w-C[0].at>S;)C.shift();if(C.length>0&&w-T>=x){let e=C.shift();T=w,r.emit(`ui:toast`,{text:e.text,tone:e.tone})}}function O(){C.length=0,T=-99}var k=18,A=30,j=3,M=28,N=5.6,P=4.6,F=2.8,I=.34,L=13,R=new p,z=new p,B=new p,V=new p,H=new p,U=new p,W=new p(0,1,0),G=class{phase=`wait`;inWake=!1;held=0;chain=0;best=0;gathered=0;fit=0;linePoint=new p;lineDir=new p;opts;ribbon;ribbonPos;ribbonMat;motes;moteMat;motePos;moteSeed;ride=0;bandLen=A;glow=0;lightTimer=0;nextLight=0;lightLive;lightSetAt;peel=0;clock=0;constructor(t){this.opts=t,this.ribbonPos=new Float32Array(114);let n=new Float32Array(76),r=[];for(let e=0;e<=k;e++){let t=e/k;if(n.set([0,t,1,t],e*4),e<k){let t=e*2;r.push(t,t+1,t+2,t+1,t+3,t+2)}}let i=new g,o=new m(this.ribbonPos,3);o.setUsage(a),i.setAttribute(`position`,o),i.setAttribute(`uv`,new m(n,2)),i.setIndex(r),this.ribbonMat=new c({transparent:!0,depthWrite:!1,side:2,uniforms:{uOpacity:{value:0},uRide:{value:0},uTime:{value:0},uGold:{value:new u(e)},uMint:{value:new u(7334095)},uInk:{value:new u(2042942)}},vertexShader:`
+        varying vec2 vUv;
+        void main() {
+          vUv = uv;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,fragmentShader:`
+        uniform float uOpacity;
+        uniform float uRide;
+        uniform float uTime;
+        uniform vec3 uGold;
+        uniform vec3 uMint;
+        uniform vec3 uInk;
+        varying vec2 vUv;
+        void main() {
+          float a = abs(vUv.x * 2.0 - 1.0);
+          float body = 1.0 - smoothstep(0.74, 0.8, a);
+          float ink = smoothstep(0.76, 0.82, a) * (1.0 - smoothstep(0.93, 0.99, a));
+          float along = smoothstep(0.0, 0.1, vUv.y) * (1.0 - smoothstep(0.6, 1.0, vUv.y));
+          // chevrons of air streaming back
+          float chev = fract(vUv.y * 9.0 - uTime * 1.8 + a * 0.55);
+          float band = smoothstep(0.0, 0.08, chev) * (1.0 - smoothstep(0.42, 0.5, chev));
+          vec3 col = mix(uGold, uMint, smoothstep(0.1, 0.85, vUv.y));
+          col = mix(col, vec3(1.0, 0.98, 0.9), (1.0 - smoothstep(0.0, 0.32, a)) * (0.25 + 0.45 * uRide));
+          col *= 0.86 + 0.14 * band + 0.18 * uRide;
+          col = mix(col, uInk, ink);
+          float alpha = (body * (0.42 + 0.33 * uRide + 0.12 * band) + ink * 0.85) * along * uOpacity;
+          gl_FragColor = vec4(col, alpha);
+        }
+      `}),t.colors&&(this.ribbonMat.uniforms.uGold.value.setHex(t.colors.core),this.ribbonMat.uniforms.uMint.value.setHex(t.colors.tail),t.colors.edge!==void 0&&this.ribbonMat.uniforms.uInk.value.setHex(t.colors.edge)),this.ribbon=new f(i,this.ribbonMat),this.ribbon.name=`Act1HeronWake`,this.ribbon.frustumCulled=!1,this.ribbon.userData.noOutline=!0,this.ribbon.userData.solid=!1,this.ribbon.renderOrder=4,this.ribbon.visible=!1,t.root.add(this.ribbon),this.motePos=new Float32Array(84),this.moteSeed=new Float32Array(M);for(let e=0;e<M;e++)this.moteSeed[e]=e*.618034%1;let s=new g,l=new m(this.motePos,3);l.setUsage(a),s.setAttribute(`position`,l),this.moteMat=new c({transparent:!0,depthWrite:!1,blending:2,uniforms:{uOpacity:{value:0},uPixel:{value:Math.min(2,typeof window<`u`?window.devicePixelRatio:1)}},vertexShader:`
+        uniform float uPixel;
+        void main() {
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = clamp(260.0 / max(-mv.z, 1.0), 1.5, 14.0) * uPixel;
+          gl_Position = projectionMatrix * mv;
+        }
+      `,fragmentShader:`
+        uniform float uOpacity;
+        void main() {
+          float r = length(gl_PointCoord - 0.5) * 2.0;
+          float g = pow(max(0.0, 1.0 - r), 2.2);
+          gl_FragColor = vec4(vec3(1.0, 0.9, 0.62) * g * uOpacity, 1.0);
+        }
+      `}),this.motes=new y(s,this.moteMat),this.motes.name=`Act1HeronWakeMotes`,this.motes.frustumCulled=!1,this.motes.userData.noOutline=!0,this.motes.userData.solid=!1,this.motes.visible=!1,t.root.add(this.motes),this.lightLive=new Int8Array(t.lights.count),this.lightSetAt=new Float32Array(t.lights.count)}tail(){let e=this.opts.carrier;e.updateMatrixWorld(),B.set(0,0,-(this.opts.rows*2.25+2.5)).applyMatrix4(e.matrixWorld),V.set(0,0,1).transformDirection(e.matrixWorld).normalize(),H.crossVectors(V,W).normalize(),U.crossVectors(H,V).normalize()}update(e,t,i){if(this.clock=t,this.ribbonMat.uniforms.uTime.value=t,this.phase===`gone`)return 0;if(!i)return this.phase===`open`&&(this.phase=this.held>0?`gone`:`wait`),this.ribbon.visible=!1,this.motes.visible=!1,this.inWake=!1,this.hideLights(),0;this.phase===`wait`&&(this.phase=`open`),this.tail(),R.copy(n.position).sub(B);let a=-R.dot(V);this.bandLen=d.clamp(a+3,8,A);let o=R.dot(H),s=R.dot(U);this.linePoint.copy(B).addScaledVector(V,-d.clamp(a,0,A)),this.lineDir.copy(V);let c=Math.hypot(o/N,s/P);this.fit=d.clamp(1-c,0,1);let l=this.inWake;this.inWake=this.phase===`open`&&a>1.5&&a<36&&c<1;let u=this.phase===`open`?this.inWake?1:.42:this.phase===`won`?Math.max(0,1-this.peel)*.5:0;return this.glow+=(u-this.glow)*(1-Math.exp(-5*e)),this.ride+=(+!!this.inWake-this.ride)*(1-Math.exp(-6*e)),this.ribbonMat.uniforms.uOpacity.value=Math.min(1,this.glow*1.1),this.ribbonMat.uniforms.uRide.value=this.ride,this.moteMat.uniforms.uOpacity.value=Math.min(1,this.glow)*(.45+.55*this.ride),this.ribbon.visible=this.glow>.02,this.motes.visible=this.ribbon.visible,this.ribbon.visible&&this.buildRibbon(t),this.phase===`won`?(this.peel+=e*.6,this.peel>=1&&(this.phase=`gone`),0):(this.inWake?(l||(r.emit(`sfx:play`,{name:`flap`,intensity:.7,detune:500}),r.emit(`sfx:play`,{name:`boost`,intensity:.4,detune:300})),this.held+=e,this.lightTimer-=e,this.lightTimer<=0&&(this.lightTimer=I,this.spawnLight())):l&&(this.chain=0),this.collectLights(t),this.held>=F&&this.win(),this.inWake?n.baseSpeed+L*(.5+.5*this.fit):0)}spawnLight(){let e=this.opts.lights;for(let t=0;t<e.count;t++){let r=(this.nextLight+t)%e.count;if(this.lightLive[r])continue;this.nextLight=r+1,z.copy(n.position).addScaledVector(n.forward,15+n.speed*.12),R.copy(z).sub(B);let i=R.dot(V);z.copy(B).addScaledVector(V,i),e.show(r,z),this.lightLive[r]=1,this.lightSetAt[r]=this.clock;return}}collectLights(e){let t=this.opts.lights;for(let n=0;n<t.count;n++)this.lightLive[n]&&(t.taken(n)?(this.lightLive[n]=0,this.gathered+=1,this.chain+=1,this.best=Math.max(this.best,this.chain),r.emit(`sfx:play`,{name:`ring_gate`,intensity:.7,detune:Math.min(1200,this.chain*110)})):e-this.lightSetAt[n]>2.2&&(t.hide(n),this.lightLive[n]=0))}hideLights(){for(let e=0;e<this.opts.lights.count;e++)this.lightLive[e]&&this.opts.lights.hide(e),this.lightLive[e]=0}win(){this.phase=`won`,this.peel=0,this.inWake=!1,this.opts.carrier.getWorldPosition(R),this.opts.bursts?.spawn(R,e,8,.9),this.opts.bursts?.spawn(n.position,9435106,5,.7),this.opts.sparks?.emit(R,e,22,13,1.1),n.boostEnergy=100,n.addSong(16),r.emit(`sfx:play`,{name:`flap`,intensity:1,detune:600}),r.emit(`sfx:play`,{name:`ring_gate`,intensity:1,detune:700}),E(`${this.opts.label} · ×${this.best}`,`gold`)}get peelUp(){return this.phase===`won`?this.peel:+(this.phase===`gone`&&this.held>=F)}buildRibbon(e){let r=this.ribbonPos,i=t.camera?.position??n.position;for(let t=0;t<=k;t++){let n=t/k,a=n*this.bandLen,o=Math.sin(e*2.2-n*5)*.5*n;R.copy(B).addScaledVector(V,-a).addScaledVector(H,o),z.copy(i).sub(R),z.crossVectors(V,z).normalize(),Number.isFinite(z.x)||z.copy(H);let s=j*(.55+.45*Math.sin(Math.min(1,n*1.4)*Math.PI*.5));r[t*6+0]=R.x-z.x*s,r[t*6+1]=R.y-z.y*s,r[t*6+2]=R.z-z.z*s,r[t*6+3]=R.x+z.x*s,r[t*6+4]=R.y+z.y*s,r[t*6+5]=R.z+z.z*s}this.ribbon.geometry.getAttribute(`position`).needsUpdate=!0;for(let t=0;t<M;t++){let n=this.moteSeed[t],r=(n+e*(.32+n*.25))%1,i=r*this.bandLen,a=Math.sin(e*2.2-r*5)*.5*r;R.copy(B).addScaledVector(V,-i).addScaledVector(H,a+(n-.5)*j*1.3).addScaledVector(U,Math.sin(n*40+e*3)*.6),this.motePos[t*3]=R.x,this.motePos[t*3+1]=R.y,this.motePos[t*3+2]=R.z}this.motes.geometry.getAttribute(`position`).needsUpdate=!0}reset(){this.phase=`wait`,this.inWake=!1,this.held=0,this.chain=0,this.best=0,this.gathered=0,this.glow=0,this.peel=0,this.ribbon.visible=!1,this.motes.visible=!1,this.ride=0,this.hideLights()}dispose(){this.ribbon.removeFromParent(),this.ribbon.geometry.dispose(),this.ribbonMat.dispose(),this.motes.removeFromParent(),this.motes.geometry.dispose(),this.moteMat.dispose()}},K=130;function q(e){let t=Math.max(0,Math.round(e));return`${Math.floor(t/60)}:${String(t%60).padStart(2,`0`)}`}function J(e){let t=(e,t)=>t>0?Math.min(1,e/t):1,n=0;return n+=10*t(e.greeted,e.greetTotal)+(e.calls>0?4:0),n+=12*t(e.freed,e.freedTotal)+(e.cage===`song`?6:0),n+=16*Math.min(1,e.lights/Math.max(1,e.lightsTotal*.6)),n+=8*t(e.ridesWon,e.ridesTotal)+6*Math.min(1,e.wakeBest/8),n+=(e.scrapperDown?10:0)+6*Math.min(1,e.stuns),n+=4*Math.min(1,e.arches)+(e.passedUnder&&e.splashed===0?4:0),n+=e.hits===0&&e.rewinds===0?8:0,n-=3*e.hits+6*e.rewinds,n+=6*Math.min(1,Math.max(0,(K-e.seconds)/45)),Math.max(0,Math.min(100,Math.round(n)))}function Y(e){return e>=88?`S`:e>=70?`A`:e>=40?`B`:`C`}function X(e){let t=J(e),n=[{label:`TALLWALKERS`,value:`${e.greeted}/${e.greetTotal}`},{label:`MANTAS FREED`,value:`${e.freed}/${e.freedTotal}`},{label:`WAKE LIGHTS`,value:`${Math.min(e.lights,e.lightsTotal)}/${e.lightsTotal}`},{label:`HERON WAKE`,value:e.wakeBest>0?`×${e.wakeBest}${e.ridesWon>0?` · ${e.ridesWon}/${e.ridesTotal} RIDDEN`:``}`:`—`},{label:`SCRAPPER`,value:e.scrapperDown?e.stuns>0?`DOWN · ${e.stuns} STUN${e.stuns>1?`S`:``}`:`DOWN`:e.stuns>0?`${e.stuns} STUN${e.stuns>1?`S`:``}`:`GOT AWAY`},{label:`TIME`,value:q(e.seconds)}];return{rank:Y(t),score:t,seconds:Math.round(e.seconds),stats:n}}export{E as a,b as c,G as i,q as n,O as o,Y as r,D as s,X as t};
