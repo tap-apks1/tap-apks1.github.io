@@ -1500,5 +1500,31 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Hell City",
+    "cat": "Action, Shooter",
+    "size": "63,83M",
+    "version": "1.1",
+    "desc": "HELL CITY — FPS Arcade Offline MOD\n\nKota neraka terbakar, 8 chapter lawan King of Hell! Tembak fiend, wraith, warden, boss tiap chapter, armory senjata, pilih pact Hellfire\/Apocalypse\/Blood.\n\nMOD: God Mode, Ammo Tanpa Batas, Damage x5, Slow Motion, grafis Rendah\/Sedang\/Tinggi.\n64 MB, Offline, FPS\/Action, Nexora Games.\nHP spek tinggi disarankan, Poco F3 lancar.",
+    "icon": "covers\/hell-city.jpg",
+    "shots": [
+      "screenshots\/hell-city-cf144336.jpg",
+      "screenshots\/hell-city-519e7305.jpg",
+      "screenshots\/hell-city-6bc5a7be.jpg",
+      "screenshots\/hell-city-2cec6b23.jpg",
+      "screenshots\/hell-city-e258bc7e.jpg",
+      "screenshots\/hell-city-7b230042.jpg",
+      "screenshots\/hell-city-1ff9e374.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/GW3w",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/Hell-City-v1.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/hell-city-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/hell-city\/index.html",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
