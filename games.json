@@ -1526,5 +1526,32 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Skywake",
+    "cat": "Action,Adventured",
+    "size": "117,45M",
+    "version": "1.0",
+    "desc": "SKYWAKE — Adventure Offline MOD\nTerbang naik Mo, 3 babak fantasi, bebasin manta.\nMOD Turbo, Perisai, Nyanyi, Slow Motion.\n118 MB, Offline, Nexora Games.",
+    "icon": "covers\/skywake.jpg",
+    "shots": [
+      "screenshots\/skywake-3698c8f3.jpg",
+      "screenshots\/skywake-8ac7b45b.jpg",
+      "screenshots\/skywake-f5e8b129.jpg",
+      "screenshots\/skywake-3ecd8d27.jpg",
+      "screenshots\/skywake-292a60cd.jpg",
+      "screenshots\/skywake-f92067f1.jpg",
+      "screenshots\/skywake-87277200.jpg",
+      "screenshots\/skywake-9c161203.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/skywake",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/Skywake-v1.0.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/skywake-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/skywake\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
