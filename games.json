@@ -1553,5 +1553,37 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Halcyon Reach",
+    "cat": "Action, Adventured",
+    "size": "23,72M",
+    "version": "1.0",
+    "desc": "HALCYON REACH — Action Offline MOD\nPenyihir jubah merah hancurkan lembah, 5 spell meteor.\nMOD Energi, Skyfall, Cooldown, Radius, Slow Motion.\n24 MB, Offline, Nexora Games.",
+    "icon": "covers\/halcyon-reach.jpg",
+    "shots": [
+      "screenshots\/halcyon-reach-ffc87b36.jpg",
+      "screenshots\/halcyon-reach-64455cac.jpg",
+      "screenshots\/halcyon-reach-32403816.jpg",
+      "screenshots\/halcyon-reach-907c6a36.jpg",
+      "screenshots\/halcyon-reach-d050b9c1.jpg",
+      "screenshots\/halcyon-reach-c3296c44.jpg",
+      "screenshots\/halcyon-reach-044b554e.jpg",
+      "screenshots\/halcyon-reach-68efb8d6.jpg",
+      "screenshots\/halcyon-reach-4cf4fd3a.jpg",
+      "screenshots\/halcyon-reach-ab9cbef7.jpg",
+      "screenshots\/halcyon-reach-fb7c271c.jpg",
+      "screenshots\/halcyon-reach-ff4e3e53.jpg",
+      "screenshots\/halcyon-reach-4ec91a39.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/p1TL",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/halcyon-reach-v1-2.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/halcyon-reach-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/halcyon-reach\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]

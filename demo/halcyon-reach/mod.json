@@ -1,0 +1,13 @@
+{
+  "energy": false,
+  "skyfall": false,
+  "noCooldown": false,
+  "damage": false,
+  "damageMult": 3,
+  "leaps": false,
+  "sprint": false,
+  "slowMotion": false,
+  "slowScale": 0.45,
+  "cap30": true,
+  "graphics": "sedang"
+}
