@@ -1610,5 +1610,29 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Headshot Harvest",
+    "cat": "Action, Horor",
+    "size": "19,30M",
+    "version": "1.1",
+    "desc": "HEADSHOT HARVEST v1.1\nUkuran: 20 MB\nMode: Offline\nGenre: FPS \/ Sniper Zombie\nDeveloper: Nexora Games\n\nSniper zombie di lembah poppy merah, wave makin rame, headshot beruntun dan collateral satu peluru tembus banyak.\n\nFitur MOD:\n- God Mode\n- Ammo tanpa batas\n- Damage x5\n- Score multiplier 50\n- Slow motion & batasi 30 FPS\n- Seekbar grafis 0-1000\n- Edit posisi tombol, tersimpan\n- Splash teks NEXORA GAMES\n- Full offline, progres tersimpan\n\nHP lemah seekbar 300 ke bawah, Poco F3 500-1000.",
+    "icon": "covers\/headshot-harvest.jpg",
+    "shots": [
+      "screenshots\/headshot-harvest-1aebe845.jpg",
+      "screenshots\/headshot-harvest-b1ff5552.jpg",
+      "screenshots\/headshot-harvest-83a2463e.jpg",
+      "screenshots\/headshot-harvest-3701e81c.jpg",
+      "screenshots\/headshot-harvest-67d3885f.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/nd6PkGTF",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Headshot-Harvest-v1.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/headshot-harvest-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/headshot-harvest\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
