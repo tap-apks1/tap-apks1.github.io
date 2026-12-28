@@ -1585,5 +1585,30 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "The Ninth Court",
+    "cat": "Action, Fighter",
+    "size": "64,87Mb",
+    "version": "1.1",
+    "desc": "Win the duel. The loser owes you the truth.\n\nTwo short knocks. One long. Nine years ago, the sea swallowed Halcyon. Nine flying courts carried the survivors away. Now Naia hears a signal beneath her feet. It’s the code of the crews who never came home. The ferryman calls it a trick. She challenges him to a duel. In this 3D arena fighter, the ground never stops moving. Pull a rival into a spinning kick. Tear a bridge apart and hurl the wreckage. Miss a landing? Use that same magnetic pull to catch a passing court. Play as Naia in three voiced chapters with two endings. With a wall of water closing in, would you cut the ninth court loose to save the other eight? Choose from four fighters in Quick Duel, challenge a friend to a private 1v1, or pair blessings across nine fights in Ascension. In solo play, rewind the hit that beat you and take control for up to five seconds to try a different counter. Desktop keyboard and mouse or gamepad. Online duels connect to our dedicated server, which receives your IP address.",
+    "icon": "covers\/the-ninth-court.jpg",
+    "shots": [
+      "screenshots\/the-ninth-court-3045eeb0.jpg",
+      "screenshots\/the-ninth-court-fa38efb6.jpg",
+      "screenshots\/the-ninth-court-261b00f7.jpg",
+      "screenshots\/the-ninth-court-f98b1187.jpg",
+      "screenshots\/the-ninth-court-4c3497cb.jpg",
+      "screenshots\/the-ninth-court-ab55f7fa.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/EVrle",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/app-debug.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/the-ninth-court-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/tactical-jesus-2\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
