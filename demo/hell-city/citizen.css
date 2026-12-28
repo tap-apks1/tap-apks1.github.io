@@ -1,0 +1,92 @@
+/* Title and high-score cabinet */
+#intro .titleChoice{height:clamp(40px,min(5.25vw,7.55vh),112px)}
+#intro .startActions{gap:min(1.24vh,18px)}
+#intro .titleStack{top:50%}
+#changeCitizen{display:flex;align-items:center;gap:.7em;min-height:44px;padding:0 .95em;background:linear-gradient(107deg,transparent,#100306ed 12%);color:#fff3d5;font:normal clamp(19px,2.65vmin,32px) Bebas;letter-spacing:.06em;border-right:2px solid #bd5228;text-shadow:0 2px 5px #000}
+#changeCitizen svg{width:.88em;fill:none;stroke:var(--gold);stroke-width:2}
+#alias{max-width:28vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#changeCitizen:hover{color:var(--gold)}
+#standings{width:min(890px,95vw);max-width:none;max-height:94dvh;padding:0;color:#fff1d6;background:#160609;border:1px solid #ac522d;box-shadow:0 15px 75px #000;overflow:auto;touch-action:pan-y}
+#standings::backdrop{background:#0c0106d9}
+.rankPanel{padding:clamp(14px,3.6vmin,38px);background:linear-gradient(175deg,#22090b9e,#130509f7 40%),url(art/abyss.webp) center 28%/cover;box-shadow:inset 0 4px #fb9938;letter-spacing:.04em}
+.rankPanel header,.rankEntry,.rankTools,#nameForm div{display:flex;align-items:center;gap:1em}
+.rankPanel header img{width:clamp(44px,8vmin,76px);filter:drop-shadow(0 3px 6px #090003)}
+.rankPanel h2{font:normal clamp(38px,6.6vmin,64px)/1 Bebas;letter-spacing:.04em;margin:.08em 0 0}
+.rankPanel :is(small,label,th),.rankTools strong{color:#ffb64d;font:700 15px Barlow;letter-spacing:.13em;text-transform:uppercase}
+.rankPanel button{padding:.55em .9em;border:1px solid #e78444a6;letter-spacing:.06em;font:normal 19px/1.1 Bebas;background:#240b0d}
+.rankPanel button:hover:not(:disabled){border-color:var(--gold);color:#ffcc77;filter:brightness(1.14)}
+#closeRanks{margin-left:auto;width:44px;height:44px;font:32px/1 Arial;padding:0}
+.rankEntry{margin-top:2.6vmin;align-items:flex-end;border-top:1px solid #b86437a6;padding-top:2vmin;gap:4%}
+#nameForm{flex:1;min-width:0}
+#nameForm div{gap:0;margin-top:6px}
+#citizenName{flex:1;min-width:0;background:#100608;border:1px solid #81543d;color:white;font:700 18px Barlow;padding:.45em .6em;height:44px;user-select:text}
+#citizenName:focus{outline:2px solid #ffc857}
+#personalScore{display:block;font:normal 34px/1.3 Bebas;letter-spacing:.05em}
+#postScore{color:#210604;background:linear-gradient(#ffdf73,#ff921e);font-size:21px;clip-path:polygon(6% 0,100% 0,94% 100%,0 100%);padding-inline:1.35em}
+#postScore:hover{color:#000}
+#postScore:disabled{filter:grayscale(.6);opacity:.63;cursor:default}
+.rankInfo{color:#d4b79f;margin:.55em 0 1.35em;font:700 16px Barlow;letter-spacing:.025em}
+.rankTools{justify-content:space-between;margin-bottom:.8em}
+#refreshRanks{font-size:16px}
+.rankTable{max-height:37vh;overflow:auto;touch-action:pan-y}
+.rankTable table{width:100%;border-collapse:collapse;text-align:left}
+.rankTable td,.rankTable th{padding:.55em .62em}
+.rankTable th{position:sticky;top:0;background:#441713;z-index:1;color:#ffcf8f}
+.rankTable td{border-bottom:1px solid #67301e87;font-size:19px}
+.rankTable td:nth-child(2){overflow-wrap:anywhere}
+.rankTable td:nth-child(3){white-space:nowrap}
+.rankTable :is(th,td):nth-last-child(-n+3){text-align:right}
+.rankTable td:last-child{font:normal 23px Bebas;letter-spacing:.055em}
+.rankTable tbody tr:nth-child(-n+3) :is(td:first-child,td:last-child){color:#ffbe41}
+.rankTable .self{background:#80291288;box-shadow:inset 3px 0 var(--gold)}
+#boardStatus{color:#ffce8a;min-height:1.3em;margin:1em 0 0;text-align:center;font-size:18px}
+#debrief #resultsRanks{border:2px solid #d38341;background:#471812;color:#fff0ce;font-family:Bebas;letter-spacing:.05em}
+#debrief #resultsRanks:hover{background:#8d260a}
+@media(max-aspect-ratio:1/1){
+ #intro .titleStack{top:auto;bottom:13%}
+ #intro .titleChoice{height:clamp(42px,6.8vh,80px)}
+}
+@media(max-width:670px){
+ .titleTools{gap:6px}
+ #changeCitizen{position:absolute;right:0;top:calc(100% + 5px);white-space:nowrap;font-size:17px}
+ #alias{max-width:60vw}
+ .rankEntry{flex-wrap:wrap;gap:12px;justify-content:space-between}
+ #nameForm{flex:0 0 100%}
+ .rankPanel :is(th,td):nth-child(4),.rankPanel :is(th,td):nth-child(5){display:none}
+ .rankTable td,.rankTable th{font-size:15px;padding:.55em .32em}
+ .rankTable td:last-child{font-size:18px}
+ .rankPanel header{gap:9px}
+ .rankPanel h2{font-size:32px}
+ #debrief .replayActions button{font-size:clamp(15px,4.3vw,23px);padding-inline:3px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #intro .titleStack{top:54%;width:min(44vw,69vh)}
+ #intro .titleChoice{height:10.7vh;font-size:min(4vw,5vh)}
+ #intro #start{font-size:5.5vh}
+ #intro .titleTools{gap:5px}
+ #changeCitizen{position:static;font-size:16px;min-height:36px}
+ #alias{max-width:35vw}
+}
+/* Vic's radio strip */
+#game #quip{--face:clamp(68px,10vmin,114px);display:flex;align-items:center;gap:.6em;bottom:10.8%;text-align:left;max-width:min(59vw,800px);padding:.45em 1.6em .45em .35em;border:0;background:linear-gradient(100deg,#9e3212,#1b0606fa 20%,#120506f5 96%,transparent 96%);font:700 clamp(17px,2.5vmin,28px)/1.07 Barlow;isolation:isolate;filter:drop-shadow(0 4px 3px #090107cc)}
+#game #quip:before{content:'';position:absolute;inset:0 3% 0 7%;transform:skewX(-14deg);border-block:1px solid #b76432;background:linear-gradient(135deg,#351010,#14070b 65%);z-index:-1}
+#quip .vicFace{width:var(--face);height:var(--face);flex:none;margin:-.7em 0 -.6em -.65em;filter:drop-shadow(2px 3px 0 #0b0204)}
+#game #quip b{display:flex;align-items:center;gap:.55em;color:#ffbf46;font:normal .84em/1 Bebas;letter-spacing:.12em;margin:0 0 .14em}
+#quip i{display:inline-block;width:30px;height:.7em;background:repeating-linear-gradient(90deg,#ff6928 0 2px,transparent 2px 4px);clip-path:polygon(0 35%,16% 25%,24% 45%,36% 0,54% 40%,72% 15%,87% 40%,100% 30%,100% 70%,87% 60%,72% 85%,54% 60%,36% 100%,24% 55%,16% 75%,0 65%)}
+@media(max-width:620px),(max-height:520px){
+ #game #quip{--face:clamp(42px,13vmin,68px);font-size:clamp(14px,3.55vmin,18px);bottom:13%;max-width:61vw;padding-right:1.1em}
+ #game #quip b{font-size:14px}
+}
+@media(orientation:portrait){#game #quip{max-width:80vw;bottom:19%}}
+@media(prefers-reduced-motion:no-preference){
+ #quip{animation:comms .18s ease-out}
+ @keyframes comms{from{opacity:0;translate:-16px 0}}
+}
+#trackWatch{position:absolute;left:50%;top:23%;transform:translateX(-50%);display:flex;gap:.34em;pointer-events:none;font:normal clamp(15px,2.55vmin,28px)/1 Bebas;filter:drop-shadow(1px 3px 2px #08030d)}
+#trackWatch i{position:relative;text-align:center;width:3em;padding:.22em .08em;letter-spacing:.055em;font-style:normal;color:#76fff4;background:#05252bfd;border:1px solid currentColor;border-top-width:4px}
+#trackWatch i.marked{background:#941607f5;color:#fff0c1;border-color:#ff5422}
+#trackWatch i.aboard:after{content:"";position:absolute;top:110%;left:calc(50% - .38em);border:.38em solid transparent;border-bottom:.62em solid #fff6cb;border-top:none}
+
+/* Leave the lower third clear for the King's end title. */
+#film #quip{top:14%;bottom:auto;text-transform:none;pointer-events:none}
+#trackWatch i.moving{color:#ffde80;background:#482207f7;border-color:#ffac39}

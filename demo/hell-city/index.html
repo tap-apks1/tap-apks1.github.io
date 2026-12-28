@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#130605">
+<title>Hell City</title>
+<link rel="modulepreload" href="game.js?v=cathedral106" fetchpriority="high">
+<link rel="preload" as="image" href="art/title-inferno.webp">
+<link rel="preload" as="image" href="art/title-type.webp">
+<link rel="icon" href="sigil.svg">
+<link rel="preload" as="image" href="art/abyss.webp">
+<link rel="preload" as="image" href="art/hellrazer.webp">
+<link rel="preload" as="image" href="art/harbor-pacts/rubber.webp" fetchpriority="low">
+<link rel="preload" as="image" href="art/harbor-pacts/jets.webp" fetchpriority="low">
+<link rel="preload" as="image" href="art/harbor-pacts/depth.webp" fetchpriority="low">
+<link rel="preload" as="image" href="art/harbor-pacts/perch.webp" fetchpriority="low">
+<link rel="preload" as="image" href="art/harbor-pacts/static.webp" fetchpriority="low">
+<link rel="preload" href="fonts/bebas.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="hell.css?v=cathedral106">
+<link rel="stylesheet" href="armory.css?v=armory97">
+<link rel="stylesheet" href="results.css?v=armory97">
+<link rel="stylesheet" href="title.css?v=81">
+<link rel="stylesheet" href="room-entry.css?v=82">
+<link rel="stylesheet" href="citizen.css?v=maw95">
+<link rel="stylesheet" href="chapters.css?v=brood102">
+<link rel="stylesheet" href="end-credits.css?v=brood102">
+<link rel="preload" as="image" href="art/chapters-a.webp" fetchpriority="low">
+<link rel="preload" as="image" href="art/chapters-b.webp" fetchpriority="low">
+</head>
+<body>
+<main id="game" data-state="loading">
+<canvas id="world" aria-label="Hell City. A first-person arcade shooter. Press B for the Armory. The first extra gun is free. Cycle weapons with the wheel. Kills charge right-click or Q. Spend an earned perk point on a pact between rooms, or continue without one. Boss fights begin on entry. Defeat the Warden and enter Frostfall to steal the Frost Lance. Defeat the Conductor and continue to the Flesh Factory and Drowned Hell. Collect violet orbs for XP. Armory keys are 1 Hellrazer, 2 Scattergun, 3 Repeater. Press 4 for the Parasite in Flesh Factory, Harpoon in Drowned Hell or Gravebreaker in the Graveyard and Last Bell. In Drowned Hell, press 5 for the Parasite. In Graveyard of the Gods pin two targets with the Gravebreaker to link them. Right-click or press Q to detonate. Press L for the flashlight. Pause for the bestiary. Shoot the green switches in the factory to trap demons beneath presses. In The Last Bell, jump the golden wave to counterattack. The first walking portal destroyed each wave drops a six-shot Tollhammer. Collect it and use Q or right-click to clear incoming projectiles. In The Last Throne bait the King into pillars, climb to destroy his arms, then jump between train roofs, jump each pulse, dash out of rocket circles, break the regenerating hands and shoot his face."></canvas>
+<div id="shade"></div>
+<div id="muzzle"></div>
+<div id="arm"><img id="gun" src="art/hellrazer.webp" alt="" draggable="false"><div id="grafts" aria-hidden="true"></div><img id="lance" src="art/lance.webp" alt="" draggable="false"></div>
+<div id="hurt"></div><div id="deathVeil" aria-hidden="true"></div><div id="embers"></div>
+<div id="hud"><button id="swap" hidden></button><button id="pop" hidden>Burst</button>
+<div class="wave">
+ <button id="taunt" title="Taunt (T)" aria-label="Taunt"><img class="skull" src="sigil.svg" alt=""><img class="skull harborGlyph" src="art/harbor-hud/sigil.webp" alt=""></button>
+ <div><div class="waveLine"><span id="district">Ash Street</span><small id="areaNumber">01 / 03</small></div>
+ <div class="waveSub"><span id="wave">Wave 1/3</span><i id="waveMarks" aria-hidden="true"></i><span id="kills">0 / 8</span> <span id="target">slain</span></div><div id="siege" hidden><b id="sealCount"></b><b id="elevation"></b></div></div>
+</div>
+<div class="topright">
+ <div class="score"><div>Score</div><span id="score">000000</span></div>
+ <div class="divider"></div>
+ <button class="icon" hidden id="torch" title="Lantern (L)" aria-label="Toggle flashlight" aria-pressed="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 8V6a4 4 0 0 1 8 0v2M7 12l9-6 9 6ZM9 13l2 12h10l2-12M8 28h16M6 12h20"/><path fill="currentColor" stroke="none" d="M16 14l3 5-3 5-3-5Z"/><path class="rays" d="M2 12l3 1M2 20l3-2M30 12l-3 1M30 20l-3-2"/><path class="extinct" d="M3 29L29 3"/></svg><span>L</span></button>
+ <button class="icon" id="sound" title="Sound (M)" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><g id="audioOn"><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/></g><path id="audioOff" d="m15 9 6 6m0-6-6 6"/></svg><img class="harborGlyph soundGlyph" src="art/harbor-hud/sound.webp" alt=""><img class="harborGlyph muteGlyph" src="art/harbor-hud/mute.webp" alt=""></button>
+ <button class="icon" id="pause" title="Pause (P)" aria-label="Pause game"><svg viewBox="0 0 24 24"><path stroke-width="4.7" d="M8 4v16m8-16v16"/></svg><img class="harborGlyph" src="art/harbor-hud/pause.webp" alt=""></button>
+</div>
+<section id="elite" hidden aria-label="Elite">
+ <div class="eliteTitle"><span>Elite</span><b id="eliteName"></b><span id="eliteRange"></span></div>
+ <div class="eliteTrack"><i id="eliteTrail"></i><i id="eliteFill"></i></div>
+ <span id="eliteCue"></span>
+</section>
+<section id="boss" hidden aria-label="The Warden">
+ <div class="bossName"><span id="bossPhase">Phase I</span><b>The Warden</b><span id="bossNumber"></span></div>
+ <div class="bossTrack" role="meter" aria-label="Warden health" aria-valuemin="0" aria-valuemax="18000" aria-valuenow="18000">
+  <div id="bossTrail"></div><div id="bossHP"></div><div class="ridges"></div>
+  <i class="notch"></i><i class="notch"></i>
+  <svg class="fin" viewBox="0 0 54 64" aria-hidden="true">
+   <defs><linearGradient id="brass" x2="0" y2="1"><stop stop-color="#ffe5ad"/><stop offset=".32" stop-color="#a9673e"/><stop offset=".48" stop-color="#ffce7b"/><stop offset=".64" stop-color="#6f361e"/><stop offset="1" stop-color="#ffce7b"/></linearGradient></defs>
+   <g id="horn" stroke="#1b0b0a" stroke-width="1">
+    <path d="M53 23 44 8 43 21 27 16 34 24Q15 20 3 1 7 24 22 35L10 32Q18 42 36 44L31 50 43 47 47 62 53 41Z" fill="url(#brass)"/>
+    <path d="M11 16 42 30 41 36 28 32Z" fill="#361511"/><path d="M45 15 55 32 45 50 31 32Z" fill="url(#brass)"/>
+    <path d="M45 21 52 32 45 44 36 32Z" fill="#1c0b0c"/>
+    <path d="M45 25 49.5 32 45 40 39.5 32Z" fill="currentColor" stroke="#ffcf86"/><path d="m45 26-4 6 4 1Z" stroke="none" fill="white"/>
+   </g>
+  </svg>
+  <svg class="fin reverse" viewBox="0 0 54 64" aria-hidden="true"><use href="#horn"/></svg>
+ </div>
+ <div id="bossGoal" hidden></div>
+</section>
+<div id="cross">
+ <div class="hair"></div><div id="hit" aria-hidden="true"><i></i><i></i><i></i><i></i></div><div id="threat"></div>
+</div>
+<div id="notice"></div>
+<div id="growth" role="status" hidden><strong></strong><span></span></div>
+<div id="railGoal" hidden>
+ <div id="railCount"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6l7 9-7 9H3l7-9zM12 3h5l7 9-7 9h-5l7-9z"/></svg><span id="railProgress"></span></div>
+ <div id="railStatus"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="m12 0 10 6v12l-10 6-10-6V6zM12 3 5 7v10l7 4 7-4V7zM8 10l4-3 4 3v4l-4 3-4-3z"/></svg><span id="railCore"></span></div>
+</div>
+<section id="railMap" hidden aria-label="Train route and objective timer">
+ <header><span>Hellrail signal</span><b id="routeSpeed"></b></header>
+ <canvas width="252" height="132" aria-label="Three tracks with player, rival train and approaching hazards"></canvas>
+ <div class="routeDeadline"><b id="routeAction"></b><strong id="routeTime"></strong></div>
+ <div class="routeMeter"><i></i></div>
+ <div id="routePenalty"></div><div id="routeNext"></div>
+</section>
+<div id="tide" hidden><div><span id="tideState"></span><b id="tideTime"></b></div><i></i><strong id="tideTask"></strong></div>
+<div id="hunt" hidden><span id="huntTime"></span><span id="huntAction"></span></div>
+<div id="refuge" hidden><span id="refugeArrow"></span><span id="refugeDist"></span></div>
+<div id="focusLight" hidden></div>
+<div id="trackWatch" hidden><i></i><i></i><i></i></div>
+<div id="hazard" hidden></div>
+<div id="quip" hidden><div><b>Vic Graves <i></i></b><span></span></div></div>
+<div id="inventory"></div>
+<button id="rage" aria-label="Activate Rampage" disabled>
+ <span id="rageStatus">Rampage</span>
+ <div id="rageMeter"><div id="rageFill"></div></div>
+</button>
+<div id="gateGuide" hidden><i></i><div><span id="gateName">Enter Frostfall</span> <span id="gateRange"></span></div></div>
+<div id="callout"></div>
+<div id="waveBreak" hidden>
+ <div id="waveClear"></div>
+ <div id="countdown"></div>
+ <div id="nextThreat"></div>
+ <div class="fuse"><i id="waveFuse"></i></div>
+</div>
+<div id="combo"></div>
+<div class="health status">
+ <div class="stat"><svg class="cross" viewBox="0 0 40 40"><path d="M13 1h14v12h12v14H27v12H13V27H1V13h12z"/></svg><img class="harborGlyph healthGlyph" src="art/harbor-hud/health.webp" alt=""><b id="health">100</b><span id="healthCap"></span>
+  <div id="stock" title="Lives · Earn an extra life every 200,000 points">
+   <svg viewBox="0 0 40 40" aria-hidden="true"><path fill="currentColor" d="M2 1 12 9 20 6 28 9 38 1 36 13 32 18 33 25 26 29 25 36 22 38 21 32 19 32 18 38 15 36 14 29 7 25 8 18 4 13Z"/><path fill="#260d0c" d="m10 16 8 4-1 4-6-2zm20 0-8 4 1 4 6-2zM20 23l3 5h-6Z"/></svg>
+   <span aria-hidden="true">×</span><b id="lives">2</b><span id="lifeName">lives</span>
+  </div>
+ </div>
+ <div id="lifeGain" role="status"></div>
+ <div class="track"><div id="life"></div></div>
+</div>
+<div class="ammo status">
+ <button type="button" id="payload" aria-label="Cycle weapon" hidden>
+  <span id="reserveGun"></span><span id="payloadGun"></span><span id="payloadLabel"></span>
+  <i><i id="payloadFill"></i></i>
+ </button>
+ <div id="glutton" hidden>Glutton<i></i><i></i><i></i></div>
+ <span id="lanceName">Frost Lance</span>
+ <div class="stat">
+ <svg class="shells" viewBox="0 0 50 38" fill="currentColor"><path id="shell" d="M4 13Q4 7 9 2q5 5 5 11v1H4Zm0 3h10v14H4Zm-1 16h12v4H3Z"/><use href="#shell" x="15"/><use href="#shell" x="30"/></svg>
+ <img class="harborGlyph rocketGlyph" src="art/harbor-hud/rocket.webp" alt=""><img class="harborGlyph harpoonGlyph" src="art/harbor-hud/harpoon.webp" alt=""><img class="harborGlyph parasiteGlyph" src="art/harbor-hud/parasite.webp" alt=""><b id="ammo">6</b><span id="infinite" class="infinite">/ <i>∞</i></span></div>
+ <div id="rounds"></div>
+</div>
+<div id="dash" hidden><div id="dashFill"></div></div>
+<div id="intro">
+ <div class="titleScene" aria-hidden="true"></div>
+ <div id="titleSparks" aria-hidden="true"></div>
+ <div class="record">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 4h14v6c0 5-3 10-7 10s-7-5-7-10ZM16 20v6m-7 2h14M9 7H3c0 6 2 9 8 9m12-9h6c0 6-2 9-8 9"/><path fill="currentColor" stroke="none" d="m16 7 1 2.7 3 .2-2.3 1.9.8 3-2.5-1.7-2.5 1.7.8-3L12 10l3-.3Z"/></svg>
+  <div>High score<b id="titleBest">000000</b></div>
+ </div>
+ <div class="titleTools">
+  <button id="changeCitizen" title="Edit leaderboard name" aria-haspopup="dialog"><span id="alias"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 15 17 2l5 5L9 20l-6 1zM14 5l5 5"/></svg></button>
+  <button id="titleSound" class="icon" aria-label="Mute sound" title="Sound (M)" aria-pressed="false"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M2 9h4l6-5v16l-6-5H2z"/><path d="M15 8q4 4 0 8m3-11q7 7 0 14"/><path d="m15 8 7 8m0-8-7 8"/></svg></button>
+  <button class="icon" id="titleSettings" title="Settings (P)" aria-label="Settings"><svg viewBox="0 0 24 24" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="m10 2-.6 2.5-2 .9-2.3-1.2L2.5 8l1.9 1.9-.1 3-2 1.7 2.3 4 2.6-.8 2.1 1.3L10 22h4l.7-2.9 2.1-1.3 2.6.8 2.3-4-2-1.7-.1-3L21.5 8l-2.6-3.8-2.3 1.2-2-.9L14 2Z"/></svg></button>
+ </div>
+ <div class="titleStack">
+  <h1><img src="art/title-type.webp" alt="Hell City" draggable="false"></h1>
+  <div class="titleRule" aria-hidden="true"><img src="sigil.svg" alt=""></div>
+  <div class="startActions">
+   <button id="start" class="titleChoice"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M5 2 22 12 5 22Z"/></svg>Play<kbd>Enter</kbd></button>
+   <button class="titleChoice levelButton" aria-haspopup="dialog" aria-controls="levels"><svg viewBox="0 0 28 24" aria-hidden="true"><path d="m2 5 8-3 8 3 8-3v17l-8 3-8-3-8 3ZM10 2v17m8-14v17"/></svg>Level Select</button>
+   <button id="startArmory" class="titleChoice" aria-haspopup="dialog" aria-keyshortcuts="B"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path stroke="none" fill="currentColor" d="m1 1 5 1 12 12 2-2 1.5 1.5-2.7 2.7 4 4-2.6 2.6-4-4-2.7 2.7L12 20l2-2L2 6ZM23 1l-1 5-6 6-4-4 6-6ZM8 12l4 4-2 2 2 2-1.5 1.5-2.7-2.7-4 4-2.6-2.6 4-4-2.7-2.7L4 12l2 2Z"/></svg>Armory<span id="startGun">Free gun</span></button>
+   <button id="openRanks" class="titleChoice" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v4c0 6-3 8-6 8s-6-2-6-8zM6 5H2q0 7 6 7m10-7h4q0 7-6 7m-4 3v5m-6 1h12"/></svg>Leaderboard</button>
+  </div>
+ </div>
+ <div class="titleFoot">
+   <div class="keys"><span><kbd>WASD</kbd> Move</span><span><kbd>LMB</kbd> Fire</span><span><kbd>Space</kbd> Double jump</span><span><kbd>Shift</kbd> Dash</span><span><kbd>C</kbd> Slide / Slam</span><span><kbd>Wheel</kbd> Swap</span></div>
+  <button id="previewMusic" aria-pressed="false"><i aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></i><span id="musicTitle">Play menu music</span></button>
+ </div>
+</div>
+<div id="touch">
+ <div id="stick"><div id="knob"></div></div>
+ <button id="firePad" aria-label="Fire"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="12"/><path d="M20 1v11m0 16v11M1 20h11m16 0h11"/></svg></button>
+ <button id="slamPad" aria-label="Slide or ground slam"><svg viewBox="0 0 40 40"><path d="M20 3v23M9 16l11 11 11-11M4 34h32"/></svg></button>
+ <button id="jumpPad" aria-label="Jump"><svg viewBox="0 0 40 40"><path d="M8 24 20 11 32 24m-24 6 12-13 12 13"/></svg></button>
+ <button id="dashPad" aria-label="Dash"><svg viewBox="0 0 40 40"><path d="M6 9 17 20 6 31m13-22 11 11-11 11"/></svg></button>
+</div>
+</div>
+<section id="offering" aria-label="Room cleared" hidden>
+ <div class="pactbody">
+  <div class="chapter"><i></i><span id="cleared"></span><i></i></div>
+  <h1 id="pactHeading">Room cleared</h1>
+  <p id="pactBudget"></p>
+  <div id="choices"></div>
+  <div id="nextName"></div>
+  <p id="nextBrief"></p>
+  <button type="button" class="action" id="skipPact">Keep points [Enter]</button>
+ </div>
+</section>
+<div id="roomEntry" role="status"><strong id="entryName"></strong><span id="entryTip"></span></div>
+<section id="passage" aria-labelledby="chapterName" hidden>
+ <div class="chapterPage">
+  <div class="cpFrame" aria-hidden="true"><div class="cpPanel"><div class="cpPicture"></div><div class="cpSpeed"></div></div><div class="cpFleck"></div></div>
+  <div class="cpRoute" aria-hidden="true"><span></span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+  <div class="cpCaption" role="status"><span class="chapterNo"></span><strong id="chapterName"></strong></div>
+  <div class="cpControls"><button id="crossingMarket"><kbd>B</kbd> Weapons</button><i></i><button id="skipPage"><kbd>Enter</kbd> Skip</button></div>
+  <div class="cpShot" aria-hidden="true"><canvas id="outgoing"></canvas></div>
+ </div>
+ <div class="cpPaper" aria-hidden="true"></div>
+</section>
+<canvas id="inkWipe" aria-hidden="true"></canvas>
+<div id="film"><div id="credit"><small></small><strong></strong></div>
+ <div id="homecoming" hidden>
+  <div class="lastPanel street"><img data-art="ash-sunset" alt="Evening sunlight returns to Ash Street as the train rolls home."><span>Ash Street &nbsp; / &nbsp; 5:59 PM</span></div>
+  <div class="lastPanel kitchen"><img data-art="supper" alt="Vic scratches Pickles behind the ears as the cat eats dinner out of the King's crown."><span>6:00 PM</span><em>Right on time.</em></div>
+  <div class="signoff"><img src="sigil.svg" alt=""><div class="shift"></div><div class="done">The End</div><div class="tally"></div></div>
+ </div>
+ <button id="filmHint" type="button" hidden>Enter &nbsp; / &nbsp; Skip</button></div>
+<section id="menu" hidden aria-label="Game menu">
+ <div class="dialog">
+ <img src="sigil.svg" alt="">
+ <div class="eyebrow" id="menuLocation">Hell City</div>
+ <h1 id="menuTitle">Paused</h1>
+ <div id="pauseLives"></div>
+ <div id="options">
+ <div class="instructions">Jump over hellfire to reload and ignite fuel ahead. Shoot flying cars for an airburst. Grab green souls to heal.</div>
+ <section id="graftList" aria-label="Weapon guide"></section>
+ <div class="bindings">
+  <div>Move <b>WASD</b></div><div>Look <b>Mouse</b></div>
+  <div>Fire weapon <b>LMB</b></div><div>Alt fire <b>RMB</b></div>
+  <div>Double jump <b>Space</b></div><div>Dash <b>Shift</b></div>
+  <div>Slide / slam <b>C</b></div><div>Rampage <b>E</b></div>
+  <div>Armory <b>B</b></div><div>Weapons <b>Wheel</b></div><div>Reload <b>R</b></div><div>Pause <b>P / Esc</b></div>
+ </div>
+ <label class="volume">Vic Graves · Taunt [T]
+  <select id="banter"><option value="voice">Voice + captions</option><option value="text">Captions only</option><option value="off">Off</option></select>
+ </label>
+ <div id="pactList"></div>
+ <label>Look sensitivity <input type="range" min="0.25" max="2.4" step="0.05" value="1" id="sens"></label>
+ <label class="volume">Music volume <input type="range" min="0" max="100" value="68" id="volume"></label>
+ </div>
+ <div class="actions"><button class="action" id="resume">Resume</button><button class="subaction" id="restart">Restart</button></div>
+ <div class="pauseLinks">
+  <button class="levelButton" id="openArmory" aria-haspopup="dialog">Armory</button>
+  <button class="levelButton" aria-haspopup="dialog" aria-controls="levels">Level Select</button>
+  <button class="levelButton" id="readBook" aria-haspopup="dialog" aria-controls="book" hidden>Bestiary</button>
+ </div>
+ </div>
+</section>
+<dialog id="book" aria-labelledby="bookTitle">
+ <header>
+  <span>Graveyard of the Gods</span>
+  <h2 id="bookTitle">Book of the Dead</h2>
+  <button id="closeBook" aria-label="Back to pause menu" title="Back (Esc)">×</button>
+ </header>
+ <div id="bookGrid"></div>
+ <p>Select a creature to see its attack.</p>
+</dialog>
+<section id="debrief" aria-labelledby="verdict" hidden>
+ <div class="cinders" aria-hidden="true"></div>
+ <div class="recap">
+  <header>
+   <div class="destination"><i></i><span id="lastStop"></span><i></i></div>
+   <h1 id="verdict">Victory</h1>
+   <div class="routeLine"><span id="routeName"></span><span id="waveResult"></span><time id="runTime"></time></div>
+  </header>
+  <div class="ledger">
+   <div class="seal">
+    <div class="badge">
+     <svg viewBox="0 0 440 286" aria-hidden="true" class="insignia">
+      <defs>
+       <linearGradient id="chisel" x2="0" y2="1">
+        <stop stop-color="#fff7c9"/><stop offset=".14" stop-color="#e58e32"/><stop offset=".31" stop-color="#7c290e"/><stop offset=".48" stop-color="#fff1a5"/><stop offset=".66" stop-color="#ec8730"/><stop offset=".84" stop-color="#7f2c11"/><stop offset="1" stop-color="#ffe990"/>
+       </linearGradient>
+       <radialGradient id="coal"><stop stop-color="#922415"/><stop offset=".53" stop-color="#400b0a"/><stop offset=".88" stop-color="#140402"/><stop offset="1" stop-color="#a63810"/></radialGradient>
+       <linearGradient id="blade" x2=".1" y2="1"><stop stop-color="#fff5a0"/><stop offset=".15" stop-color="#ffac34"/><stop offset=".44" stop-color="#f64512"/><stop offset="1" stop-color="#711009"/></linearGradient>
+       <g id="plume">
+        <path fill="#1e0602" stroke="#c7541e" stroke-width="2" d="M145 90 87 76 15 20l11 34 31 32-39-25 17 36 34 25-32-10 23 34 36 18-32-2 30 29 31 9-16 15 46-1 21-92Z"/>
+        <path fill="url(#blade)" d="M132 95 86 78 12 16l16 37 36 32 63 28-64-20L21 64l19 33 33 24 51 12-55-4-29-16 25 33 65 13-34 9-29-4 32 23 36 1-19 22 38-10Z"/>
+        <path fill="#ffd974" d="m13 16 76 59 53 14-5 11-56-19Z M22 66l44 26 69 18-5 9-67-22Zm19 48 28 13 62 2-4 8-60-6Zm27 50 31 3 39-11 1 10-40 6Z"/>
+        <path fill="#5d1207" d="m130 97-31-25-13-39 32 33 36 12-9 22Zm-4 27-37-16 40 9Zm3 21-43-5 40-1Z"/>
+        <path fill="url(#chisel)" d="M153 102 93 52 83 25l38 37 56 11Z"/>
+       </g>
+       <g id="fang">
+        <path fill="url(#chisel)" stroke="#390a02" stroke-width="2.5" d="M159 104Q113 79 111 26q22 33 61 44l19 8L174 114Z"/>
+        <path fill="#651c0a" d="M120 47q17 29 54 41l-11 10q-30-19-43-51Z"/>
+        <path fill="url(#chisel)" stroke="#320902" stroke-width="2" d="m135 110-28-16 10 41-11 21 23 39 40 28 17 33 36 25 2-46-55-17-27-40-8-44Z"/>
+        <path fill="#8d240c" d="m113 106 13 13 3 40-9-23Zm5 52 17 20 29 37-33-26Z"/>
+       </g>
+      </defs>
+      <use href="#plume"/><use href="#plume" transform="translate(440 0) scale(-1 1)"/>
+      <circle cx="220" cy="142" r="103" fill="url(#coal)" stroke="#260704" stroke-width="8"/>
+      <circle cx="220" cy="142" r="101" stroke="url(#chisel)" fill="none" stroke-width="7"/>
+      <circle cx="220" cy="142" r="92" stroke="#ea802d" stroke-dasharray="1.7 4.73" fill="none" stroke-width="6"/>
+      <circle cx="220" cy="142" r="85" fill="none" stroke="#ffad39"/>
+      <path d="M220 54 271 208 136 112h168l-135 96Z" fill="none" stroke="#fd5c22" stroke-width="2" opacity=".28"/>
+      <use href="#fang"/><use href="#fang" transform="translate(440 0) scale(-1 1)"/>
+      <path d="m220 213 23 21-23 46-23-46Z" fill="#3a0904" stroke="url(#chisel)" stroke-width="4"/>
+      <path d="m220 222 14 14-14 29-14-29Z" fill="#ff4918"/><path d="m220 222v43l-14-29Z" fill="#ffbd4c"/>
+     </svg>
+     <img src="sigil.svg" alt="" class="crest">
+     <div class="grade" id="grade"></div>
+    </div>
+    <button id="gradeInfo" aria-haspopup="dialog" aria-controls="gradeDialog"><span id="rankPoints"></span><i>i</i></button>
+   </div>
+   <section class="tally combat" aria-labelledby="combatHeading">
+    <h2 id="combatHeading">Combat</h2>
+    <dl>
+     <div><dt>Kills</dt><dd data-stat="kills"></dd></div>
+     <div><dt>Times hit</dt><dd data-stat="timesHit"></dd></div>
+     <div><dt>Damage taken</dt><dd data-stat="damageTaken"></dd></div>
+     <div><dt>Best chain</dt><dd data-stat="chain"></dd></div>
+    </dl>
+   </section>
+   <section class="tally aim" aria-labelledby="aimHeading">
+    <h2 id="aimHeading">Accuracy</h2>
+    <dl>
+     <div><dt>Shots fired</dt><dd data-stat="fired"></dd></div>
+     <div><dt>Shots landed</dt><dd data-stat="hits"></dd></div>
+     <div><dt>Misses</dt><dd data-stat="misses"></dd></div>
+     <div><dt>Hit rate</dt><dd data-stat="accuracy"></dd></div>
+    </dl>
+   </section>
+  </div>
+  <div class="scoreStrip">
+   <div class="recordText"><span>Destroyed</span><b id="wreckTotal"></b></div>
+   <div class="finalTotal"><span id="netLabel">Final score</span><strong id="scoreTotal"></strong></div>
+   <div class="recordText"><span id="bestLabel"></span><b id="bestTotal"></b></div>
+  </div>
+  <div class="replayActions"><button class="action" id="replay">New loadout</button><button class="action" id="rollCredits" hidden>Credits <span></span></button><button id="resultsRanks" aria-haspopup="dialog">Leaderboard</button><button id="backTitle" class="levelButton" hidden>Main menu</button><button class="levelButton" aria-haspopup="dialog" aria-controls="levels">Level Select</button></div>
+ </div>
+</section>
+<div id="endCredits" hidden></div>
+<dialog id="standings" aria-labelledby="boardTitle">
+ <div class="rankPanel">
+  <header><img src="sigil.svg" alt=""><div><small>Hell City &nbsp; / &nbsp; Online</small><h2 id="boardTitle">Leaderboard</h2></div><button id="closeRanks" aria-label="Close leaderboard" autofocus>×</button></header>
+  <section class="rankEntry">
+   <form id="nameForm"><label for="citizenName">Player name</label><div><input id="citizenName" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Player name"><button>Save</button></div></form>
+   <div><small>Best finished run</small><b id="personalScore"></b></div>
+   <button id="postScore">Post best</button>
+  </section>
+  <p class="rankInfo">Posting shares your name, score and run stats publicly. Names are saved on this device.</p>
+  <div class="rankTools"><strong id="personalRank"></strong><button id="refreshRanks">Refresh</button></div>
+  <div class="rankTable"><table><thead><tr><th>#</th><th>Player</th><th>Levels</th><th>Kills</th><th>Grade</th><th>Score</th></tr></thead><tbody id="rankRows"></tbody></table></div>
+  <p id="boardStatus" role="status"></p>
+ </div>
+</dialog>
+<dialog id="gradeDialog" aria-labelledby="breakdownTitle">
+ <button class="icon" id="closeGrade" aria-label="Close rank details"><svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ <h2 id="breakdownTitle">Rank details</h2>
+ <dl>
+  <div><dt>Accuracy</dt><dd id="aimPoints"></dd></div>
+  <div><dt>Dodging</dt><dd id="defensePoints"></dd></div>
+  <div><dt>Waves cleared</dt><dd id="progressPoints"></dd></div>
+ </dl>
+ <p>Hits on enemies, breakable objects and objectives count once per shot, even with splash damage or piercing. Automatic attacks don’t count.</p>
+ <p id="canceledShots" hidden></p>
+ <p>Each hit you take costs six points divided by waves attempted. Progress counts from the level where you started.</p>
+ <div class="gradeKey"></div>
+</dialog>
+<dialog id="levels" aria-labelledby="levelsTitle" aria-describedby="levelsHint">
+ <div class="levelsBody">
+  <header>
+   <h1 id="levelsTitle">Level Select</h1>
+   <button class="icon" id="closeLevels" aria-label="Back" title="Back (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+  </header>
+  <div class="levelGrid" id="campaignLevels"></div>
+  <button id="practiceKing" aria-keyshortcuts="9" type="button">
+   <kbd>9</kbd><span>Practice · Form 3</span><strong>The Fallen God</strong>
+   <svg viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M3 2 15 9 3 16Z"/></svg>
+  </button>
+  <p id="levelsHint"></p>
+ </div>
+</dialog>
+<div id="loader"><img src="sigil.svg" alt=""><strong>Hell City</strong><div id="loadmsg">Igniting the streets</div></div>
+</main>
+<script src="opengame-global.js"></script>
+
+<script src="platform.js"></script>
+<script type="module" src="game.js?v=cathedral106"></script>
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body></html>

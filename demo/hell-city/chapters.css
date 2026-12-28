@@ -1,0 +1,103 @@
+/* Each printed spread shares the same clock as its departing portal. */
+#passage{
+ --paper:#fff0cd;--black:#0b070e;--line:clamp(3px,.57vmin,9px);
+ position:absolute;inset:0;overflow:hidden;z-index:4;
+ font:400 2.6vmin/1 Bebas,Impact,sans-serif;text-transform:uppercase;
+ isolation:isolate;opacity:var(--opacity);pointer-events:none
+}
+#game:not([data-state=playing]) #passage{display:none}
+#game.reading :is(#hud,#arm,#muzzle,#hurt,#touch,#film,#embers){visibility:hidden;pointer-events:none}
+#game.reading #hud *{pointer-events:none}
+.chapterPage,.cpShot,.cpFrame,.cpPanel,.cpPicture,.cpSpeed,.cpFrame:after,.cpShot:after,.cpFleck,.cpPaper{position:absolute;inset:0}
+.chapterPage{
+ overflow:hidden;isolation:isolate;background:var(--black);
+ clip-path:polygon(0 0,calc(100% - var(--turn)*124%) 0,calc(124% - var(--turn)*124%) 100%,0 100%)
+}
+.cpFrame{
+ inset:3.6vh 2.4vw 10vh;overflow:hidden;
+ background:var(--paper);transform:rotate(-.55deg);border:var(--line) solid var(--paper)
+}
+.cpPanel{overflow:hidden;background:#1d0c12;container-type:size;border:var(--line) solid var(--black)}
+.cpPicture{
+ inset:auto;width:max(100cqw,177.78cqh);height:max(56.25cqw,100cqh);top:50%;left:var(--anchor);
+ transform:translate(calc(-1 * var(--anchor)), -50%) scale(calc(1.12 - .12*var(--ink)));
+ background:var(--art) var(--crop)/204% 204% no-repeat;
+}
+.cpSpeed{
+ background:repeating-conic-gradient(from 7deg at 55% 40%,#000c 0 .22deg,transparent .36deg 3deg,#fff9 .0deg 3.2deg,transparent 3.4deg 8deg);
+ mask-image:radial-gradient(ellipse at 55% 40%,transparent 43%,black 90%);
+ opacity:calc(.28 + (1 - var(--ink))*.66)
+}
+.cpFrame:after{
+ content:"";background:radial-gradient(ellipse at 73% 19%,transparent 23%,#06041047 64%,#0d0309bb 100%),linear-gradient(0deg,#08030b99,transparent 27%)
+}
+.cpFleck{
+ background:radial-gradient(#130914 31%,transparent 34%) 0 0/5px 5px,linear-gradient(95deg,#08040ade,transparent 110%);
+ clip-path:polygon(0 0,16% 0,9% 22%,11% 20%,0 56%,0 80%,37% 53%,33% 58%,52% 47%,24% 68%,27% 68%,50% 59%,18% 81%,42% 75%,30% 88%,62% 78%,55% 83%,78% 76%,58% 91%,71% 89%,62% 100%,0 100%)
+}
+.cpCaption{
+ position:absolute;left:5.4%;bottom:29%;transform-origin:left bottom;
+ transform:translateX(calc((var(--type) - 1)*50vw)) rotate(-4deg) skewX(-10deg);
+ opacity:var(--type);filter:drop-shadow(.18em .22em #0b0610)
+}
+.chapterNo{
+ display:table;background:var(--accent);color:var(--black);border:var(--line) solid var(--black);
+ padding:.21em .66em .12em;letter-spacing:.1em;font-size:clamp(17px,3.4vmin,62px)
+}
+.cpCaption strong{
+ display:block;font:400 min(14.6vw,16.2vh)/.89 Bebas,sans-serif;
+ letter-spacing:.012em;color:var(--paper);margin:.068em 0 0 -.014em;
+ -webkit-text-stroke:.075em var(--black);paint-order:stroke fill;
+ text-shadow:.02em .035em 0 var(--black),.032em .056em var(--accent),.057em .088em var(--black)
+}
+.chapterPage.long strong{font-size:min(9.1vw,13.25vh)}
+#game #passage #quip{
+ --face:clamp(48px,11vmin,150px);left:5%;bottom:14%;transform:rotate(-1deg);
+ color:var(--black);background:var(--paper);text-shadow:none;max-width:83%;
+ font-size:clamp(16px,2.85vmin,48px);text-transform:none;
+ padding:.34em 1em .43em .4em;border:var(--line) solid var(--black);
+ box-shadow:4px 5px var(--black);filter:none;line-height:1.08
+}
+#game #passage #quip:before{content:none}
+#game #passage #quip b{color:#951922;font-size:.77em;text-transform:uppercase}
+#game #passage #quip .vicFace{margin:-.56em 0 -.61em -.9em}
+.cpShot{overflow:hidden;opacity:var(--shot);background:var(--black)}
+.cpShot canvas{width:100%;height:100%;transform:scale(calc(1 + 1.4*var(--rush))) rotate(calc(7deg*var(--rush)))}
+.cpShot:after{content:'';background:radial-gradient(ellipse,#fffcec,var(--accent) 41%,transparent 80%);opacity:calc(var(--rush)*.88)}
+.cpPaper{left:calc(100% - 124% * var(--turn));right:auto;width:24%;overflow:hidden}
+.cpPaper:before{content:'';position:absolute;inset:0;background:linear-gradient(98deg,#43312b 6%,#fff7dd 40%,#b28768 70%);clip-path:polygon(0 0,100% 100%,0 74%);opacity:calc(1 - var(--turn))}
+.cpControls{position:absolute;bottom:1.4%;right:3.3%;left:3.3%;display:flex;align-items:center;justify-content:flex-end;gap:4vw}
+.cpControls button{pointer-events:auto;display:flex;align-items:center;gap:.52em;letter-spacing:.1em;min-height:44px;font:700 clamp(14px,2.1vmin,30px) Barlow;color:var(--paper);padding:.35em .38em}
+.cpControls button:first-child{margin-right:auto;color:var(--accent)}
+.cpControls button:hover{color:white}
+.cpControls kbd{font:inherit;background:var(--paper);padding:.1em .4em;color:#140916;transform:skew(-7deg)}
+.cpControls i{width:17vw;height:3px;background:#6d5653;display:block}
+.cpControls i:after{content:'';display:block;width:100%;height:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--left))}
+@media(pointer:coarse){.cpControls kbd{display:none}}
+@media(orientation:portrait){
+ .cpCaption{bottom:37%}
+ .cpCaption strong{font-size:15vw}
+ #game #passage #quip{bottom:16%;left:8%;font-size:clamp(16px,4.5vw,28px)}
+ .cpControls i{display:none}
+}
+@media(max-height:540px){
+ .cpFrame{bottom:13vh}.cpControls{bottom:0}
+ .cpCaption{bottom:33%}
+ #game #passage #quip{bottom:16%;--face:11vmin;font-size:clamp(13px,3.4vh,18px)}
+}
+/* Turn into ink before the Armory or a boss intro, never a frame of combat. */
+#passage.toFilm{background:#060307;opacity:1}
+#passage.toFilm .chapterPage{opacity:var(--opacity)}
+#game[data-state=playing] #inkWipe{pointer-events:auto}
+
+.cpRoute{position:absolute;right:5%;top:8%;display:flex;align-items:center;gap:.82em;
+ padding:.35em .96em .29em .73em;transform:skew(-10deg) rotate(-.55deg);opacity:var(--type);
+ color:var(--paper);background:var(--black);box-shadow:.12em .12em var(--accent);
+ border:2px solid var(--black);font-size:clamp(16px,3.2vmin,48px);letter-spacing:.075em}
+.cpRoute span{transform:skew(10deg)}
+.cpRoute div{position:relative;display:flex;width:min(25vw,10em);justify-content:space-between;align-items:center}
+.cpRoute div:before,.cpRoute div:after{position:absolute;content:"";left:0;right:0;height:2px;background:#5e5052}
+.cpRoute div:after{background:var(--accent);transform-origin:left;transform:scaleX(calc(var(--from) + (var(--stop) - var(--from)) * var(--type)))}
+.cpRoute i{width:.35em;aspect-ratio:1;z-index:1;transform:skew(10deg) rotate(45deg);background:#79656a;box-shadow:0 0 0 2px var(--black)}
+.cpRoute .past{background:var(--accent)}
+.cpRoute .here{background:var(--paper);box-shadow:0 0 0 .07em var(--black),0 0 0 .15em var(--accent),0 0 .7em var(--accent)}

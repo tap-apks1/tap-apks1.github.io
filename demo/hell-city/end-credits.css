@@ -1,0 +1,84 @@
+/* Full-bleed endpapers with a fixed folio accessible throughout the roll. */
+#game[data-state=credits] :is(#hud,#muzzle,#arm,#hurt,#shade,#embers){display:none}
+#endCredits{
+ --paper:#ffe9bb;--soot:#0c0509;--seam:max(2px,.38vmin);
+ position:absolute;inset:0;overflow:hidden;isolation:isolate;z-index:6;
+ color:var(--paper);background:var(--soot);text-transform:uppercase;
+ font:400 min(8vw,11vh)/1 Bebas,Impact,sans-serif;letter-spacing:.035em
+}
+.ecBook,.ecLeaf,.ecCast>div,.ecCast>div:before,.ecImprint:before,.ecImprint:after{
+ position:absolute;inset:0;overflow:hidden
+}
+.ecBook{
+ inset:max(2.5vh,env(safe-area-inset-top)) max(2vw,env(safe-area-inset-right),env(safe-area-inset-left)) max(10vh,52px + env(safe-area-inset-bottom));
+ outline:var(--seam) solid var(--paper)
+}
+.ecLeaf{background:var(--soot);isolation:isolate}
+.ecLeaf strong{font-weight:400;display:block;text-shadow:.045em .055em 0 #730e0e,0 .07em .09em #100206}
+.ecLeaf small{
+ display:block;color:var(--gold);letter-spacing:.18em;
+ font:700 clamp(13px,2.35vmin,42px)/1.16 Barlow,sans-serif;margin-bottom:.28em
+}
+.ecImprint{
+ background:radial-gradient(#0402057a 18%,transparent 25%) 0 0/5px 5px,
+ radial-gradient(ellipse at 10% 90%,#7e150d,#28050c 40%,#0a0206 69%)
+}
+.ecImprint:before,.ecImprint:after{content:'';z-index:-1;clip-path:polygon(54% 0,100% 0,100% 100%,43% 100%);background:var(--paper)}
+.ecImprint:after{left:1%;background:#420508 url(art/title-inferno.webp) right 21%/auto max(112%,60vw) no-repeat}
+.ecCover{position:absolute;inset:0 52% 0 0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.ecCover>img{width:min(91%,86vh);aspect-ratio:3;margin-bottom:4vh;filter:drop-shadow(0 .06em 0 #080207)}
+.ecCover>small{display:flex;align-items:center;justify-content:center;gap:.9em;width:100%}
+.ecCover>small:before,.ecCover>small:after{content:'';height:2px;width:16%;background:linear-gradient(90deg,transparent,#f99939)}
+.ecCover>small:after{transform:scaleX(-1)}
+.ecTools{display:flex;gap:3vw;font-size:.47em;margin-top:4.5vh}
+.ecTools div+div{padding-left:3vw;border-left:1px solid #b95729}
+.ecCast{background:var(--paper)}
+.ecCast>div{isolation:isolate;background:#2a070a;display:flex;align-items:end;padding:3.5%;width:56%}
+.ecVic{clip-path:polygon(0 0,98% 0,78% 100%,0 100%)}
+.ecCast>.ecPickles{left:auto;justify-content:end;clip-path:polygon(22% 0,100% 0,100% 100%,2% 100%)}
+.ecCast>div:before{
+ content:'';z-index:-1;background-image:linear-gradient(transparent 55%,#0e0209dd),url(art/supper.webp);
+ background-size:cover,auto max(150%,105vw);background-repeat:no-repeat
+}
+.ecVic:before{background-position:center,35% 4%}
+.ecPickles:before{background-position:center,67% 100%}
+.ecCast strong{position:relative;transform:rotate(-3deg);font-size:.9em;padding:.14em .25em .08em}
+.ecCast strong:before{
+ content:'';position:absolute;inset:0;transform:skewX(-10deg);z-index:-1;
+ background:#160409;border-bottom:.08em solid #d33211;box-shadow:.07em .07em 0 #060206
+}
+.ecDusk{
+ display:flex;align-items:end;justify-content:center;text-align:center;
+ background:linear-gradient(transparent 38%,#14010ac7 69%,#0d0305 100%),#4a0f0b url(art/ash-sunset.webp) center 55%/cover
+}
+.ecDusk>div{padding-bottom:5vh;max-width:96%}
+.ecDusk b{
+ display:inline-block;max-width:93%;margin:.65em auto 0;overflow-wrap:anywhere;
+ color:#21070a;background:#ffd267;box-shadow:.13em .15em #b73514;padding:.16em .8em .23em;
+ font:700 min(4.4vmin,5vw)/1.1 Barlow,sans-serif;letter-spacing:.06em;transform:skewX(-8deg)
+}
+.ecFoot{
+ position:absolute;inset:auto max(2vw,env(safe-area-inset-right),14px) env(safe-area-inset-bottom) max(2vw,env(safe-area-inset-left),14px);
+ height:max(10vh,52px);display:flex;align-items:center;justify-content:space-between;
+ font:700 clamp(13px,2.15vmin,32px)/1 Barlow,sans-serif;letter-spacing:.15em
+}
+.ecFoot div,.ecFoot button{display:flex;align-items:center;gap:.52em}
+.ecFoot img{width:1.8em}
+.ecFoot i{width:min(7vw,12vh);height:.18em;background:var(--gold);transform-origin:left}
+.ecFoot button{letter-spacing:.1em;min-height:44px;padding:.4em;color:var(--gold)}
+.ecFoot button:hover{color:white}
+.ecFoot button svg{width:1.05em;fill:currentColor}
+@media(max-aspect-ratio:1/1){
+ .ecImprint:before,.ecImprint:after{clip-path:polygon(0 0,100% 0,100% 38%,0 48%)}
+ .ecImprint:after{left:0;top:-1%;background-size:auto max(63%,65vw);background-position:90% top}
+ .ecCover{inset:48% 0 0;font-size:min(12vw,8vh)}
+ .ecCover>img{width:min(78vw,44vh);margin-bottom:1.5vh}
+ .ecTools{margin-top:2vh}
+ .ecCast>div{height:56%;width:100%;padding:5%}
+ .ecVic{clip-path:polygon(0 0,100% 0,100% 78%,0 98%)}
+ .ecCast>.ecPickles{top:auto;clip-path:polygon(0 22%,100% 2%,100% 100%,0 100%)}
+ .ecCast>div:before{background-size:cover,auto max(145%,80vw)}
+ .ecCast strong{font-size:1.23em}
+ .ecVic strong{margin-bottom:9%}
+ .ecDusk strong{font-size:1.17em}
+}

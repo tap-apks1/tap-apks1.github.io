@@ -1,0 +1,23 @@
+#roomEntry{display:none}
+#game.entering[data-state=playing] #roomEntry{
+ display:flex;position:absolute;inset:0;flex-direction:column;justify-content:flex-end;
+ align-items:center;text-align:center;pointer-events:none;z-index:1;
+ padding:0 5vw 13vh;box-shadow:inset 0 7vh #090405,inset 0 -7vh #090405;
+ background:linear-gradient(transparent 30%,#09010444 48%,#090104ec 92%);
+ text-shadow:0 2px 5px #070204,0 0 15px #070204
+}
+#game.entering :is(#arm,#hud,#touch,#muzzle,#hurt){visibility:hidden;pointer-events:none}
+#game.entering #hud *{pointer-events:none}
+#roomEntry strong{
+ display:flex;align-items:center;gap:.3em;color:var(--bone);
+ text-transform:uppercase;font:400 min(10vw,9vh)/1 Bebas,Impact,sans-serif;letter-spacing:.065em
+}
+#roomEntry strong:before,#roomEntry strong:after{
+ content:"";width:7vw;height:.15em;background:linear-gradient(90deg,transparent,var(--accent));
+ clip-path:polygon(0 42%,85% 42%,92% 0,100% 50%,92% 100%,85% 58%,0 58%)
+}
+#roomEntry strong:after{transform:scaleX(-1)}
+#roomEntry span{
+ max-width:44em;margin-top:.45em;letter-spacing:.035em;text-wrap:balance;
+ color:var(--accent);font:700 clamp(16px,2.5vmin,32px)/1.2 Barlow,sans-serif
+}

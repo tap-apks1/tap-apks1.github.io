@@ -1,0 +1,103 @@
+/* The illustrated cover is separate from the combat HUD. */
+#game[data-state=ready] #hud > :not(#intro){display:none!important}
+#game[data-state=ready] #intro{
+ --gutter:max(3.2vw,env(safe-area-inset-left),env(safe-area-inset-right),18px);
+ inset:0;transform:none;display:block;isolation:isolate;background:#160305;
+ pointer-events:auto;text-shadow:none;overflow:hidden
+}
+#intro:before{display:none}
+.titleScene,.titleScene:after,#titleSparks{position:absolute;inset:0;pointer-events:none}
+.titleScene{background:url(art/title-inferno.webp) 64% 38%/cover no-repeat}
+.titleScene:after{content:"";background:linear-gradient(90deg,#0c00037a,#14010238 33%,transparent 57%),linear-gradient(0deg,#080103ef,transparent 18%,transparent 90%,#0b01023d)}
+#titleSparks i{position:absolute;top:102%;width:3px;height:7px;background:#ff9e32;box-shadow:0 0 7px 1px #f30;animation:riseSpark linear infinite}
+#titleSparks i:nth-child(3n){width:2px;height:12px;background:#ff4609}
+@keyframes riseSpark{
+ 0%{transform:rotate(32deg);opacity:0}
+ 18%,48%{opacity:.94}
+ 100%{transform:translate(var(--drift),-95vh) rotate(205deg) scale(.3);opacity:0}
+}
+.record,.titleTools{position:absolute;top:max(4vh,env(safe-area-inset-top),14px);display:flex;align-items:center;gap:12px}
+.record{left:var(--gutter);color:var(--gold);font:700 clamp(14px,1.8vmin,21px)/1 Barlow,sans-serif;letter-spacing:.16em;text-shadow:0 2px 4px black}
+.record svg{width:clamp(32px,4.8vmin,52px);fill:none;stroke:currentColor;stroke-width:2.3;stroke-linejoin:round;filter:drop-shadow(0 2px 3px #120000)}
+.record b{display:block;color:var(--bone);font:400 clamp(26px,3.95vmin,48px)/1 Bebas,sans-serif;letter-spacing:.055em;margin-top:3px}
+.titleTools{right:var(--gutter)}
+.titleTools .icon{background:#100303df;border-color:#f8ab586e;width:clamp(44px,6vmin,64px);height:auto;aspect-ratio:1}
+.titleTools .icon:hover,.titleTools .icon:focus-visible{background:#a11a0c;color:white;border-color:#ffcc6b}
+#titleSound[aria-pressed=true] path:nth-child(2),#titleSound[aria-pressed=false] path:last-child{display:none}
+.titleStack{position:absolute;top:48.5%;left:4.4%;transform:translateY(-50%);width:min(44vw,86vh);display:grid;justify-items:center}
+.titleStack h1{width:100%;margin:0;filter:drop-shadow(0 5px 0 #170203) drop-shadow(0 4px 12px #130001)}
+.titleStack h1 img{width:100%;aspect-ratio:3}
+.titleRule{width:68%;display:flex;align-items:center;gap:4%;margin:-1% 0 4.6%}
+.titleRule img{width:11%;filter:drop-shadow(0 1px 3px #000) drop-shadow(0 0 10px #ff1b074d)}
+.titleRule:before,.titleRule:after{content:'';flex:1;height:8px;background:linear-gradient(90deg,transparent,#e95425 74%,#ffc365);clip-path:polygon(0 40%,91% 40%,95% 0,100% 50%,95% 100%,91% 60%,0 60%)}
+.titleRule:after{transform:scaleX(-1)}
+#intro .startActions{width:68%;flex-direction:column;gap:clamp(8px,1.55vh,23px);filter:drop-shadow(0 4px 0 #120303) drop-shadow(0 5px 14px #080001a3)}
+#intro .titleChoice{
+ display:flex;align-items:center;justify-content:flex-start;position:relative;isolation:isolate;
+ font:400 clamp(23px,min(2.48vw,4.3vh),64px)/1 Bebas,Impact,sans-serif;letter-spacing:.075em;
+ height:clamp(46px,min(5.25vw,8.9vh),121px);margin:0;gap:.66em;padding:.09em 10% 0;
+ background:linear-gradient(110deg,#ffba54,#ba521e 36%,#71301b 85%,#ed8738);
+ color:var(--bone);text-shadow:0 2px 3px #090102;clip-path:polygon(4% 0,100% 0,96% 100%,0 100%);
+ transition:filter .16s,transform .16s
+}
+#intro .titleChoice:before{content:"";z-index:-1;position:absolute;inset:2px 3px;clip-path:inherit;background:linear-gradient(110deg,#3c100a,#190909 55%,#2c0b08)}
+#intro .titleChoice svg{width:.94em;height:.94em;margin-top:-.08em;fill:none;stroke:var(--gold);stroke-width:2.1}
+#intro #start{color:#1a0905;text-shadow:none;background:linear-gradient(#ffea92,#ffaf19 60%,#de4910);font-size:clamp(27px,min(2.9vw,5.1vh),72px);gap:.56em}
+#intro #start:before{background:linear-gradient(175deg,#ffdb65,#ffae20 62%,#fc7517)}
+#intro #start svg{width:.81em;height:.81em;color:inherit}
+#intro #start:after{content:"";position:absolute;right:3%;height:100%;width:3%;border-inline:.12em solid #331407;transform:skewX(-13deg)}
+#start kbd,#intro #startGun{margin-left:auto;font:700 clamp(14px,min(1.15vw,2vh),24px)/1.1 Barlow,sans-serif;letter-spacing:.08em}
+#start kbd{background:none;border:1px solid #37140299;box-shadow:0 2px #39190273;margin-right:4%;padding:.18em .4em}
+#intro #startGun{color:#ffbe45;border:0;padding:0}
+#intro .titleChoice:is(:hover,:focus-visible){transform:translateX(2%);filter:brightness(1.24);background:#fff2d2}
+#intro .titleChoice:not(#start):is(:hover,:focus-visible):before{background:linear-gradient(110deg,#922008,#410e09)}
+#intro .titleChoice:active{transform:scale(.97)}
+.titleFoot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:max(3.3vh,env(safe-area-inset-bottom),14px);display:flex;align-items:center;justify-content:space-between;gap:16px;color:#f3dac0;text-shadow:0 1px 5px #000}
+.titleFoot .keys,#intro #previewMusic{font:700 clamp(14px,1.75vmin,22px)/1.15 Barlow,sans-serif;letter-spacing:.07em}
+.titleFoot .keys{gap:1.65vw}
+.titleFoot kbd{color:#ffe5b2;border-color:#d4996591;border-radius:2px;font-size:.97em}
+#intro #previewMusic{background:none;padding-inline:0;margin-left:auto}
+#menu.preGame :is(.instructions,#graftList,#pactList,#menuLocation,#pauseLives,.pauseLinks){display:none}
+#menu.preGame{background:linear-gradient(#0f0003ca,#0e0102ed),url(art/title-inferno.webp) 65% center/cover}
+@media(pointer:coarse),(max-width:960px),(max-height:520px){
+ .titleFoot .keys,#start kbd{display:none}
+}
+@media(max-aspect-ratio: 4/3){
+ .titleStack{width:50vw;left:2%}
+ #intro .startActions{width:78%}
+ .titleScene{background-position:72% center}
+}
+@media(max-aspect-ratio:1/1){
+ .titleScene{background-size:auto 85%;background-position:78% top}
+ .titleScene:after{background:linear-gradient(0deg,#0b0103 0%,#180104 17%,#140304a6 41%,transparent 73%,#11000159)}
+ .titleStack{left:50%;top:auto;bottom:13%;width:min(91vw,66vh);transform:translateX(-50%)}
+ #intro .startActions{width:78%;gap:1.25vh}
+ #intro .titleChoice{height:clamp(46px,7.3vh,86px);font-size:clamp(22px,3.65vh,42px)}
+ #intro #start{font-size:clamp(26px,4.1vh,50px)}
+ .titleFoot{bottom:max(4.5vh,env(safe-area-inset-bottom))}
+ #intro #previewMusic{margin-inline:auto}
+ .titleRule{margin-bottom:3%}
+ .titleTools,.record{top:max(2.5vh,env(safe-area-inset-top),15px)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .titleStack{width:min(44vw,76vh);top:55%;left:5%}
+ #intro .startActions{width:84%;gap:1.8vh}
+ #intro .titleChoice{height:11.5vh;font-size:5.8vh}
+ #intro #start{font-size:6.8vh}
+ .titleRule{margin-bottom:2%}
+ .titleTools,.record{top:max(10px,env(safe-area-inset-top))}
+ .record b{font-size:21px}.record svg{width:27px}
+ .titleTools .icon{width:38px}
+}
+@media(prefers-reduced-motion:reduce){#intro button{transition:none}}
+#intro #startArmory svg{color:var(--gold)}
+#game:has(#menu.preGame:not([hidden])) #hud{display:none}
+@media(max-width:680px) and (orientation:portrait){
+ #intro .titleChoice{font-size:clamp(20px,min(7vw,3.65vh),42px);gap:.52em}
+ #intro #startGun{font-size:clamp(12px,3.45vw,16px)}
+}
+@media(max-width:740px) and (orientation:landscape){
+ #intro .startActions{width:92%}
+ #intro .titleChoice{font-size:min(4vw,5.8vh);gap:.45em}
+ #intro #startGun{font-size:12px}
+}
