@@ -1,0 +1,1 @@
+import{i as t}from"./three-3oW5XdSP.js";import{m as a}from"./index-BDLkiEop.js";async function s(i){const r=await fetch(a(i));if(!r.ok)throw new Error("Missing mobile indices "+r.status);const e=new Uint8Array(await r.arrayBuffer());return JSON.parse(new TextDecoder().decode(e[0]===31?t(e):e))}export{s as r};
