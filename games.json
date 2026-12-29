@@ -1634,5 +1634,30 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Tactical Jesus 2",
+    "cat": "FPS \/ Action",
+    "size": "56,29M",
+    "version": "1.1",
+    "desc": "TACTICAL JESUS 2 v1.1\nUkuran: 57 MB\nMode: Offline\nGenre: FPS \/ Action\nDeveloper: Nexora Games\n\nYesus turun ke neraka, tembak iblis, 7 lingkaran, lawan Satan.\n\nFitur MOD:\n- God Mode\n- Ammo tanpa batas\n- Damage x5\n- Souls 99999\n- Speed + stamina tanpa batas\n- Slow motion & batasi 30 FPS\n- Grafis Rendah\/Sedang\/Tinggi\n- Splash teks NEXORA GAMES\n- Full offline",
+    "icon": "covers\/tactical-jesus-2.jpg",
+    "shots": [
+      "screenshots\/tactical-jesus-2-f5937fbf.jpg",
+      "screenshots\/tactical-jesus-2-8436f8d4.jpg",
+      "screenshots\/tactical-jesus-2-2982f22f.jpg",
+      "screenshots\/tactical-jesus-2-21653fa3.jpg",
+      "screenshots\/tactical-jesus-2-8c91c8c5.jpg",
+      "screenshots\/tactical-jesus-2-af624447.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/qndxQNh",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Tactical-Jesus-2-v1.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/tactical-jesus-2-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Tactical_Jesus_2.zip",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
