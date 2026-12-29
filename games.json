@@ -1659,5 +1659,34 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "CATS VS DOGS",
+    "cat": "",
+    "size": "181",
+    "version": "1.1",
+    "desc": "CATS VS DOGS v1.1\nUkuran: 181 MB\nMode: Offline\nGenre: FPS Tim\nDeveloper: Nexora Games\n\nKucing vs anjing 6v6-16v16 lawan bot, 24 karakter, 13 senjata.\n\nFitur MOD:\n- God Mode\n- Ammo tanpa batas\n- Damage x5\n- Sprint terus\n- Slow motion & batasi 30 FPS\n- Seekbar grafis 0-1000\n- Splash teks NEXORA GAMES\n- Full offline",
+    "icon": "covers\/cats-vs-dogs.jpg",
+    "shots": [
+      "screenshots\/cats-vs-dogs-c5393d90.jpg",
+      "screenshots\/cats-vs-dogs-18aca123.jpg",
+      "screenshots\/cats-vs-dogs-1e4269d4.jpg",
+      "screenshots\/cats-vs-dogs-085e902c.jpg",
+      "screenshots\/cats-vs-dogs-b8a3402a.jpg",
+      "screenshots\/cats-vs-dogs-5ec39718.jpg",
+      "screenshots\/cats-vs-dogs-95e23b24.jpg",
+      "screenshots\/cats-vs-dogs-e4372a60.jpg",
+      "screenshots\/cats-vs-dogs-0ca21728.jpg",
+      "screenshots\/cats-vs-dogs-155cfb46.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/ALlU9XG",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/Cats-vs-Dogs-v1.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/cats-vs-dogs-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
