@@ -1797,5 +1797,32 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Blast   Vac",
+    "cat": "Action, shooter",
+    "size": "2.3mb",
+    "version": "1.1",
+    "desc": "BLAST & VAC MOD v1.1\nUkuran: 2,3 MB\nMode: Offline\nGenre: FPS Tembak Gali Vakum\nDeveloper: Nexora Games\n\nMendarat di planet asing, tembak tanah buat gali, vakum hasil galian ke tank, unload di kapal kejar quota credits sebelum waktu habis. Ada jetpack, bom, upgrade senjata, skill, boss Behemoth.\n\nFitur MOD:\n- God Mode\n- Unlimited Ammo\n- Unlimited Money\n- Unlimited Fuel\n- Speed & Damage x5\n- Slow Motion & Batasi 30 FPS\n- Seekbar grafis 0-1000\n- Semua toggle ON\/OFF beneran\n- Full offline",
+    "icon": "covers\/blast-vac.jpg",
+    "shots": [
+      "screenshots\/blast-vac-04c24068.jpg",
+      "screenshots\/blast-vac-e1a4a705.jpg",
+      "screenshots\/blast-vac-624970ba.jpg",
+      "screenshots\/blast-vac-bf118d7a.jpg",
+      "screenshots\/blast-vac-fb50542f.jpg",
+      "screenshots\/blast-vac-8ec4bbba.jpg",
+      "screenshots\/blast-vac-170fb9d4.jpg",
+      "screenshots\/blast-vac-70b643d7.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/rQubA",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Blast-Vac-MOD-v1.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/blast-vac-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/blast-vac\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
