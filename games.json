@@ -1773,5 +1773,29 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Lift Terakhir",
+    "cat": "Action, Horor",
+    "size": "55,09M",
+    "version": "1.0",
+    "desc": "LIFT TERAKHIR v1.0\nUkuran: 55 MB\nMode: Offline\nGenre: Horor Lift\nDeveloper: Nexora Games\n\nTurun dari lantai 50 ke lantai 1. Masukkan hanya manusia, tekan TUTUP sebelum monster ikut masuk. Selamatkan maksimal 15 orang.\n\nFitur MOD:\n- Anti Monster\n- Tandai Monster\n- Pintu Cepat\n- Slow Motion & Batasi 30 FPS\n- Seekbar grafis 0-1000\n- Bahasa Indonesia semua\n- Splash teks NEXORA GAMES\n- Full offline",
+    "icon": "covers\/lift-terakhir.jpg",
+    "shots": [
+      "screenshots\/lift-terakhir-5483a502.jpg",
+      "screenshots\/lift-terakhir-0704a439.jpg",
+      "screenshots\/lift-terakhir-f01eeb15.jpg",
+      "screenshots\/lift-terakhir-9904da29.jpg",
+      "screenshots\/lift-terakhir-8262d46d.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/qmOOq9",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Last-Elevator-v1.0.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/lift-terakhir-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/lift-terakhir\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
