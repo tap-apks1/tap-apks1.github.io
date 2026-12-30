@@ -1851,7 +1851,7 @@
     "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Strada_1.0.2.apk",
     "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/trada-paso-gameplay.mp4",
     "mode": "offline",
-    "demoUrl": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Strada.zip",
+    "demoUrl": "demo\/trada-paso\/index.html",
     "demoSeconds": 20,
     "demoEnabled": true,
     "demoChunks": [],
