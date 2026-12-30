@@ -1747,5 +1747,31 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "CanCut!",
+    "cat": "Tools",
+    "size": "99,49M",
+    "version": "0.5.2",
+    "desc": "CANCUT\nUkuran: 99 MB\nMode: Offline\nGenre: Editor Video\nDeveloper: Nexora Games\n\nEditor video mirip CapCut, tapi versi gratis open source. Potong, gabung, efek, hapus latar, tanpa watermark.\n\nFitur:\n- Edit video gratis\n- Open source\n- Tanpa watermark\n- Full offline",
+    "icon": "covers\/cancut.jpg",
+    "shots": [
+      "screenshots\/cancut-025f125b.jpg",
+      "screenshots\/cancut-807e974d.jpg",
+      "screenshots\/cancut-3416a4b8.jpg",
+      "screenshots\/cancut-cd7251eb.jpg",
+      "screenshots\/cancut-0f72a9a7.jpg",
+      "screenshots\/cancut-24221aab.jpg",
+      "screenshots\/cancut-d352951e.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/QTQ32D6",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/CanCut-0.5.2.apk",
+    "video": "",
+    "mode": "offline",
+    "demoUrl": "",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
