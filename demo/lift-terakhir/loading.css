@@ -1,0 +1,65 @@
+/* A quiet, game-specific silhouette at the bottom right. No engine or images needed. */
+.load-cat-tuck{opacity:0}
+@media(prefers-reduced-motion:no-preference){
+  .load-cat-rest{animation:load-cat-rest 2.8s steps(1,end) infinite}
+  .load-cat-tuck{animation:load-cat-tuck 2.8s steps(1,end) infinite}
+}
+@keyframes load-cat-rest{0%,88%,100%{opacity:1}72%{opacity:0}}
+@keyframes load-cat-tuck{0%,88%,100%{opacity:0}72%{opacity:1}}
+#loading.corner-loading{--load-paper:#f6efd9;--load-ink:#253d35;position:absolute;inset:0;z-index:30;display:block;padding:0;margin:0;overflow:auto;background:var(--load-paper);color:var(--load-ink);pointer-events:auto;text-align:right;isolation:isolate;font-family:inherit}
+#loading.corner-loading[hidden]{display:none!important}
+#loading.corner-loading::before,#loading.corner-loading::after{content:none}
+#loading.corner-loading[data-loading-game="typo-swipe"]{--load-paper:#3b554c;--load-ink:#f6edd4}
+#loading.corner-loading[data-loading-game="tissue-rush"]{--load-paper:#fff7e6;--load-ink:#244b46}
+#loading.corner-loading[data-loading-game="grandpa-gp"]{--load-paper:#142e32;--load-ink:#fff6dd}
+#loading.corner-loading[data-loading-game="ojigi-hanko"]{--load-paper:#1b2f29;--load-ink:#fff7e6}
+#loading.corner-loading[data-loading-game="detective-seat"]{--load-paper:#10212a;--load-ink:#dfc38a}
+#loading.corner-loading[data-loading-game="sky-pose"]{--load-paper:#12536a;--load-ink:#fff4dc}
+#loading.corner-loading[data-loading-game="kanpai-rush"]{--load-paper:#fffcf5;--load-ink:#25323a}
+#loading.corner-loading[data-loading-game="morning-flow"]{--load-paper:#e9e0c8;--load-ink:#173e3a}
+#loading.corner-loading[data-loading-game="slow-seat"]{--load-paper:#243b32;--load-ink:#edddb1}
+.load-seat-walker{animation:load-seat-walk 1.7s ease-in-out infinite;transform-origin:50px 60px}
+@keyframes load-seat-walk{0%,100%{transform:translateX(-6px) rotate(-2deg)}50%{transform:translateX(6px) rotate(2deg)}}
+#loading.corner-loading .load-corner{position:absolute;right:max(24px,env(safe-area-inset-right),var(--safe-right,0px));bottom:max(20px,env(safe-area-inset-bottom),var(--safe-bottom,0px));display:grid;justify-items:end;gap:5px;max-width:min(360px,calc(100% - 48px));max-height:calc(100% - 36px);overflow:auto;line-height:1.5}
+#loading.corner-loading [data-loading-art]{display:block;width:136px;height:88px;flex:none;overflow:hidden;color:inherit}
+#loading.corner-loading [data-loading-art] svg{display:block;width:100%;height:100%;fill:currentColor;overflow:visible}
+#loading.corner-loading .load-caption{display:flex;justify-content:flex-end;align-items:baseline;gap:9px;max-width:100%;font-size:11px;line-height:1.5}
+#loading.corner-loading [data-loading-status]{margin:0;font-size:11px;font-weight:500;line-height:1.6;color:inherit;white-space:pre-line;max-width:100%;overflow-wrap:anywhere}
+#loading.corner-loading [data-loading-percent]{flex:none;font-size:10px;font-weight:400;font-variant-numeric:tabular-nums;min-width:4ch}
+#loading.corner-loading[data-load-state="error"] [data-loading-art],#loading.corner-loading[data-load-state="error"] [data-loading-percent],#loading.corner-loading[data-load-state="waiting"] [data-loading-percent]{display:none}
+#loading.corner-loading button{position:static;display:block;width:auto;max-width:100%;min-height:40px;margin:8px 0 0;padding:8px 14px;font:inherit;font-size:12px;color:var(--load-paper);background:var(--load-ink);border:0;border-radius:3px;cursor:pointer;white-space:normal}
+#loading.corner-loading button[hidden],#loading.corner-loading p[hidden],#loading.corner-loading details[hidden]{display:none!important}
+#loading.corner-loading #load-help,#loading.corner-loading #load-details{font-size:10px;line-height:1.5;text-align:left;max-width:100%;margin:8px 0 0}
+#loading.corner-loading #load-details pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:9px;max-height:110px;overflow:auto}
+#loading.corner-loading .site-return{top:max(12px,env(safe-area-inset-top));left:max(18px,env(safe-area-inset-left));padding:8px 0;color:inherit;font-size:11px}
+#loading.corner-loading .load-cut{fill:none;stroke:var(--load-paper);stroke-width:2;stroke-linecap:round}
+#loading.corner-loading .load-cut-fill{fill:var(--load-paper)}
+[data-loading-art] g{transform-box:fill-box;transform-origin:center}
+.load-paper{animation:load-sheet 2.2s ease-in-out infinite}.load-pencil{animation:load-proof 2.2s ease-in-out infinite}
+.load-giver{animation:load-give 1.8s ease-in-out infinite}.load-packet{animation:load-pass 1.8s ease-in-out infinite}.load-walker{animation:load-step 1.8s ease-in-out infinite}
+.load-chair{animation:load-roll 1.4s ease-in-out infinite}.load-pusher{animation:load-step .7s ease-in-out infinite}.load-grandpa{animation:load-nod 1.4s ease-in-out infinite}
+.load-bow{transform-origin:42px 65px;animation:load-bow 2s ease-in-out infinite}.load-stamp{animation:load-stamp 2s ease-in-out infinite}
+.load-nod{animation:load-nod 2.6s ease-in-out infinite;transform-origin:bottom center}
+.load-diver{animation:load-dive 2.4s ease-in-out infinite}.load-wind{animation:load-wind 1.2s linear infinite}
+.load-glass-left{animation:load-cheers-left 1.8s ease-in-out infinite;transform-origin:bottom center}.load-glass-right{animation:load-cheers-right 1.8s ease-in-out infinite;transform-origin:bottom center}.load-clink{animation:load-clink 1.8s ease-in-out infinite}
+.load-car{animation:load-drive 2.4s ease-in-out infinite}.load-traffic{animation:load-traffic 2.4s linear infinite}
+.load-clinger{animation:load-cling 2.2s ease-in-out infinite}
+@keyframes load-sheet{0%,75%,100%{transform:translateX(0)}85%{transform:translateX(-8px);opacity:.5}}
+@keyframes load-proof{0%,20%,80%,100%{transform:translate(0,0)}40%,60%{transform:translate(-7px,8px)}}
+@keyframes load-give{0%,100%{transform:rotate(-3deg)}45%{transform:rotate(4deg)}}
+@keyframes load-pass{0%,20%{transform:translate(-5px,0);opacity:0}35%{opacity:1}70%{transform:translate(12px,-3px);opacity:1}90%,100%{transform:translate(12px,-3px);opacity:0}}
+@keyframes load-step{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+@keyframes load-roll{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes load-bow{0%,20%,85%,100%{transform:rotate(0)}45%,65%{transform:rotate(13deg)}}
+@keyframes load-stamp{0%,30%,85%,100%{transform:translateY(-6px)}48%,62%{transform:translateY(3px)}}
+@keyframes load-nod{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(9deg)}}
+@keyframes load-dive{0%,100%{transform:rotate(-10deg) translateY(-2px)}50%{transform:rotate(10deg) translateY(4px)}}
+@keyframes load-wind{0%{transform:translateY(14px);opacity:0}30%,70%{opacity:.55}100%{transform:translateY(-18px);opacity:0}}
+@keyframes load-cheers-left{0%,15%,85%,100%{transform:rotate(0)}45%,60%{transform:translateX(8px) rotate(13deg)}}
+@keyframes load-cheers-right{0%,15%,85%,100%{transform:rotate(0)}45%,60%{transform:translateX(-8px) rotate(-13deg)}}
+@keyframes load-clink{0%,39%,70%,100%{opacity:0}45%,60%{opacity:1}}
+@keyframes load-drive{0%,100%{transform:translate(0,7px)}40%{transform:translate(-9px,-9px)}65%{transform:translate(0,-16px)}}
+@keyframes load-traffic{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
+@keyframes load-cling{0%,10%,100%{transform:translate(0,-9px) rotate(-8deg)}45%,70%{transform:translate(-4px,16px) rotate(10deg)}}
+@media(max-width:480px),(max-height:420px){#loading.corner-loading .load-corner{right:max(18px,env(safe-area-inset-right),var(--safe-right,0px));bottom:max(16px,env(safe-area-inset-bottom),var(--safe-bottom,0px));max-width:calc(100% - 36px)}#loading.corner-loading [data-loading-art]{width:112px;height:73px}}
+@media(prefers-reduced-motion:reduce){#loading.corner-loading [data-loading-art] *{animation:none!important}}

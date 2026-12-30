@@ -1,0 +1,71 @@
+:root,html,body{background:#080d15;color:#d4d9e0}header,select{background:#0a111c}header,#back{color:#bac5d4}#logo{filter:grayscale(.8) brightness(1.08) drop-shadow(2px 3px 0 #03070d)}#title{background:linear-gradient(0deg,#040a14ed,#070b1000 85%)}#help-open{background:#0b1422d9;border-color:#667585}button{background:#1b2838;border-color:#667585;color:#d4d9e0}.main-button{background:#b9c2c8;color:#142131;border-color:#dde3e8}.main-button:hover{background:#d8e0e5;color:#0c1725}#pause{background:#070e19f2}dialog{background:#101e2d;color:#d4dce6;border-color:#65768b}.help-body h2{color:#cad8e7}#loading.corner-loading{--load-paper:#0b1523;--load-ink:#c2cfdd}#load-error{background:#0b1523}
+#door-close[aria-disabled="true"]:not(.pressed){filter:brightness(.68);cursor:default;}
+#logo{height:auto;object-fit:contain;image-rendering:auto;filter:grayscale(1) brightness(1.35) drop-shadow(0 2px 3px #000)}
+#title{background:linear-gradient(0deg,#060709ed,#090a0b44 55%,#07080911)}
+#title .main-button{color:#1d1d1b;background:#c3beb2;border-color:#e0dacf}
+#title .main-button:hover{background:#e2dbcc}
+#help-open{color:#ddd8ce;background:#0d0f11dc;border-color:#716f6a}
+#help-open:hover{background:#262525}
+@media(min-height:471px){
+ #logo{width:min(97%,640px,80vh)}
+ .title-content{gap:clamp(18px,4vh,40px)}
+}
+@media(orientation:portrait) and (max-width:760px){
+ .title-content{width:100%}
+ #logo{width:min(100%,540px)}
+ #door-close[aria-disabled="true"]:not(.pressed){filter:grayscale(.55) brightness(.76)}
+}
+/* Center the chalk on the two door leaves, clear of the call panel. */
+@media(orientation:landscape) and (min-height:471px){
+ #title .title-content{width:48%;margin-right:13%}
+ #title #logo{width:min(100%,740px)}
+}
+@media(orientation:landscape) and (max-height:470px){
+ #title .title-content{margin-right:13%}
+ #title #logo{width:min(64%,330px)}
+}
+/* Instructional film inside the existing, scrollable lift guide. */
+#help{width:min(594px,calc(100vw - 24px));background:#101419;color:#dad7cd;border-color:#625f59;line-height:1.6}
+#help::backdrop{background:#040609df}
+#help button{font-size:14px;line-height:1.4;color:#ddd8ce;background:#1c2024;border-color:#5b5b59;box-shadow:0 2px #060709}
+#help button:hover{background:#303234}
+#help button:focus-visible{outline-offset:1px}
+#help .help-header{padding:16px 24px 8px}
+#help .help-header p{color:#bbb6a7;letter-spacing:.07em}
+#help .help-header h1{font-size:23px;font-weight:normal;letter-spacing:.05em}
+#help .help-body{min-height:0;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#565451 #101419}
+#help-summary{margin:6px 0 14px}
+#help .examples{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#help .examples button{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:15px;padding:6px 3px;white-space:nowrap}
+#help .examples button[aria-pressed=true],#help #help-return{color:#1c1b18;background:#c8c2b4;border-color:#e1ddcf}
+#help #help-return:hover{background:#e3ddce}
+#demonstration{margin:10px 0 0}
+#example-image{display:block;width:100%;height:auto;background:#060709;object-fit:contain}
+#demonstration figcaption{margin-top:10px}
+#example-action{font-size:15px;color:#f1d098;font-weight:500}
+#help .help-body h2{margin:16px 0 4px;font-weight:normal;color:#ddc79f}
+#help .help-body dt{color:#aca99f}
+#help .help-body dl{margin:6px 0 0;column-gap:10px}
+#help .help-footer{padding:10px 24px 16px}
+@media(max-width:600px){
+ #help .help-header{padding:10px 14px 6px}
+ #help .help-body{padding:0 14px 16px}
+ #help .help-footer{padding:10px 14px 12px}
+ #help .examples{gap:5px}
+ #help .examples button{font-size:clamp(12px,3.5vw,15px)}
+ #example-action{font-size:14px}
+ #help .help-body dl{grid-template-columns:1fr;gap:2px}
+}
+@media(orientation:landscape) and (max-height:470px){
+ #help .help-header,#help .help-footer{padding-block:5px}
+ #help .help-header>div{display:flex;gap:12px;align-items:baseline}
+ #help .help-header h1{font-size:18px}
+ #help-summary{font-size:13px;margin:2px 0 8px}
+ .lesson{display:grid;grid-template-columns:min(52%,max(38%,calc((100dvh - 187px)*1.57))) 1fr;gap:6px 12px;align-items:center}
+ #help .examples{grid-column:2;gap:4px}
+ #help .examples button{font-size:12px;padding-inline:1px;white-space:normal}
+ #demonstration{display:contents}
+ #example-image{grid-column:1;grid-row:1/3}
+ #demonstration figcaption{grid-column:2;margin:0}
+ #example-action{font-size:13px}
+}

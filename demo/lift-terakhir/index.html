@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0b111a"><title>Lift Terakhir</title><meta name="description" content="Lift Terakhir"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="loading.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="art-direction.css"><link rel="stylesheet" href="cold-ui.css"><link rel="stylesheet" href="result.css"><link rel="stylesheet" href="privacy.css"><script src="initial-language.js" nonce="Bma4hp2h3+vBq8xIN9lRHkfvlzxfhJtP"></script></head>
+<body>
+<header><a id="back" href="/">←ゲーム一覧へ</a><div class="settings"><button id="privacy-open" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5V11c0 5 3.5 9 8.5 11 5-2 8.5-6 8.5-11V5.5Z"/><path d="m8 11.5 2.8 2.8 5.3-5.5"/></svg><span></span></button><label class="language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18M5 7h14M5 17h14"/></svg><select id="language" aria-label="言語 / Language"><option value="ja">日本語</option><option value="id">Indonesia</option><option value="en">English</option><option value="ko">한국어</option><option value="zh-Hans">简体中文</option><option value="zh-Hant">繁體中文</option></select></label><button id="sound" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q5 4 0 8"/></svg><span></span></button></div></header>
+<main id="stage"><canvas id="view" width="640" height="360" aria-label="エレベーター内の一人称視点"></canvas>
+<div id="portrait-controls" aria-hidden="true">
+ <div class="lift-readout">
+  <span class="level-display"><svg viewBox="0 0 12 10"><path d="M0 1h12L6 9Z"/></svg><span id="portrait-floor">50</span></span>
+  <span class="portrait-passengers"><svg viewBox="0 0 13 20"><path d="M4 0h5v5H4zM2 7h9v6H2zM0 8h2v7H0zM11 8h2v7h-2zM3 13h3v7H3zM8 13h3v7H8z"/></svg><span id="portrait-count"></span></span>
+ </div>
+</div>
+<button id="door-close" hidden aria-keyshortcuts="Space"><svg class="close-symbol" aria-hidden="true" viewBox="0 0 36 26"><path d="M1 2 15 13 1 24ZM35 2 21 13 35 24ZM17 1H19V25H17Z"/></svg><span id="door-label"></span></button>
+<section id="title" class="overlay"><div class="title-content"><img id="logo" width="600" height="160" alt=""><div class="title-actions"><button id="start" class="main-button"></button><button id="help-open"></button></div></div>
+ <div id="poki-notice" hidden><span id="poki-disclosure"></span> <button id="poki-choices" aria-haspopup="dialog"></button></div>
+</section>
+<p id="intro" aria-live="polite" hidden></p>
+<section id="pause" class="overlay" hidden><div><h1 id="pause-title"></h1><button id="resume" class="main-button"></button></div></section>
+<section id="result" class="overlay" aria-labelledby="result-heading" hidden>
+ <div class="last-scene" aria-hidden="true"><canvas id="last-frame" width="640" height="322"></canvas></div>
+ <div class="result-layout">
+  <div class="result-content">
+   <img id="result-logo" width="440" height="118" alt="">
+   <p id="reached"></p>
+   <h1 id="result-heading"></h1>
+   <p id="saved-label"></p>
+   <strong id="saved-count"></strong>
+   <div id="passenger-lights" aria-hidden="true"></div>
+   <div class="result-actions">
+    <button id="again" class="main-button"></button>
+    <button id="share"><svg class="x-logo" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.64 7.584H.47l8.6-9.835L0 1.154h7.594l5.243 6.932 6.064-6.933Zm-1.29 19.49h2.039L6.487 3.24H4.3z"/></svg><span></span></button>
+    <button id="home"></button>
+    <button id="result-help"></button>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<dialog id="privacy" aria-labelledby="privacy-heading">
+ <h2 id="privacy-heading"></h2>
+ <a href="/pages/about#privacy" id="site-policy" target="_blank" rel="noopener noreferrer"></a>
+ <a href="https://poki.com/en/c/privacy-statement" id="poki-policy" target="_blank" rel="noopener noreferrer"></a>
+ <button id="consent-options" hidden></button>
+ <button id="poki-toggle" hidden></button>
+ <button id="privacy-close" class="main-button"></button>
+</dialog>
+<dialog id="help" aria-labelledby="help-heading" aria-describedby="help-summary">
+ <div class="help-header"><div><p id="help-game"></p><h1 id="help-heading"></h1></div><button id="help-close"></button></div>
+ <div class="help-body" tabindex="0" role="region" aria-labelledby="help-heading">
+  <p id="help-summary"></p>
+  <div class="lesson">
+  <div class="examples" role="group" aria-labelledby="help-heading">
+   <button type="button" data-example="rescue" aria-pressed="true" aria-controls="demonstration"></button>
+   <button type="button" data-example="intruder" aria-pressed="false" aria-controls="demonstration"></button>
+   <button type="button" data-example="pursuit" aria-pressed="false" aria-controls="demonstration"></button>
+  </div>
+  <figure id="demonstration">
+   <img id="example-image" width="528" height="336" alt="">
+   <figcaption><strong id="example-action" aria-live="polite"></strong></figcaption>
+  </figure>
+  </div>
+  <h2 id="controls-heading"></h2>
+  <dl><dt id="mobile-label"></dt><dd id="mobile-help"></dd><dt id="pc-label"></dt><dd id="pc-help"></dd></dl>
+  <h2 id="rules-heading"></h2><p id="rules-help"></p><p id="end-help"></p><p id="tip-help"></p>
+  <h2 id="trouble-heading"></h2><p id="trouble-help"></p>
+ </div>
+ <div class="help-footer"><button id="help-return" class="main-button"></button></div>
+</dialog>
+<div id="loading" class="corner-loading" data-loading-game="fiftieth-floor" data-load-state="loading"><div class="load-corner"><div data-loading-art></div><div class="load-caption"><span data-loading-status>Memuat…</span><span data-loading-percent role="progressbar" aria-valuemin="0" aria-valuemax="100">0%</span></div></div></div>
+<div id="load-error" class="overlay" hidden><div><p id="load-error-label"></p><button id="reload"></button></div></div>
+<script src="loading.js" nonce="Bma4hp2h3+vBq8xIN9lRHkfvlzxfhJtP"></script><script type="module" src="boot.js" nonce="Bma4hp2h3+vBq8xIN9lRHkfvlzxfhJtP"></script>
+
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body></html>

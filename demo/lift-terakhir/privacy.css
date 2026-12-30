@@ -1,0 +1,43 @@
+#privacy-open {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-width: 40px; min-height: 40px; padding: 0; background: none; border: 0;
+  box-shadow: none; font: inherit; color: inherit; white-space: nowrap;
+}
+#privacy-open svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; }
+#privacy { width: min(24rem, calc(100vw - 24px)); padding: 1.4rem; margin: auto;
+  max-height: 90dvh; overflow: auto; background: #101419; color: #dedad0; border: 1px solid #625f59; }
+#privacy::backdrop { background: #040609df; }
+#privacy h2 { font: 1.2rem/1.45 "Yu Mincho",serif; margin: 0 0 .7rem; }
+#privacy a { display: flex; align-items: center; min-height: 44px; color: #e5dabd;
+  text-decoration: underline; text-underline-offset: 4px; font: .93rem/1.5 sans-serif; }
+#privacy button { width: 100%; min-height: 44px; margin-top: .9rem; }
+#poki-toggle { height: auto; white-space: normal; text-wrap: balance; line-height: 1.5; padding: .6rem; font-size: .9rem; }
+#privacy [hidden] { display: none; }
+#title:has(#poki-notice:not([hidden])) {
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+#poki-notice {
+  max-width: 88ch; text-wrap: balance; color: #c8c4bc;
+  font: clamp(12px, 1.45vh, 14px)/1.5 system-ui,sans-serif;
+  text-shadow: 0 1px 3px black;
+}
+#poki-choices {
+  font: inherit; color: #eee4c9; background: none; border: 0; padding: 4px;
+  min-height: 32px; box-shadow: none; text-decoration: underline; text-underline-offset: 3px;
+}
+@media (max-height: 470px) and (orientation:landscape) {
+  #title:has(#poki-notice:not([hidden])) { padding-top: 6px; }
+  #title:has(#poki-notice:not([hidden])) #logo { max-height: 26dvh; object-fit: contain; }
+}
+@media(max-width:620px) {
+  #privacy-open span { display: none; }
+  header .settings { gap: 4px; }
+  #privacy-open { min-width: 34px; }
+}
+@media(max-width:365px) {
+  body > header { padding-inline:4px; gap: 2px; }
+  header .settings { gap: 1px; }
+  header .language > svg { display: none; }
+  header .language select { max-width: 80px; }
+}
