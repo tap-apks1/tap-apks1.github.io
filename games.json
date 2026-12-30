@@ -1688,5 +1688,36 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Underground Colony",
+    "cat": "Action, Adventured",
+    "size": "28,71M",
+    "version": "2.1",
+    "desc": "UNDERGROUND: RISE OF THE COLONY v2.1\nUkuran: 29 MB\nMode: Offline\nGenre: Action Adventure \/ Bangun Koloni Semut\nDeveloper: Nexora Games\n\nFull story quest berurutan. Menyusut seukuran semut, naik semut, bangun koloni + ratu, jinakkan 15 spesies, lawan laba-laba, kumbang, dan koloni rival sampai koloni besar.\n\nFitur MOD:\n- God Mode\n- Sumber Daya 9999\n- Lari Cepat\n- Slow Motion & Batasi 30 FPS\n- Semua toggle ON\/OFF beneran, tidak permanen\n- Seekbar Transparansi Tombol Kontrol 0-90%\n- Seekbar grafis 0-1000\n- Full offline, progres tersimpan",
+    "icon": "covers\/underground-colony.jpg",
+    "shots": [
+      "screenshots\/underground-colony-983a3bd4.jpg",
+      "screenshots\/underground-colony-58527ce0.jpg",
+      "screenshots\/underground-colony-d13b7746.jpg",
+      "screenshots\/underground-colony-6f8ca2c8.jpg",
+      "screenshots\/underground-colony-d8d726cd.jpg",
+      "screenshots\/underground-colony-8be30b5c.jpg",
+      "screenshots\/underground-colony-3b98eeaf.jpg",
+      "screenshots\/underground-colony-da193c4f.jpg",
+      "screenshots\/underground-colony-1d959d4d.jpg",
+      "screenshots\/underground-colony-86caf8a7.jpg",
+      "screenshots\/underground-colony-794f8a8c.jpg",
+      "screenshots\/underground-colony-61744d56.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/0OEev",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Underground-Colony-v2.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/underground-colony-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/underground-colony\/index.html",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
