@@ -1824,5 +1824,37 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Trada Paso",
+    "cat": "Driving Realistis",
+    "size": "70",
+    "version": "1.1",
+    "desc": "STRADA: PASSO SERA v1.0\nUkuran: 70 MB\nMode: Offline\nGenre: Driving Realistis\nDeveloper: Nexora Games\n\nBalapan santai jalan pegunungan Italia, mobil supercar realistis, drone kamera, minimap, speedometer. Grafik realistis, disarankan HP spek tinggi.\n\nFitur MOD:\n- Turbo\n- Anti Rusak\n- Slow Motion & Batasi 30 FPS\n- Seekbar grafis 0-1000\n- Full offline",
+    "icon": "covers\/trada-paso.jpg",
+    "shots": [
+      "screenshots\/trada-paso-e3b0df07.jpg",
+      "screenshots\/trada-paso-a62ac2d0.jpg",
+      "screenshots\/trada-paso-232b24b6.jpg",
+      "screenshots\/trada-paso-d73e1e6a.jpg",
+      "screenshots\/trada-paso-17da6831.jpg",
+      "screenshots\/trada-paso-539ddf09.jpg",
+      "screenshots\/trada-paso-b3f3824b.jpg",
+      "screenshots\/trada-paso-f847b99d.jpg",
+      "screenshots\/trada-paso-9260d980.jpg",
+      "screenshots\/trada-paso-2333e841.jpg",
+      "screenshots\/trada-paso-e40d497b.jpg",
+      "screenshots\/trada-paso-1634138a.jpg",
+      "screenshots\/trada-paso-ab44f985.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/MHSCr",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Strada_1.0.2.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/trada-paso-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/Strada.zip",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
