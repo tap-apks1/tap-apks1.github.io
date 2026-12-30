@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Ichorfall</title>
+<meta name="description" content="Gods against titans. Break the lines, then face their champions one on one.">
+
+
+<link rel="stylesheet" href="styles.css?v=15"><link rel="stylesheet" href="mobile.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/addons/" } }
+</script>
+<script>window.addEventListener("error",function(e){try{window.IchorfallHost&&window.IchorfallHost.onError((e.message||"Script error")+" ("+(e.filename||"").split("/").pop()+":"+(e.lineno||0)+")");}catch(_){}});window.addEventListener("unhandledrejection",function(e){try{var r=e.reason;window.IchorfallHost&&window.IchorfallHost.onError(String(r&&r.message||r));}catch(_){}});</script></head>
+<body>
+<div id="stage" aria-hidden="true"></div>
+<canvas id="embers" aria-hidden="true"></canvas>
+<div id="dip" aria-hidden="true"></div>
+
+<main id="ui">
+  <section id="screen-title" class="screen title" data-screen="title">
+    <div class="title-head">
+      <h1 class="logo"><img src="assets/logo.webp" alt="Ichorfall" width="1800" height="620" draggable="false"></h1>
+      <p class="tagline">The titans are climbing. Stand in their way.</p>
+    </div>
+    <nav class="dock rim" aria-label="Main menu">
+      <button type="button" class="dock-btn" data-action="story" data-icon="scroll"><span>Story</span></button>
+      <button type="button" class="dock-btn" data-go="controls" data-icon="keys"><span>Controls</span></button>
+      <button type="button" class="cta" data-go="select"><span>Play</span></button>
+      <button type="button" class="dock-btn" data-action="versus" data-icon="weapon"><span>Versus</span></button>
+      <button type="button" class="dock-btn" data-go="settings" data-icon="gear"><span>Settings</span></button>
+    </nav>
+    <div class="side-dock rim" role="group" aria-label="Quick settings">
+      <button type="button" class="round" data-quick="mute" aria-label="Sound"></button>
+      <button type="button" class="round" data-quick="full" data-icon="full" aria-label="Full screen"></button>
+    </div>
+    <p class="purse"><span data-coins>0</span><i data-icon="coin"></i><span class="sr">coins</span></p>
+  </section>
+
+  <section id="screen-select" class="screen select" data-screen="select" hidden>
+    <header class="top">
+      <button type="button" class="corner" data-go="title" data-icon="back" aria-label="Back"></button>
+      <h2 class="echo" data-echo="Choose your fighter">Choose your fighter</h2>
+      <p class="purse"><span data-coins>0</span><i data-icon="coin"></i><span class="sr">coins</span></p>
+    </header>
+    <nav class="rail" aria-label="Peoples"></nav>
+    <aside class="story" aria-live="polite"><div class="cloth"><h3>The story</h3><p></p><div class="emblem" aria-hidden="true"></div></div></aside>
+    <div class="orbs" role="group" aria-label="Skills"></div>
+    <aside class="sheet" aria-live="polite"></aside>
+    <div class="foot">
+      <p class="note" aria-live="polite"></p>
+      <button type="button" class="cta big" data-action="choose"><span>Choose</span></button>
+      <div class="turns"><button type="button" class="turn" data-turn="-1" aria-label="Turn left"><kbd>Q</kbd></button><span>Drag to turn</span><button type="button" class="turn" data-turn="1" aria-label="Turn right"><kbd>E</kbd></button></div>
+    </div>
+  </section>
+
+  <section id="screen-venue" class="screen venue" data-screen="venue" hidden>
+    <header class="top">
+      <button type="button" class="corner" data-go="select" data-icon="back" aria-label="Back"></button>
+      <h2 class="echo" data-echo="Choose the ground">Choose the ground</h2>
+      <p class="purse"><span data-coins>0</span><i data-icon="coin"></i><span class="sr">coins</span></p>
+    </header>
+    <div class="flow" role="listbox" aria-label="Arenas"></div>
+    <div class="pill rim" aria-live="polite"></div>
+    <div class="dots" aria-hidden="true"></div>
+    <button type="button" class="cta big" data-action="fight"><span>Fight</span></button>
+  </section>
+
+  <section id="screen-controls" class="screen center" data-screen="controls" hidden>
+    <button type="button" class="corner modal-back" data-action="done" data-icon="back" aria-label="Back"></button>
+    <div class="glass rim wide">
+      <h2 class="echo" data-echo="Controls">Controls</h2>
+      <p class="quiet">Choose a key to change it. A controller works too: left stick or D-pad to move, A jump, X light, Y heavy, B power, RB dodge, LT block, RT ultimate, Start to pause.</p>
+      <div id="controls-table" class="binds"></div>
+      <h3 class="moves-title">Moves and combos</h3>
+      <div id="moves-table" class="moves"></div>
+      <div class="versus-keys">
+        <div><h3>Versus: Player 1</h3><p><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move, <kbd>Space</kbd> jump</p><p><kbd>F</kbd> light, <kbd>G</kbd> heavy, <kbd>H</kbd> dodge</p><p><kbd>R</kbd> block, <kbd>T</kbd> power, <kbd>Y</kbd> ultimate</p><p>Or the first controller.</p></div>
+        <div><h3>Versus: Player 2</h3><p><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> move, <kbd>/</kbd> jump</p><p><kbd>K</kbd> light, <kbd>L</kbd> heavy, <kbd>;</kbd> dodge</p><p><kbd>O</kbd> block, <kbd>I</kbd> power, <kbd>[</kbd> ultimate</p><p>Or the numpad (<kbd>0</kbd> jump, <kbd>1</kbd>–<kbd>6</kbd>), or the second controller.</p></div>
+      </div>
+      <div class="row"><button type="button" class="ghost" data-action="reset-keys">Reset keys</button><button type="button" class="cta" data-action="done"><span>Done</span></button></div>
+    </div>
+  </section>
+
+  <section id="screen-settings" class="screen center" data-screen="settings" hidden>
+    <button type="button" class="corner modal-back" data-action="done" data-icon="back" aria-label="Back"></button>
+    <div class="glass rim">
+      <h2 class="echo" data-echo="Settings">Settings</h2>
+      <div id="settings-list" class="options"></div>
+      <details class="credits"><summary>Credits</summary><p>Made by Mal. Built with three.js (MIT licence). Medallion icons painted for this game with Figma's image tool; other signs by Lorc and Delapouite from game-icons.net (CC BY 3.0). Stone, wood, earth and snow textures from Poly Haven (CC0); arena backdrops painted for this game with Figma's image tool. Characters modelled with Meshy from pictures painted for this game; code, arenas and motion made with Claude; sound effects, music, the story's voices and the fighters' battle cries made with ElevenLabs. Set in Marcellus and Alegreya Sans (SIL Open Font License).</p></details>
+      <div class="row"><button type="button" class="ghost" data-action="to-controls">Controls</button><button type="button" class="cta" data-action="done"><span>Done</span></button></div>
+    </div>
+  </section>
+
+  <section id="screen-story" class="screen tale" data-screen="story" hidden>
+    <div class="bars" aria-hidden="true"></div>
+    <div class="veil" data-veil></div>
+    <div class="story-end" data-end><img src="assets/logo.webp" alt="Ichorfall" width="1800" height="620" draggable="false"><p>The titans are climbing. Stand in their way.</p></div>
+    <p class="caption" aria-live="polite"><b data-who></b><span data-line></span></p>
+    <button type="button" class="ghost skip" data-action="skip-story">Skip <kbd>Esc</kbd></button>
+    <div class="story-flash" data-flash></div>
+  </section>
+
+  <section id="screen-pause" class="screen center dim" data-screen="pause" hidden>
+    <div class="glass rim slim">
+      <h2 class="echo" data-echo="Paused">Paused</h2>
+      <div class="col">
+        <button type="button" class="cta" data-action="resume"><span>Resume</span></button>
+        <button type="button" class="ghost" data-action="settings">Settings</button>
+        <button type="button" class="ghost" data-action="again">Start again</button>
+        <button type="button" class="ghost" data-action="quit">Leave the battle</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-result" class="screen center dim" data-screen="result" hidden>
+    <div class="glass rim wide result">
+      <div class="result-face" aria-hidden="true"></div>
+      <div class="result-body">
+        <p class="result-kind" data-result-kind>Victory</p>
+        <h2 data-result-title>Victory</h2>
+        <p class="quiet" data-result-text></p>
+        <dl class="tally" data-result-tally></dl>
+        <p class="won" data-result-won hidden></p>
+        <div class="row">
+          <button type="button" class="cta" data-action="next" hidden><span>Next chapter</span></button>
+          <button type="button" class="cta" data-action="again"><span>Fight again</span></button>
+          <button type="button" class="ghost" data-action="quit">Back</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="loading" class="loading" hidden role="status"><div class="load-ring" aria-hidden="true"></div><p>Raising the arena</p></div>
+</main>
+
+<script type="module" src="src/main.js"></script><script type="module" src="src/mobile.js"></script>
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body>
+</html>

@@ -1,0 +1,607 @@
+/* Mobile & touch optimization layer for Ichorfall.
+   Reuses the game's original Power & Ultimate medallions (.hud-skills .disc)
+   without creating duplicate buttons, and adds only the missing touch controls
+   (thumbstick, Light, Heavy, Jump, Block, Dodge, and Pause). */
+
+/* Safe-area aware HUD spacing and hiding desktop keyboard hints in touch mode */
+body.touch-active .hud-hints,
+body.touch-active .hud-skills .disc kbd {
+  display: none !important;
+}
+
+/* Make the game's ORIGINAL Power and Ultimate medallions directly tappable! */
+body.touch-active .hud-skills {
+  pointer-events: auto;
+  left: max(18px, env(safe-area-inset-left, 18px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  gap: 14px;
+  z-index: 25;
+}
+
+body.touch-active .hud-skills .disc {
+  width: clamp(56px, 9.2vh, 72px);
+  min-width: 56px;
+  pointer-events: auto;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 0.08s ease, filter 0.2s ease;
+}
+
+body.touch-active .hud-skills .disc.touch-pressed {
+  transform: scale(0.9);
+  filter: brightness(1.22);
+}
+
+/* Keep top HUD bars clear of punch-hole cameras / rounded corners */
+body.touch-active .hud-left {
+  left: max(16px, env(safe-area-inset-left, 16px));
+  top: max(10px, env(safe-area-inset-top, 10px));
+}
+
+body.touch-active .hud-right {
+  right: max(16px, env(safe-area-inset-right, 16px));
+  top: max(10px, env(safe-area-inset-top, 10px));
+}
+
+body.touch-active .hud-coins {
+  right: max(68px, calc(env(safe-area-inset-right, 16px) + 52px));
+  top: max(16px, calc(env(safe-area-inset-top, 10px) + 6px));
+}
+
+/* Touch controls root overlay — shown ONLY during active combat */
+#mobile-controls {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 22;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+body.touch-active.battle-live #mobile-controls {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Minimal top-right Pause button (not present in original desktop HUD) */
+.mc-pause {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top, 10px));
+  right: max(14px, env(safe-area-inset-right, 14px));
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(233, 180, 100, 0.72);
+  background: radial-gradient(circle at 35% 30%, rgba(42, 34, 28, 0.78), rgba(14, 11, 10, 0.88));
+  color: #f3e4cc;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: none;
+  padding: 0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  transition: transform 0.08s ease, background 0.12s ease;
+}
+
+.mc-pause svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
+.mc-pause.pressed,
+.mc-pause:active {
+  transform: scale(0.92);
+  background: rgba(233, 180, 100, 0.35);
+}
+
+/* Virtual movement thumbstick (left side, cleanly above original skill medallions) */
+.mc-stick {
+  position: fixed;
+  left: max(22px, env(safe-area-inset-left, 22px));
+  bottom: max(92px, calc(env(safe-area-inset-bottom, 18px) + 78px));
+  width: clamp(118px, 24vh, 148px);
+  height: clamp(118px, 24vh, 148px);
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  background: radial-gradient(circle, rgba(20, 16, 13, 0.28) 0%, rgba(20, 16, 13, 0.54) 72%, rgba(233, 180, 100, 0.22) 100%);
+  border: 1.5px solid rgba(233, 180, 100, 0.42);
+  box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.48), 0 6px 20px rgba(0, 0, 0, 0.35);
+  display: grid;
+  place-items: center;
+}
+
+.mc-stick-arrows {
+  position: absolute;
+  inset: 8px;
+  border-radius: 50%;
+  pointer-events: none;
+  border: 1px dashed rgba(233, 180, 100, 0.18);
+}
+
+.mc-stick-arrows::before,
+.mc-stick-arrows::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(233, 180, 100, 0.16);
+}
+
+.mc-stick-arrows::before { width: 70%; height: 1px; }
+.mc-stick-arrows::after  { width: 1px; height: 70%; }
+
+.mc-knob {
+  width: 44%;
+  height: 44%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle at 38% 32%, #f8dca4 0%, #c98f3f 48%, #5e3914 100%);
+  border: 2px solid rgba(255, 232, 185, 0.8);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transform: translate3d(0px, 0px, 0px);
+  will-change: transform;
+}
+
+/* Right-side combat action cluster (Light, Heavy, Jump, Block, Dodge) */
+.mc-actions {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 18px));
+  bottom: max(16px, env(safe-area-inset-bottom, 16px));
+  width: clamp(198px, 37vh, 240px);
+  height: clamp(174px, 33vh, 212px);
+  pointer-events: none;
+}
+
+.mc-btn {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: none;
+  padding: 0;
+  border: 1.5px solid rgba(233, 180, 100, 0.72);
+  background: radial-gradient(circle at 36% 28%, rgba(58, 44, 32, 0.8), rgba(16, 12, 10, 0.86));
+  color: #f6e7cb;
+  font-family: 'Marcellus', 'Alegreya Sans', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 5px 16px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 238, 200, 0.25);
+  transition: transform 0.07s ease, background 0.1s ease, border-color 0.1s ease;
+}
+
+.mc-btn svg {
+  width: 22px;
+  height: 22px;
+  stroke: #f6d594;
+  fill: none;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.mc-btn span {
+  font-size: 9.5px;
+  line-height: 1;
+  color: rgba(246, 231, 203, 0.92);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
+.mc-btn.pressed {
+  transform: scale(0.9);
+  border-color: #ffe3a8;
+  background: radial-gradient(circle at 50% 45%, rgba(233, 166, 72, 0.82), rgba(112, 54, 10, 0.9));
+}
+
+/* Primary Light attack button — largest, easy thumb landing */
+.mc-light {
+  width: 72px;
+  height: 72px;
+  right: 8px;
+  bottom: 42px;
+  border-width: 2px;
+  border-color: rgba(255, 208, 120, 0.9);
+  background: radial-gradient(circle at 38% 30%, rgba(128, 76, 24, 0.82), rgba(38, 20, 8, 0.88));
+}
+.mc-light svg { width: 26px; height: 26px; stroke: #ffe6aa; }
+
+/* Heavy attack — upper left of Light */
+.mc-heavy {
+  width: 58px;
+  height: 58px;
+  right: 82px;
+  bottom: 76px;
+}
+
+/* Jump — directly above Light */
+.mc-jump {
+  width: 56px;
+  height: 56px;
+  right: 16px;
+  bottom: 124px;
+}
+
+/* Block — lower left of Light */
+.mc-block {
+  width: 56px;
+  height: 56px;
+  right: 88px;
+  bottom: 10px;
+}
+
+/* Dodge — far left of Heavy/Block */
+.mc-dodge {
+  width: 54px;
+  height: 54px;
+  right: 150px;
+  bottom: 46px;
+}
+
+/* Small-screen safety tuning */
+@media (max-height: 410px) {
+  .mc-stick {
+    width: 108px;
+    height: 108px;
+    bottom: max(76px, calc(env(safe-area-inset-bottom, 10px) + 66px));
+  }
+  body.touch-active .hud-skills .disc {
+    width: 52px;
+    min-width: 52px;
+  }
+  .mc-light { width: 64px; height: 64px; bottom: 36px; right: 4px; }
+  .mc-heavy { width: 52px; height: 52px; right: 72px; bottom: 68px; }
+  .mc-jump  { width: 50px; height: 50px; right: 12px; bottom: 108px; }
+  .mc-block { width: 50px; height: 50px; right: 76px; bottom: 6px; }
+  .mc-dodge { width: 48px; height: 48px; right: 132px; bottom: 38px; }
+}
+
+/* Prevent unintended selection/callouts across WebView */
+html, body {
+  background: radial-gradient(ellipse 90% 80% at 50% 42%, #241711 0%, #0e0a09 65%, #070506 100%);
+  -webkit-touch-callout: none;
+}
+
+/* Keep quick-setting buttons circular regardless of painted medallion sizing */
+.side-dock .round {
+  position: relative;
+  width: max(38px, calc(62 * var(--u)));
+  height: max(38px, calc(62 * var(--u)));
+  min-width: 38px;
+  min-height: 38px;
+  flex-shrink: 0;
+}
+
+.side-dock .round.has-painted img.painted {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 138%;
+  height: auto;
+  transform: translate(-50%, -50%);
+}
+
+button, .disc, .card, .dock-btn, .cta, .ghost, .round, .corner, .tab, .pane {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* --- Fix #1 & #2: Bulletproof full-height modals (Settings, Controls, Pause, Result) ---
+   Replaces nested display:grid + max-height:vh + position:sticky (which collapsed
+   .glass to a ~75px slit and overlapped Controls/Done over options in Android WebView)
+   with explicit flex/grid percentage sizing, pinned header/footer, and solid gold frame. */
+.modal-back {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: max(48px, calc(84 * var(--u)));
+  width: max(68px, calc(140 * var(--u)));
+  padding-right: max(14px, calc(30 * var(--u)));
+  z-index: 60;
+  pointer-events: auto;
+}
+
+.screen.center:not([hidden]) {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  padding: max(10px, env(safe-area-inset-top, 10px))
+           max(14px, env(safe-area-inset-right, 14px))
+           max(10px, env(safe-area-inset-bottom, 10px))
+           max(68px, env(safe-area-inset-left, 68px)) !important;
+  z-index: 45;
+}
+
+.screen.center.arriving,
+.screen.center.arriving .glass {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+.screen.center .glass {
+  position: relative !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  border: 2px solid #e9b464 !important;
+  border-radius: 18px !important;
+  background: linear-gradient(180deg, rgba(36, 28, 22, 0.98), rgba(12, 10, 12, 0.99)) !important;
+  background-blend-mode: normal !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85), 0 0 24px rgba(233, 180, 100, 0.16) !important;
+  scrollbar-width: thin;
+}
+
+/* Settings modal: pinned title, spacious 2-col scrollable options, pinned bottom row */
+#screen-settings .glass {
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(720px, 100%) !important;
+  height: calc(100% - 8px) !important;
+  max-height: 440px !important;
+  min-height: 240px !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow: hidden !important;
+}
+
+#screen-settings .glass > h2 {
+  flex: 0 0 auto !important;
+  padding: 12px 20px 6px !important;
+  font-size: 24px !important;
+  line-height: 1.15 !important;
+  border-bottom: 1px solid rgba(233, 180, 100, 0.18);
+}
+
+#screen-settings #settings-list.options {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  column-gap: 24px !important;
+  row-gap: 2px !important;
+  align-content: start !important;
+  padding: 6px 20px 8px !important;
+}
+
+@media (max-width: 580px) {
+  #screen-settings #settings-list.options {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+#screen-settings .opt {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 0 !important;
+  font-size: 14px !important;
+  line-height: 1.25 !important;
+  border-bottom: 1px solid rgba(255, 226, 184, 0.14) !important;
+}
+
+#screen-settings .opt small {
+  display: block !important;
+  font-size: 10.5px !important;
+  line-height: 1.25 !important;
+  color: #c8b89f !important;
+  margin-top: 2px !important;
+}
+
+#screen-settings .opt input[type=range] {
+  width: 128px !important;
+  min-width: 96px !important;
+  min-height: 28px !important;
+}
+
+#screen-settings .switch {
+  width: 48px !important;
+  min-width: 48px !important;
+  height: 26px !important;
+  aspect-ratio: auto !important;
+}
+
+#screen-settings .switch::after {
+  width: 20px !important;
+  height: 20px !important;
+  top: 3px !important;
+  left: 3px !important;
+}
+
+#screen-settings .switch[aria-checked="true"]::after {
+  transform: translateX(22px) !important;
+}
+
+#screen-settings .credits {
+  flex: 0 0 auto !important;
+  padding: 4px 20px 6px !important;
+  font-size: 10.5px !important;
+  max-height: 68px;
+  overflow-y: auto;
+}
+
+#screen-settings .glass > .row {
+  position: static !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-end !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 0 !important;
+  padding: 8px 20px 10px !important;
+  border-top: 1px solid rgba(233, 180, 100, 0.24) !important;
+  background: rgba(12, 10, 12, 0.96) !important;
+}
+
+#screen-settings .glass > .row .cta,
+#screen-settings .glass > .row .ghost {
+  height: 44px !important;
+  min-width: 126px !important;
+  padding: 0 22px !important;
+  font-size: 16px !important;
+}
+
+/* Controls modal: full scrollable dialog with clear static bottom action row */
+#screen-controls .glass {
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(760px, 100%) !important;
+  height: calc(100% - 8px) !important;
+  max-height: 460px !important;
+  min-height: 240px !important;
+  padding: 14px 20px 12px !important;
+  gap: 10px !important;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+#screen-controls .glass > * {
+  flex-shrink: 0 !important;
+}
+
+#screen-controls .glass > h2 {
+  font-size: 24px !important;
+}
+
+#screen-controls .glass > .row {
+  position: static !important;
+  margin-top: 6px !important;
+  padding: 10px 0 2px !important;
+  border-top: 1px solid rgba(233, 180, 100, 0.22) !important;
+  background: none !important;
+  justify-content: flex-end !important;
+}
+
+#screen-controls .glass > .row .cta,
+#screen-controls .glass > .row .ghost {
+  height: 44px !important;
+  min-width: 126px !important;
+  font-size: 16px !important;
+}
+
+/* Pause modal: always fits cleanly on landscape phones */
+#screen-pause {
+  padding-left: max(16px, env(safe-area-inset-left, 16px)) !important;
+}
+
+#screen-pause .glass.slim {
+  display: flex !important;
+  flex-direction: column !important;
+  width: min(360px, 100%) !important;
+  height: auto !important;
+  max-height: calc(100% - 8px) !important;
+  min-height: 0 !important;
+  padding: 16px 22px 18px !important;
+  gap: 10px !important;
+  overflow-y: auto !important;
+}
+
+#screen-pause .glass > h2 {
+  font-size: 24px !important;
+  text-align: center;
+}
+
+#screen-pause .col {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+#screen-pause .col .cta,
+#screen-pause .col .ghost {
+  height: 44px !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  font-size: 16px !important;
+}
+
+/* Prevent stray gold banner line & guarantee Result card visibility */
+.hud-banner::before,
+.hud-banner::after {
+  display: none;
+}
+.hud-banner.on::before,
+.hud-banner.on::after {
+  display: block;
+}
+.hud-banner:not(.on) {
+  display: none;
+}
+
+#screen-result {
+  padding-left: max(16px, env(safe-area-inset-left, 16px)) !important;
+  z-index: 50 !important;
+}
+
+#screen-result .glass.result {
+  display: grid !important;
+  grid-template-columns: 160px minmax(0, 1fr) !important;
+  width: min(640px, 100%) !important;
+  height: auto !important;
+  min-height: min(220px, calc(100% - 16px)) !important;
+  max-height: calc(100% - 12px) !important;
+  padding: 0 !important;
+  gap: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+#screen-result .result-body {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 16px 22px !important;
+  gap: 10px !important;
+}
+
+#screen-result .result-body .row {
+  position: static !important;
+  background: none !important;
+  padding: 4px 0 0 !important;
+  margin: 0 !important;
+}
+
+#screen-result .cta,
+#screen-result .ghost {
+  min-height: 44px !important;
+  height: 44px !important;
+  min-width: 120px !important;
+  font-size: 16px !important;
+}
+
+@media (max-width: 560px) {
+  #screen-result .glass.result {
+    grid-template-columns: 1fr !important;
+  }
+  #screen-result .result-face {
+    display: none !important;
+  }
+}
+
+@media (max-height: 480px) {
+  #screen-result .result h2 {
+    font-size: 28px !important;
+  }
+}
