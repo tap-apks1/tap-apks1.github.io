@@ -1913,5 +1913,31 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "ICHORFALL",
+    "cat": "Action, Fighter",
+    "size": "89,97M",
+    "version": "1.0",
+    "desc": "Ichorfall Adalah game fighter paling realistis, kalahkan musuhmu",
+    "icon": "covers\/ichorfall.jpg",
+    "shots": [
+      "screenshots\/ichorfall-0f70599a.jpg",
+      "screenshots\/ichorfall-b7fdc9c6.jpg",
+      "screenshots\/ichorfall-7087e5f3.jpg",
+      "screenshots\/ichorfall-9b9ec337.jpg",
+      "screenshots\/ichorfall-f23aa2bb.jpg",
+      "screenshots\/ichorfall-d48dae2a.jpg",
+      "screenshots\/ichorfall-d75cf372.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/ichurfall",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/ichorfall-mod-v2.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/ichurfall-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/ichurfall\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
