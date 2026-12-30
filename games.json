@@ -1719,5 +1719,33 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Sorry Little Guy",
+    "cat": "Action, Puzzle",
+    "size": "16,87M",
+    "version": "1.0",
+    "desc": "SORRY, LITTLE GUY\nMode: Offline\nGenre: Puzzle Imut Seram\nDeveloper: Nexora Games\n\nSusun balok kayu imut ke papan. Awalnya lucu, makin jauh makin gelap dan seram.\n\nFitur:\n- Puzzle level\n- Musik background imut\n- Full offline",
+    "icon": "covers\/sorry-little-guy.jpg",
+    "shots": [
+      "screenshots\/sorry-little-guy-565c0659.jpg",
+      "screenshots\/sorry-little-guy-dabef37f.jpg",
+      "screenshots\/sorry-little-guy-f33dc1a9.jpg",
+      "screenshots\/sorry-little-guy-ee1a0a6c.jpg",
+      "screenshots\/sorry-little-guy-89219cd1.jpg",
+      "screenshots\/sorry-little-guy-e05fb809.jpg",
+      "screenshots\/sorry-little-guy-c5e27153.jpg",
+      "screenshots\/sorry-little-guy-9b7bf4ae.jpg",
+      "screenshots\/sorry-little-guy-69b05b21.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/CtJzzKR",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Url_Link_mpdk2\/releases\/download\/music-v1\/SorryLittleGuy-PocoF3-Offline_mod.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/sorry-little-guy-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/sorry-little-guy\/index.html",
+    "demoSeconds": 30,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
