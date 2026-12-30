@@ -1880,5 +1880,38 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Danda Forest Road",
+    "cat": "Action, Racing",
+    "size": "18,65M",
+    "version": "1.1",
+    "desc": "Game Bertahan Di Dalam Jalan Rintangan Melewati Area medan yang sangat ekstreme, Ukuran yang sangat ringat di android, grafik yang sangat Full Hd.",
+    "icon": "covers\/danda-forest-road.jpg",
+    "shots": [
+      "screenshots\/danda-forest-road-f6d82dc4.jpg",
+      "screenshots\/danda-forest-road-726f2474.jpg",
+      "screenshots\/danda-forest-road-997659bc.jpg",
+      "screenshots\/danda-forest-road-67d5f2fe.jpg",
+      "screenshots\/danda-forest-road-95aaae48.jpg",
+      "screenshots\/danda-forest-road-fadaa16f.jpg",
+      "screenshots\/danda-forest-road-07b82613.jpg",
+      "screenshots\/danda-forest-road-cfdc569e.jpg",
+      "screenshots\/danda-forest-road-b3baf01b.jpg",
+      "screenshots\/danda-forest-road-c8d215c9.jpg",
+      "screenshots\/danda-forest-road-f5c1d50e.jpg",
+      "screenshots\/danda-forest-road-540e0f86.jpg",
+      "screenshots\/danda-forest-road-df58b3f0.jpg",
+      "screenshots\/danda-forest-road-76874a85.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/zkAJrCf",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/Danda_Forest_Road_1.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/danda-forest-road-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/danda-forest-road\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
