@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#121714">
+<title>丹大林道｜孫海橋至七彩湖 55 km</title>
+<meta name="description" content="在南投丹大林道自由駕駛 55 公里，從孫海橋到七彩湖。八款四驅車與越野機車可選，沿途挑戰碎石、爛泥、涉水與降雪。支援手機與電腦。">
+<meta property="og:title" content="丹大林道｜孫海橋至七彩湖 55 km">
+<meta property="og:description" content="選擇座駕與天氣，沿著丹大林道，一路開到七彩湖。">
+<meta property="og:image" content="./share.jpg">
+<link rel="manifest" href="./public/game.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./public/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="丹大林道">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="./public/peak.svg">
+<link rel="preload" href="./public/fonts/Danda.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./public/vendor/three.module.js","three/addons/":"./public/vendor/addons/"}}</script>
+</head>
+<body data-mode="menu">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="peaks" viewBox="0 0 30 24"><path d="m1 20 8-13 4 6 6-10 10 17H1Zm9 0 3-7m2-3 4 3 3-4"/></symbol>
+<symbol id="drops" viewBox="0 0 24 24"><path d="M7 15a5 5 0 1 1 1-9 6 6 0 0 1 11 3 3.2 3.2 0 0 1 0 6M9 13l-2 5m7-4-3 8m7-5-1.6 4"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="flake" viewBox="0 0 24 24"><path d="M12 2v20M3.34 7l17.32 10m0-10L3.34 17M9 4l3 3 3-3M9 20l3-3 3 3M4 10l4-1-1-4M20 14l-4 1 1 4M17 5l-1 4 4 1M7 19l1-4-4-1"/></symbol>
+<symbol id="cloud" viewBox="0 0 24 24"><path d="M6 20a5 5 0 1 1 .9-9.9 6.55 6.55 0 0 1 12.6 2.3 3.81 3.81 0 0 1-.4 7.6H6Z"/></symbol>
+<symbol id="route" viewBox="0 0 24 24"><path d="M18 7h-9a3.4 3.4 0 0 0 0 6.8h7.2a2.7 2.7 0 0 1 0 5.4H7"/><circle cx="4.5" cy="19" r="2.5"/><path d="M16 7c-2.2-2.7-.4-5 2.1-5S22 4.8 20.5 7l-2.4 3.5Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><circle cx="12" cy="9" r="2.7"/><path d="M5 9a7 7 0 0 1 14 0c0 5-7 12.5-7 12.5S5 14 5 9Z"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M11 4v16l-6-5H2V9h3Z"/><path class="waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m11-5v5h5M4 15h5v5m6 0v-5h5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></symbol>
+<symbol id="help" viewBox="0 0 24 24"><path d="M7.4 7.7C7.7 2.1 17 2.1 17 7.6c0 3.7-5 3.6-5 7M12 19.3v.6" stroke-width="2.4"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12h19m-8-8 8 8-8 8" stroke-width="2.4"/></symbol>
+<symbol id="rotate" viewBox="0 0 28 24"><path d="m10 13 4 4-4 4m3-4C-3 17-2 7 14 7c14 0 16 8 5 9.5"/><path d="M14 2v8"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="recover" viewBox="0 0 24 24"><path d="M4 5v6h6M5 10a8 8 0 1 1 2 8"/></symbol>
+<symbol id="truckArt" viewBox="0 0 118 55">
+ <path d="M5 38v-7h3v-9l20-4 10-12h58l6 25v8h-6c-.3-15-25-16-26 0H42c-.5-15-24-16-26 0Zm31-20h17V10H41Zm21 0h17v-8H57Zm21 0h17l-2-8H78Z" fill="currentColor" stroke="none" fill-rule="evenodd"/>
+ <path d="M9 35h5m88 0h6V18h-6M38 3h57m-48 0v4m39-4v4M39 40h32" stroke-width="3"/><g stroke-width="6"><circle cx="29" cy="39" r="8"/><circle cx="83" cy="39" r="8"/></g><path d="M29 38v2m54-2v2" stroke-width="4"/>
+</symbol>
+<symbol id="bikeArt" viewBox="0 0 118 55">
+ <g stroke-width="5"><circle cx="28" cy="38" r="11.5"/><circle cx="88" cy="38" r="11.5"/></g><path d="m28 38 14-29-8-5m1 6 15-4M26 39h4m57 0H62L44 20M61 39l14-19" stroke-width="3.4"/>
+ <path d="m18 19 20-1 4-8 13 3 4 4h11l12-5 21-1-7 4-19 5-12 7-17-5-9-1-10 2Z" stroke-width="1.5" fill="currentColor"/><path d="m48 25 6 12h10l6-10-9-2Z" fill="currentColor"/><path d="m68 23 23-6m-16 2 14 19" stroke-width="3"/>
+</symbol>
+</defs></svg>
+<canvas id="viewport" aria-label="丹大林道 3D 駕駛畫面"></canvas>
+<div id="grade"></div>
+<header>
+ <div class="brand"><img src="./public/peak.svg" alt=""><b>TAIWAN <span>TRAILS</span></b></div>
+ <div class="tools">
+  <button id="padInfo" title="手把操作" aria-label="手把操作"><svg viewBox="0 0 24 24"><path d="M7 5h10c2 0 3 1 3.6 3.5l2 8.5c.6 3-2.1 4-4 2l-3.5-4h-6L5.4 19c-1.8 2-4.5 1-4-2l2-8.5C4 6 5 5 7 5Z"/><path d="M6 10h5M8.5 7.5v5M15 11h.1M18 9h.1" stroke-linecap="round"/></svg></button>
+  <button id="conditions" title="切換天氣 F" aria-label="切換天氣"><svg><use href="#cloud"/></svg><b>多雲</b></button>
+  <button id="sound" title="切換音效" aria-label="音效" aria-pressed="true"><svg><use href="#speaker"/><path class="slash" d="m16 9 6 6m0-6-6 6"/></svg></button>
+  <button id="helpButton" title="操作說明" aria-label="操作說明"><svg><use href="#help"/></svg></button>
+  <button id="full" title="全螢幕" aria-label="全螢幕"><svg><use href="#expand"/></svg></button>
+  <button id="pause" title="暫停 Esc" aria-label="暫停"><svg><path d="M8 5v14m8-14v14" stroke-width="4"/></svg></button>
+ </div>
+</header>
+<main id="menu">
+ <section class="menuBlock">
+  <div class="eyebrow"><i></i>DANDA　/　FOREST ROAD</div>
+  <h1>丹大林道</h1>
+  <div class="segment">孫海橋 <svg><use href="#arrow"/></svg> 七彩湖</div>
+  <div class="facts"><span><svg><use href="#route"/></svg><b data-length>55.00 km</b></span><span><svg><use href="#peaks"/></svg><b id="elevation">— m</b></span><button id="weather" title="切換天氣 F"><svg><use href="#cloud"/></svg><b>多雲</b><svg class="down" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button></div>
+  <button id="trailhead" title="選擇起點 J"><svg><use href="#pin"/></svg><b id="from">孫海橋</b><span>選擇起點</span></button>
+  <div class="choose"><b>選擇車輛</b><i></i><div class="groups"><button id="latest" aria-pressed="true">新車款</button><button id="classic" aria-pressed="false">經典車款</button></div></div>
+  <div class="vehicles" role="group" aria-label="選擇車輛">
+   <button id="lc300" aria-pressed="true"><small>TOYOTA · 2026</small><span>Land Cruiser 300</span><em></em></button>
+   <button id="ranger" aria-pressed="false"><small>FORD</small><span>Ranger Raptor</span><em></em></button>
+   <button id="gs" aria-pressed="false"><small>BMW · 大鳥</small><span>R 1300 GS Adventure</span><em></em></button>
+   <button id="defender" aria-pressed="false"><small>LAND ROVER</small><span>Defender 110</span><em></em></button>
+   <button id="lc" hidden aria-pressed="false"><small>TOYOTA</small><span>Land Cruiser 250</span><em></em></button>
+   <button id="crf" hidden aria-pressed="false"><small>HONDA</small><span>CRF300L</span><em></em></button>
+   <button id="truck" hidden aria-pressed="false"><svg><use href="#truckArt"/></svg><span>4×4 越野車</span><em></em></button>
+   <button id="bike" hidden aria-pressed="false"><svg><use href="#bikeArt"/></svg><span>越野機車</span><em></em></button>
+  </div>
+  <button id="start" class="primary"><span>開始駕駛</span></button>
+ </section>
+ <footer><div class="place"><svg><use href="#pin"/></svg>南投縣 · 信義鄉 <small id="coord"></small></div><div class="orbit"><svg><use href="#rotate"/></svg>拖曳旋轉車輛視角</div></footer>
+</main>
+<div id="hud">
+ <div id="leg"><strong id="sectionName">孫海橋遺址</strong><div class="leginfo"><span id="km">0.00</span> / <b data-length>55.00 km</b> <i></i><svg><use href="#peaks"/></svg><span id="alt">—</span> m</div><div class="track"><div></div></div></div>
+ <div class="dial"><div class="gear" id="gear">N</div><b id="speed">0</b><span>km/h</span></div>
+ <div id="map"><canvas width="420" height="420" id="gps"></canvas></div>
+ <div id="hints"><span><kbd>W</kbd><kbd>S</kbd> 油門 / 倒車</span><span><kbd>A</kbd><kbd>D</kbd> 轉向</span><span><kbd>Space</kbd> 煞車</span><span><kbd>C</kbd> 視角</span><span><kbd>R</kbd> 復位</span></div>
+ <div id="touch">
+  <div><button aria-label="左轉" data-key="left">‹</button><button aria-label="右轉" data-key="right">›</button></div>
+  <div><button data-key="back" aria-label="煞車與倒車" data-caption="煞車&#10;倒車"></button><button data-key="gas" aria-label="油門" data-caption="油門"></button></div>
+ </div>
+ <div class="aux"><button id="cam" title="切換視角 C" aria-label="切換視角"><svg><use href="#camera"/></svg></button><button id="reset" title="回到路面 R" aria-label="回到路面"><svg><use href="#recover"/></svg></button></div>
+</div>
+<div id="toast" role="status"></div>
+<dialog id="modal">
+ <button id="close" aria-label="關閉"><svg><path d="m5 5 14 14M5 19 19 5"/></svg></button>
+ <div class="eyebrow"><i></i>DANDA FOREST ROAD</div>
+ <h2 id="mtitle">操作說明</h2>
+ <div id="screenHelp" hidden>
+  <div id="iphoneApp">
+   <p>這個瀏覽器無法直接切換全螢幕。從主畫面開啟遊戲，即可隱藏 Safari 工具列。</p>
+   <ol>
+    <li>在 Safari 開啟遊戲，點 <strong>分享</strong>。找不到時，先開啟「頁面選單」。</li>
+    <li>選 <strong>加入主畫面</strong>。若有「打開為網頁 App」，請開啟後點「加入」。</li>
+    <li>從主畫面點 <strong>丹大林道</strong>，再把手機橫放。</li>
+   </ol>
+  </div>
+  <p id="otherApp" hidden>目前的瀏覽器沒有允許全螢幕。請在系統瀏覽器開啟遊戲，或從瀏覽器選單安裝到主畫面。</p>
+  <button class="primary" id="screenDone">回到遊戲</button>
+ </div>
+ <div id="skies" hidden>
+  <button id="live" data-sky="live"><strong>沿線即時天氣</strong><span id="report"></span></button>
+  <div><button id="cloudy" data-sky="cloud">多雲</button><button id="sunny" data-sky="sun">晴天</button><button id="mist" data-sky="fog">山霧</button><button id="rain" data-sky="rain">大雨</button><button id="snow" data-sky="snow">下雪</button></div>
+  <p><a href="https://open-meteo.com/" rel="noopener" target="_blank">Open-Meteo</a> 依附近地標取得氣象模型估計，每 15 分鐘更新。遊戲維持日間光線，溪流水深為遊戲模擬。</p>
+ </div>
+ <div id="guide">
+  <details id="padHelp">
+   <summary>PS4 手把操作　<span id="padStatus" role="status"></span></summary>
+   <p>關閉手把並拔掉 USB 線。同時按住 PS 和 SHARE 直到燈條閃爍，在藍牙設定配對後，回到遊戲按一下方向鍵。也可以用 USB 資料線連接電腦。</p>
+   <dl>
+    <dt>方向鍵 / 左搖桿</dt><dd>選車、移動選項</dd>
+    <dt>× / ○</dt><dd>出發、確認 / 返回</dd>
+    <dt>左搖桿 / 右搖桿</dt><dd>轉向 / 環顧</dd>
+    <dt>R2 / L2</dt><dd>油門 / 煞車及倒車</dd>
+    <dt>× / ○ 行駛中</dt><dd>手煞車 / 復位</dd>
+    <dt>△ / □</dt><dd>視角 / 天氣</dd>
+    <dt>L1 / R1</dt><dd>路線 / 切換車款分頁</dd>
+    <dt>OPTIONS</dt><dd>暫停、繼續</dd>
+   </dl>
+   <button hidden id="vibration" aria-pressed="true">路面震動已開啟</button>
+  </details>
+  <p class="touchNote">左手按方向，右手按住油門。煞車停穩後，繼續按住就會倒車。拖曳畫面可環顧四周，點小地圖可換路段，點右下方的迴轉箭頭可復位。</p>
+  <div><span>油門 / 煞車與倒車</span><strong>W　S　或　↑　↓</strong></div>
+  <div><span>左轉 / 右轉</span><strong>A　D　或　←　→</strong></div>
+  <div><span>手煞車</span><strong>Space</strong></div>
+  <div><span>切換視角 / 環顧</span><strong>C　/　滑鼠拖曳</strong></div>
+  <div><span>回到路面 / 迴轉</span><strong>R　/　T</strong></div>
+  <div><span>全線里程與選點</span><strong>J</strong></div>
+  <div><span>切換天氣</span><strong>F</strong></div>
+  <div><span>暫停 / 繼續</span><strong>Esc</strong></div>
+  <div class="quality"><span>顯示設定</span><a id="graphics" href="?quality=light">切換省電模式</a></div>
+  <details><summary>碎石與爛泥地</summary><p>碎石路面容易打滑，入彎前放慢速度。通過爛泥時保持動力，原地猛催油門會愈陷愈深。長按倒車退出，或使用復位回到泥地前。</p></details>
+  <details><summary>路段與資料來源</summary><p>從孫海橋舊址附近出發，循橘色標竿穿過濁水溪河床，再沿丹大林道上山到七彩湖。涉水段、隧道、建物和最後的湖畔便道經遊戲化處理，遊戲里程與實地路標會有差異，請勿用於實地導航或判斷能否通行。</p><p>© <a target="_blank" rel="noopener" href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · ODbL<br>內政部 2026 年版 DTM、DSM · 政府資料開放授權條款第 1 版<br>Poly Haven · CC0　<a href="./public/data/SOURCES.md" target="_blank">完整資料說明</a></p></details>
+ </div>
+ <div id="journey" hidden>
+   <div class="current"><strong id="pointName"></strong><b id="pointKm"></b><span id="pointHeight"></span></div>
+   <div class="profile">
+    <svg id="relief" viewBox="0 0 660 116" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <input id="distance" type="range" min="0" max="55000" step="1" aria-label="選擇出發里程">
+   </div>
+   <div class="rangeLabels"><span>孫海橋　0 km</span><span>55 km　七彩湖</span></div>
+   <div id="stations"></div>
+   <button id="continueTrip" hidden></button>
+   <button id="goThere" class="primary">從這裡出發 </button>
+ </div>
+ <div id="pausemenu">
+  <button id="resume" class="primary">繼續駕駛 </button>
+  <button id="routePicker">全線地標與里程<span class="keyHelp">　J</span></button>
+  <button id="turn">原地迴轉</button><button id="restart">回到起點</button>
+  <button id="instructions">操作說明</button><button id="garage">返回選車</button>
+ </div>
+</dialog>
+<div id="loading"><img src="./public/peak.svg" alt=""><strong>丹大林道 · 55 KM</strong><div class="track"><div></div></div><span id="message">載入林道地形</span><button id="retry" hidden>重新載入</button></div>
+<script type="module">
+  import('./src/main.js').catch(e=>{
+    console.error(e)
+    document.getElementById('message').textContent='無法載入遊戲，請確認網路連線並使用支援 WebGL 2 的新版瀏覽器。'
+    const retry=document.getElementById('retry')
+    retry.hidden=false
+    retry.onclick=()=>location.reload()
+  })
+</script>
+<noscript>請啟用 JavaScript 以開始遊戲。</noscript>
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body></html>
