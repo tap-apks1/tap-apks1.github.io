@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<title>INFERNO: Kabur dari Letusan</title>
+<meta name="theme-color" content="#0b0809" />
+<link rel="icon" href="./icon.svg" type="image/svg+xml" />
+
+<script type="module" crossorigin src="./assets/index-DeftbgXP.js"></script>
+<link rel="modulepreload" crossorigin href="./assets/three-Ck_hDpX0.js">
+<link rel="modulepreload" crossorigin href="./assets/rapier-MvAxsVN8.js">
+<link rel="stylesheet" crossorigin href="./assets/index-d2tx07Hv.css">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+<div id="hud" hidden>
+  <div id="top"><canvas id="compass" width="920" height="92"></canvas><div id="dist"><b id="metres">0</b><span>m ke helikopter</span></div></div>
+  <div id="where"><i id="dot"></i><span id="route"></span></div>
+  <div id="clock">0:00</div><div id="mode" data-rank="1">Medium</div><div id="ash"></div>
+  <div id="toast" role="status"></div>
+  <div id="bars">
+    <div class="bar" id="b-health"><label>Nyawa</label><div><i></i></div></div>
+    <div class="bar" id="b-stamina"><label>Stamina</label><div><i></i></div></div>
+    <div class="bar" id="b-heat"><label>Panas</label><div><i></i></div></div>
+  </div>
+  <div id="hint">Tombol Map buat peta</div>
+  <div id="mute" hidden>Muted</div>
+</div>
+<div id="map" hidden><canvas id="mapc"></canvas></div>
+<section id="title" class="screen">
+  <div class="block">
+    <h1>INFERNO</h1>
+    <p class="lead">Gunung di atasmu mau meletus. Helikopter menunggu di pantai, setengah kilometer dari sini. Pilih jalur dan kabur ke sana.</p>
+    <fieldset id="modes"><legend>Tingkat Sulit</legend>
+      <label><input type="radio" name="mode" value="easy" /><b>Mudah</b><span>Abu lambat, gunung sering meleset. Pelajari jalurnya.</span></label>
+      <label><input type="radio" name="mode" value="medium" checked /><b>Sedang</b><span>Gelombang abu lebih cepat darimu. Pohon terbakar menutup jalur. Hemat napas.</span></label>
+      <label><input type="radio" name="mode" value="hard" /><b>Sulit</b><span>Asap buta, hujan bom, hewan panik. Salah jalur, abu menelanmu.</span></label>
+    </fieldset>
+    <button id="play" disabled><span id="playt">Loading</span><i id="load"></i></button>
+    <dl id="keys"><div><dt>Sentuh kiri</dt><dd>Joystick di jari</dd></div><div><dt>Geser kanan</dt><dd>Lihat</dd></div><div><dt>Sprint</dt><dd>Lari</dd></div><div><dt>Jump</dt><dd>Lompat</dd></div><div><dt>Crouch</dt><dd>Merunduk</dd></div><div><dt>Cut</dt><dd>Parang</dd></div><div><dt>Map</dt><dd>Peta</dd></div></dl>
+  </div>
+</section>
+<section id="pause" class="screen" hidden><div class="block small"><h2>Jeda</h2><button id="resume"><span>Lanjut</span></button></div></section>
+<section id="end" class="screen" hidden>
+  <div class="block">
+    <p id="e-kick"></p><h2 id="e-head"></h2>
+    <dl id="stats"><div><dt>Tingkat Sulit</dt><dd id="s-mode"></dd></div><div><dt>Waktu Kabur</dt><dd id="s-time"></dd></div><div><dt>Jalur</dt><dd id="s-route"></dd></div><div><dt>Jarak Lari</dt><dd id="s-dist"></dd></div><div><dt>Waktu Terbaik</dt><dd id="s-best"></dd></div></dl>
+    <button id="again"><span>Main Lagi</span></button><button id="change" class="quiet"><span>Ganti Tingkat Sulit</span></button>
+  </div>
+</section>
+<div id="skip" hidden>Tekan tombol apa saja buat skip</div>
+<div id="touch" hidden><div id="stick"><i></i></div><button data-k="cut">Cut</button><button data-k="jump">Jump</button><button data-k="crouch">Crouch</button><button data-k="sprint">Sprint</button><button data-k="map">Map</button></div>
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body>
+</html>
