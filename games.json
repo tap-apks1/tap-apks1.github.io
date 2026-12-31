@@ -1989,5 +1989,27 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "One Inch Tall",
+    "cat": "Action, shooter",
+    "size": "24,20M",
+    "version": "1.0",
+    "desc": "",
+    "icon": "covers\/one-inch-tall.jpg",
+    "shots": [
+      "screenshots\/one-inch-tall-4e2761f2.jpg",
+      "screenshots\/one-inch-tall-b18a03a4.jpg",
+      "screenshots\/one-inch-tall-7fb2c249.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/gYoCP",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/One_Inch_Tall_1.0.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/one-inch-tall-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/one-inch-tall\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
