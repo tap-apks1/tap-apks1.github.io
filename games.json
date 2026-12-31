@@ -2034,5 +2034,27 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Zangeki Katana",
+    "cat": "Fight, Puzzle",
+    "size": "10,19M",
+    "version": "1.0",
+    "desc": "",
+    "icon": "covers\/zangeki-katana.jpg",
+    "shots": [
+      "screenshots\/zangeki-katana-2bf58336.jpg",
+      "screenshots\/zangeki-katana-78fd5ba0.jpg",
+      "screenshots\/zangeki-katana-3af9adc4.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/1wx8jf",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/zangeki-katana.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/screenrecorder-2026-12-31-14-47-06-250-mp4-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/Zangeki_Katana.zip",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
