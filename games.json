@@ -2011,5 +2011,28 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Breach Tower 30",
+    "cat": "Action, RPG, Fight",
+    "size": "96,32M",
+    "version": "1.0",
+    "desc": "Selamatkan Boss mu di game ini Full Story",
+    "icon": "covers\/breach-tower-30.jpg",
+    "shots": [
+      "screenshots\/breach-tower-30-18932d33.jpg",
+      "screenshots\/breach-tower-30-32655bef.jpg",
+      "screenshots\/breach-tower-30-f84de378.jpg",
+      "screenshots\/breach-tower-30-1fb54f3d.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/lBDuIq",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/breach-tower-30.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/breach-tower-30-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/Breach_Tower_30.zip",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
