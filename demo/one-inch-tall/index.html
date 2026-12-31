@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><script>try{window.opener=null}catch(e){}</script>
+<head><title>One inch tall: outside</title><link rel="canonical" href="https://one-inch-tall-outside-t9wuuu.voyager.site/"><meta property="og:title" content="One inch tall: outside"><meta property="og:type" content="website"><meta property="og:url" content="https://one-inch-tall-outside-t9wuuu.voyager.site/"><meta name="twitter:title" content="One inch tall: outside"><meta name="twitter:card" content="player"><meta property="og:image" content="https://one-inch-tall-outside-t9wuuu.voyager.site/_v/f252031a5d7c4b4f8ba1375b38b0cc05/poster.jpg"><meta name="twitter:image" content="https://one-inch-tall-outside-t9wuuu.voyager.site/_v/f252031a5d7c4b4f8ba1375b38b0cc05/poster.jpg"><meta name="twitter:player" content="https://one-inch-tall-outside-t9wuuu.voyager.site/?embed=1"><meta name="twitter:player:width" content="480"><meta name="twitter:player:height" content="480">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+
+<style>
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:#cfd6dc;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font:500 16px/1.3 ui-rounded,"SF Pro Rounded",system-ui,sans-serif;color:#fff}
+canvas{position:fixed;inset:0;display:block;touch-action:none;outline:0;opacity:0;transition:opacity .35s}
+.ready canvas{opacity:1}
+#first{position:fixed;inset:0;background:url(first.webp) 50% 50%/cover;transform-origin:50% 60%;animation:roll 7s linear forwards}
+#first::after{content:'Opening the door ...';position:absolute;left:0;right:0;bottom:12%;text-align:center;font:600 19px/1.3 system-ui,sans-serif;color:#fff;text-shadow:0 1px 8px #000a;opacity:0;animation:wait 1.6s 1.5s ease-in-out infinite alternate}@keyframes wait{from{opacity:.25}to{opacity:.95}}
+@keyframes roll{to{transform:scale(1.12)}}
+@media (max-aspect-ratio:1/1){#first{background-image:url(first-phone.webp)}}
+#hint{position:fixed;left:50%;bottom:calc(9% + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:20px;text-shadow:0 1px 8px #0009;pointer-events:none;transition:opacity .5s;white-space:nowrap}
+#hint.off{opacity:0}
+#hint.tell{background:#1d1712cc;padding:9px 18px;border-radius:99px;font-size:18px;text-shadow:none}#hint.tell b{font-size:19px}
+body:not(.ready) #hint{opacity:0}
+#race{position:fixed;left:50%;bottom:calc(6% + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:1;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 22px;border-radius:32px;background:#1a1512d9;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s}#race.show{opacity:1}#race b{font-size:20px}#race button{font:inherit;font-size:16px;height:46px;padding:0 20px;border:0;border-radius:23px;background:#fbf6ec;color:#2a211a;cursor:pointer;touch-action:none}#race.on button{pointer-events:auto}
+@media (max-aspect-ratio:1/1){#race{bottom:13%;flex-direction:column;gap:10px;padding:14px 12px 12px;border-radius:30px}}
+#race.low{bottom:calc(12px + env(safe-area-inset-bottom));padding:6px 6px 6px 16px;gap:12px}#race.low b{font-size:15px}#race.low button{height:38px;font-size:15px;padding:0 16px}
+@media (max-aspect-ratio:1/1){#race.low{padding:7px 8px 8px;gap:5px;border-radius:24px}}
+#slow{position:fixed;left:50%;bottom:calc(9% + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:4;padding:12px 20px;border-radius:24px;background:#1a1512d9;white-space:nowrap;display:none}#slow.on{display:block}.ready #slow{display:none}
+#hint.tap{bottom:auto;top:30%;text-align:center;font-size:17px;line-height:1.5}
+#hint.tap b{font-size:34px;line-height:1.2}
+#label{position:fixed;left:0;top:0;z-index:2;font:inherit;color:#fff;background:#1a1512d9;border:0;border-radius:20px;padding:10px 18px 11px;width:max-content;max-width:min(320px,calc(100vw - 54px));text-align:center;text-wrap:balance;opacity:0;visibility:hidden;transition:opacity .14s,visibility .14s;cursor:pointer;touch-action:manipulation}
+#label::after{content:"";position:absolute;left:var(--l,50%);top:100%;width:2px;height:var(--d,24px);background:#fff;opacity:.85;pointer-events:none}
+#label>*{display:block;line-height:1.3}#label b{font-size:17px}#label span{font-size:16px;font-weight:500}#label i{font-style:normal;font-size:14px;margin-top:4px;opacity:.7}#label span:empty,#label i[hidden]{display:none}#label.plain{cursor:default}
+#label.on{opacity:1;visibility:visible}
+#card{position:fixed;z-index:3;left:50%;top:calc(18px + env(safe-area-inset-top));width:min(350px,calc(100vw - 28px));background:#fbf6ec;color:#2a211a;border-radius:16px;padding:16px 18px 14px;box-shadow:0 10px 40px #0006;transform:translate(-50%,-140%);transition:transform .3s cubic-bezier(.2,.9,.3,1);visibility:hidden}
+#card.on{transform:translate(-50%,0);visibility:visible}
+#card h2{font-size:21px;line-height:1.15;padding-right:36px}
+#card p{margin-top:4px;font-size:16px}
+#c-by{opacity:.62;font-size:14px!important}
+#c-link{display:inline-block;margin-top:10px;color:#fff;background:#2a211a;border-radius:20px;padding:9px 16px;text-decoration:none;font-size:15px}
+#c-link[hidden]{display:none}
+#c-close{position:absolute;right:6px;top:6px;width:42px;height:42px;border:0;background:none;font:400 24px/1 system-ui;color:#2a211a;cursor:pointer}
+#ring{position:fixed;left:-46px;top:-46px;width:92px;height:92px;border:2px solid #fff6;border-radius:50%;pointer-events:none;opacity:0;transition:opacity .15s}
+#ring.on{opacity:1}
+#knob{position:absolute;left:24px;top:24px;width:40px;height:40px;border-radius:50%;background:#fff8}
+#toast{position:fixed;left:50%;top:calc(20px + env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 90px));z-index:2;background:#fbf6ec;color:#2a211a;border-radius:18px;padding:10px 20px 11px;text-align:center;box-shadow:0 8px 30px #0005;transition:transform .35s cubic-bezier(.2,.9,.3,1);pointer-events:none;box-sizing:border-box;width:max-content;max-width:calc(100vw - 28px);text-wrap:balance}#toast.on{transform:translate(-50%,0)}.timing #toast.on{transform:translate(-50%,66px)}#toast b{display:block;font-size:21px}#toast span{font-size:14px;opacity:.65}
+body:has(#airlift-note:not([hidden]),#pocket-phone .veil:not([hidden])) #toast{transform:translate(-50%,calc(-100% - 90px))!important}
+@media (max-width:620px){body:has(#airlift-note:not([hidden])) #count{opacity:0!important}}
+</style>
+</head>
+<body>
+<div id="first"></div>
+<canvas id="view"></canvas>
+<div id="ring"><div id="knob"></div></div>
+<div id="hint"></div>
+<div id="toast"></div>
+<div id="slow">Still loading. Tap to try again.</div>
+<button id="label"><b></b><span></span><i>Free 3D model, open it</i></button>
+<div id="card" role="dialog"><h2 id="c-name"></h2><p id="c-line"></p><p id="c-by"></p><a id="c-link" target="_blank" rel="noopener">Open in Vault</a><button id="c-close" aria-label="Close">×</button></div>
+<script>self.unpack = self.createImageBitmap; self.createImageBitmap = undefined   // the host blocks fetching blob: addresses, which the model loader would do with it; calm.js uses it directly
+
+{ const box = document.getElementById('slow'), waits = () => !document.body.classList.contains('ready'); self.slow = () => waits() && box.classList.add('on'); addEventListener('pointerup', () => waits() && box.classList.contains('on') && location.reload());
+  let n = 0; const h = setInterval(() => { if (self.begun) return clearInterval(h); if (n++) return slow(); const s = document.createElement('script'); s.type = 'module'; s.src = 'app.js?2'; document.body.append(s); }, 8000); }      // app.js itself can stall too
+</script>
+<script type="module" src="app.js"></script>
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body></html>
