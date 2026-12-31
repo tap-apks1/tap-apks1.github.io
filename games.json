@@ -1965,5 +1965,29 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Japa Apocalypse",
+    "cat": "Action, puzzle",
+    "size": "152,52M",
+    "version": "1.0",
+    "desc": "Full Story Game",
+    "icon": "covers\/japa-apocalypse.jpg",
+    "shots": [
+      "screenshots\/japa-apocalypse-6b1c1109.jpg",
+      "screenshots\/japa-apocalypse-fc39c74a.jpg",
+      "screenshots\/japa-apocalypse-65dfe912.jpg",
+      "screenshots\/japa-apocalypse-8e75fd88.jpg",
+      "screenshots\/japa-apocalypse-e63e8504.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/Yoisyo",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/Japa-Apocalypse-Verified.apk",
+    "video": "",
+    "mode": "offline",
+    "demoUrl": "",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
