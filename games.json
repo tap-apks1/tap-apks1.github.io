@@ -1939,5 +1939,31 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Inferno Volcano Escape",
+    "cat": "Action, Adventure",
+    "size": "33,42M",
+    "version": "1.1",
+    "desc": "Selamatkan diri dari bencana Gunung kerapi yang sedang meletus",
+    "icon": "covers\/inferno-volcano-escape.jpg",
+    "shots": [
+      "screenshots\/inferno-volcano-escape-48cf1985.jpg",
+      "screenshots\/inferno-volcano-escape-cf2945d3.jpg",
+      "screenshots\/inferno-volcano-escape-b576342b.jpg",
+      "screenshots\/inferno-volcano-escape-52d9cfe7.jpg",
+      "screenshots\/inferno-volcano-escape-e1bebf4d.jpg",
+      "screenshots\/inferno-volcano-escape-88b361a3.jpg",
+      "screenshots\/inferno-volcano-escape-85d862cb.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/9yKN3N",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/Inferno-Volcano-Escape-v1.1.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/inferno-volcano-escape-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
