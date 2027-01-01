@@ -2056,5 +2056,34 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "MELTLINE",
+    "cat": "Action, Fps, Shooter",
+    "size": "123,66M",
+    "version": "3.2",
+    "desc": "MELtLINE\n\nMeltline adalah game shooter tim 16 vs 16. Dua tim saling melawan untuk merebut dan mempertahankan 5 titik (A-E) di map, seperti Salt Dock, Sail Refinery, Pump Station, dan Salt Works. Tim yang berhasil menguras tiket musuh dan menahan titik lebih lama akan menang.\n\nAda kendaraan yang bisa dipakai: scout car, tank, attack heli, dan transport. Pemain spawn dari layar map, memilih class, lalu memilih titik turun.\n\nCLASS:\n1. Breaker - assault, senjata SMG\n2. Mender - medic\/support\n3. Rigger - engineer, repair tool dan roket\n4. Spotter - sniper\/scout berjubah\n\nSenjata tambahan: pistol, shotgun, dan loadout yang bisa diatur.\n\nMODE:\n- Offline Bot: main solo melawan bot, bot mengisi kedua tim.\n\nTAMPILAN:\nGrafis 3D low-poly. Karakter dibedakan dari class dan warna tim, oranye melawan biru. Name tag tampil di atas kepala dengan nama putih tebal dan chevron emas untuk tim sendiri, biru untuk musuh. HUD menampilkan FPS, titik A-E, dan status antrean kendaraan.\n\nVERSI APK:\nOffline total melawan bot dengan MOD menu aktif: God Mode, One Kill, Unlimited Ammo, Rapid Fire, No Recoil, Auto Reload, Breath, Auto Run, Slow Motion, serta pengaturan grafis, kamera, dan transparansi tombol.",
+    "icon": "covers\/meltline.jpg",
+    "shots": [
+      "screenshots\/meltline-b54766c3.jpg",
+      "screenshots\/meltline-dd4552f4.jpg",
+      "screenshots\/meltline-670204c7.jpg",
+      "screenshots\/meltline-afbebccd.jpg",
+      "screenshots\/meltline-6d76095a.jpg",
+      "screenshots\/meltline-178f7878.jpg",
+      "screenshots\/meltline-9c09d07c.jpg",
+      "screenshots\/meltline-d9387d7e.jpg",
+      "screenshots\/meltline-46110122.jpg",
+      "screenshots\/meltline-c4035803.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/meltline",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/Meltline-v3.2.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/meltline-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/meltline\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]

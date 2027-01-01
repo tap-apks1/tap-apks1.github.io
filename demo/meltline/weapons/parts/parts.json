@@ -1,0 +1,1213 @@
+{
+ "schema": 1,
+ "note": "metres, glTF axes, space of the gun file (first person) or of hand_r (figures)",
+ "guns": {
+  "norr": {
+   "file": "parts/parts_norr.glb",
+   "world": "parts/parts_world_norr.glb",
+   "parts": {
+    "opt_iron": {
+     "node": "opt_iron",
+     "triangles": 380,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        24829,
+        3778
+       ],
+       [
+        29567,
+        128
+       ],
+       [
+        29759,
+        128
+       ]
+      ],
+      "triangles": 4034,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "worldTriangles": []
+    },
+    "opt_frame": {
+     "node": "opt_frame",
+     "triangles": 306,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        24829,
+        3778
+       ],
+       [
+        29567,
+        128
+       ],
+       [
+        29759,
+        128
+       ]
+      ],
+      "triangles": 4034,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "windowToStartGlass": 1.55,
+     "worldTriangles": []
+    },
+    "opt_2x": {
+     "node": "opt_2x",
+     "triangles": 1230,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        2861,
+        871
+       ],
+       [
+        3743,
+        355
+       ],
+       [
+        24829,
+        3778
+       ],
+       [
+        29503,
+        384
+       ]
+      ],
+      "triangles": 5388,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "reticle": "dot at the middle of the glass along sight_eye -> sight_front (unchanged nodes); two side strokes are not modelled",
+     "openingDeg": 6.84,
+     "startOpeningDeg": 6.33,
+     "worldTriangles": [
+      184,
+      60
+     ]
+    },
+    "opt_35x": {
+     "node": "opt_35x",
+     "triangles": 2474,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        24829,
+        3778
+       ],
+       [
+        29567,
+        128
+       ],
+       [
+        29759,
+        128
+       ]
+      ],
+      "triangles": 4034,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "worldTriangles": [
+      108,
+      60
+     ]
+    },
+    "muz_suppressor": {
+     "node": "muz_suppressor",
+     "triangles": 1728,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.094,
+      -0.8344
+     ],
+     "muzzleWorld": [
+      -0.627,
+      -0.465,
+      0.44
+     ],
+     "worldTriangles": [
+      136,
+      48
+     ]
+    },
+    "muz_brake": {
+     "node": "muz_brake",
+     "triangles": 1180,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.094,
+      -0.7044
+     ],
+     "worldTriangles": []
+    },
+    "bar_long": {
+     "node": "bar_long",
+     "triangles": 804,
+     "rides": "",
+     "muzzleShift": -0.1,
+     "muzzleShiftWorld": [
+      -0.0752,
+      -0.0504,
+      0.0426
+     ],
+     "worldTriangles": [
+      60,
+      24
+     ]
+    },
+    "bar_short": {
+     "node": "bar_short",
+     "triangles": 672,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        17337,
+        912
+       ],
+       [
+        18294,
+        1
+       ],
+       [
+        18296,
+        1
+       ],
+       [
+        18302,
+        3
+       ],
+       [
+        18309,
+        9
+       ],
+       [
+        18334,
+        44
+       ],
+       [
+        18381,
+        1
+       ],
+       [
+        18401,
+        1
+       ],
+       [
+        18411,
+        27
+       ],
+       [
+        18454,
+        1
+       ],
+       [
+        18472,
+        8
+       ],
+       [
+        18506,
+        1
+       ],
+       [
+        18573,
+        15
+       ],
+       [
+        18608,
+        4
+       ],
+       [
+        18619,
+        3
+       ],
+       [
+        18657,
+        1
+       ],
+       [
+        18662,
+        1
+       ],
+       [
+        18669,
+        264
+       ]
+      ],
+      "triangles": 1297,
+      "nodes": []
+     },
+     "muzzleShift": 0.0544,
+     "muzzleShiftWorld": [
+      0.0409,
+      0.0274,
+      -0.0231
+     ],
+     "worldTriangles": []
+    },
+    "und_laser": {
+     "node": "und_laser",
+     "triangles": 1104,
+     "rides": "",
+     "lens": [
+      -0.07,
+      0.092,
+      -0.3775
+     ],
+     "lensWorld": [
+      -0.2441,
+      -0.2927,
+      0.2468
+     ],
+     "beamWorld": [
+      -0.7516,
+      -0.5038,
+      0.4255
+     ],
+     "worldTriangles": [
+      26
+     ]
+    },
+    "und_bipod": {
+     "node": "und_bipod",
+     "triangles": 1384,
+     "rides": "",
+     "worldTriangles": [
+      88,
+      16
+     ]
+    },
+    "mag_big": {
+     "node": "mag_big",
+     "triangles": 1056,
+     "rides": "magazine",
+     "worldTriangles": []
+    },
+    "mag_quick": {
+     "node": "mag_quick",
+     "triangles": 144,
+     "rides": "magazine",
+     "worldTriangles": []
+    }
+   },
+   "bodyTriangles": 30407
+  },
+  "tess": {
+   "file": "parts/parts_tess.glb",
+   "world": "parts/parts_world_tess.glb",
+   "parts": {
+    "opt_iron": {
+     "node": "opt_iron",
+     "triangles": 380,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        14550,
+        1580
+       ]
+      ],
+      "triangles": 1580,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "worldTriangles": []
+    },
+    "opt_frame": {
+     "node": "opt_frame",
+     "triangles": 306,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        14550,
+        1580
+       ]
+      ],
+      "triangles": 1580,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "windowToStartGlass": 1.55,
+     "worldTriangles": []
+    },
+    "opt_2x": {
+     "node": "opt_2x",
+     "triangles": 1230,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        14550,
+        1580
+       ]
+      ],
+      "triangles": 1580,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "reticle": "dot at the middle of the glass along sight_eye -> sight_front (unchanged nodes); two side strokes are not modelled",
+     "openingDeg": 4.6,
+     "startOpeningDeg": 4.26,
+     "worldTriangles": [
+      184,
+      60
+     ]
+    },
+    "opt_35x": {
+     "node": "opt_35x",
+     "triangles": 2474,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        14550,
+        1580
+       ]
+      ],
+      "triangles": 1580,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "worldTriangles": [
+      108,
+      60
+     ]
+    },
+    "muz_suppressor": {
+     "node": "muz_suppressor",
+     "triangles": 1696,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.1012,
+      -0.8009
+     ],
+     "muzzleWorld": [
+      -0.5994,
+      -0.4461,
+      0.4322
+     ],
+     "worldTriangles": [
+      136,
+      48
+     ]
+    },
+    "muz_brake": {
+     "node": "muz_brake",
+     "triangles": 1180,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.1012,
+      -0.7109
+     ],
+     "worldTriangles": []
+    },
+    "bar_long": {
+     "node": "bar_long",
+     "triangles": 804,
+     "rides": "",
+     "muzzleShift": -0.1,
+     "muzzleShiftWorld": [
+      -0.0752,
+      -0.0504,
+      0.0426
+     ],
+     "worldTriangles": [
+      60,
+      24
+     ]
+    },
+    "bar_short": {
+     "node": "bar_short",
+     "triangles": 672,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        196,
+        28
+       ],
+       [
+        10630,
+        420
+       ],
+       [
+        16156,
+        9
+       ],
+       [
+        16169,
+        8
+       ],
+       [
+        16183,
+        7
+       ],
+       [
+        16196,
+        6
+       ],
+       [
+        16228,
+        9
+       ],
+       [
+        16241,
+        8
+       ],
+       [
+        16255,
+        7
+       ],
+       [
+        16268,
+        6
+       ]
+      ],
+      "triangles": 508,
+      "nodes": []
+     },
+     "muzzleShift": 0.0459,
+     "muzzleShiftWorld": [
+      0.0345,
+      0.0231,
+      -0.0195
+     ],
+     "worldTriangles": []
+    },
+    "und_laser": {
+     "node": "und_laser",
+     "triangles": 1104,
+     "rides": "",
+     "lens": [
+      -0.042,
+      0.092,
+      -0.4744
+     ],
+     "lensWorld": [
+      -0.333,
+      -0.3186,
+      0.2868
+     ],
+     "beamWorld": [
+      -0.7516,
+      -0.5038,
+      0.4255
+     ],
+     "worldTriangles": [
+      26
+     ]
+    },
+    "und_bipod": {
+     "node": "und_bipod",
+     "triangles": 1384,
+     "rides": "",
+     "worldTriangles": [
+      88,
+      16
+     ]
+    },
+    "mag_big": {
+     "node": "mag_big",
+     "triangles": 1056,
+     "rides": "magazine",
+     "worldTriangles": []
+    },
+    "mag_quick": {
+     "node": "mag_quick",
+     "triangles": 144,
+     "rides": "magazine",
+     "worldTriangles": []
+    }
+   },
+   "bodyTriangles": 17254
+  },
+  "ar": {
+   "file": "parts/parts_ar.glb",
+   "world": "parts/parts_world_ar.glb",
+   "parts": {
+    "opt_iron": {
+     "node": "opt_iron",
+     "triangles": 380,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        12324,
+        4116
+       ]
+      ],
+      "triangles": 4116,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "worldTriangles": []
+    },
+    "opt_frame": {
+     "node": "opt_frame",
+     "triangles": 306,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        12324,
+        4116
+       ]
+      ],
+      "triangles": 4116,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "windowToStartGlass": 1.55,
+     "worldTriangles": []
+    },
+    "opt_2x": {
+     "node": "opt_2x",
+     "triangles": 1230,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        12324,
+        4116
+       ]
+      ],
+      "triangles": 4116,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "reticle": "dot at the middle of the glass along sight_eye -> sight_front (unchanged nodes); two side strokes are not modelled",
+     "openingDeg": 5.41,
+     "startOpeningDeg": 5.01,
+     "worldTriangles": [
+      184,
+      60
+     ]
+    },
+    "opt_35x": {
+     "node": "opt_35x",
+     "triangles": 2474,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        12324,
+        4116
+       ]
+      ],
+      "triangles": 4116,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "worldTriangles": [
+      108,
+      60
+     ]
+    },
+    "muz_suppressor": {
+     "node": "muz_suppressor",
+     "triangles": 1696,
+     "rides": "recoil",
+     "muzzle": [
+      0.0,
+      0.1051,
+      -0.7431
+     ],
+     "muzzleWorld": [
+      -0.5547,
+      -0.416,
+      0.4112
+     ],
+     "worldTriangles": [
+      136,
+      48
+     ]
+    },
+    "muz_brake": {
+     "node": "muz_brake",
+     "triangles": 1180,
+     "rides": "recoil",
+     "muzzle": [
+      0.0,
+      0.1051,
+      -0.6531
+     ],
+     "worldTriangles": []
+    },
+    "bar_long": {
+     "node": "bar_long",
+     "triangles": 804,
+     "rides": "recoil",
+     "muzzleShift": -0.1,
+     "muzzleShiftWorld": [
+      -0.0752,
+      -0.0504,
+      0.0426
+     ],
+     "worldTriangles": [
+      60,
+      24
+     ]
+    },
+    "bar_short": {
+     "node": "bar_short",
+     "triangles": 672,
+     "rides": "recoil",
+     "hide": {
+      "bodyTriangleRanges": [],
+      "triangles": 352,
+      "nodes": [],
+      "more": {
+       "recoil": [
+        [
+         2880,
+         320
+        ],
+        [
+         3232,
+         32
+        ]
+       ]
+      }
+     },
+     "muzzleShift": 0.0441,
+     "muzzleShiftWorld": [
+      0.0332,
+      0.0222,
+      -0.0188
+     ],
+     "worldTriangles": []
+    },
+    "und_laser": {
+     "node": "und_laser",
+     "triangles": 1104,
+     "rides": "",
+     "lens": [
+      -0.046,
+      0.092,
+      -0.3644
+     ],
+     "lensWorld": [
+      -0.248,
+      -0.2664,
+      0.2402
+     ],
+     "beamWorld": [
+      -0.7516,
+      -0.5038,
+      0.4255
+     ],
+     "worldTriangles": [
+      26
+     ]
+    },
+    "und_knob": {
+     "node": "und_knob",
+     "triangles": 828,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        2076,
+        48
+       ],
+       [
+        2160,
+        48
+       ],
+       [
+        2244,
+        1700
+       ],
+       [
+        3968,
+        24
+       ]
+      ],
+      "triangles": 1820,
+      "nodes": []
+     },
+     "worldTriangles": []
+    },
+    "und_wedge": {
+     "node": "und_wedge",
+     "triangles": 328,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        2076,
+        48
+       ],
+       [
+        2160,
+        48
+       ],
+       [
+        2244,
+        1700
+       ],
+       [
+        3968,
+        24
+       ]
+      ],
+      "triangles": 1820,
+      "nodes": []
+     },
+     "worldTriangles": []
+    },
+    "und_bipod": {
+     "node": "und_bipod",
+     "triangles": 1384,
+     "rides": "recoil",
+     "worldTriangles": [
+      88,
+      16
+     ]
+    },
+    "mag_big": {
+     "node": "mag_big",
+     "triangles": 316,
+     "rides": "magazine",
+     "worldTriangles": []
+    },
+    "mag_quick": {
+     "node": "mag_quick",
+     "triangles": 116,
+     "rides": "magazine",
+     "worldTriangles": []
+    }
+   },
+   "bodyTriangles": 18180
+  },
+  "smg": {
+   "file": "parts/parts_smg.glb",
+   "world": "parts/parts_world_smg.glb",
+   "parts": {
+    "opt_iron": {
+     "node": "opt_iron",
+     "triangles": 380,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        15424,
+        3712
+       ]
+      ],
+      "triangles": 3712,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "worldTriangles": []
+    },
+    "opt_frame": {
+     "node": "opt_frame",
+     "triangles": 306,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        15424,
+        3712
+       ]
+      ],
+      "triangles": 3712,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "windowToStartGlass": 1.55,
+     "worldTriangles": []
+    },
+    "opt_2x": {
+     "node": "opt_2x",
+     "triangles": 1230,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        15424,
+        3712
+       ]
+      ],
+      "triangles": 3712,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "reticle": "dot at the middle of the glass along sight_eye -> sight_front (unchanged nodes); two side strokes are not modelled",
+     "openingDeg": 3.15,
+     "startOpeningDeg": 2.91,
+     "worldTriangles": [
+      184,
+      60
+     ]
+    },
+    "muz_suppressor": {
+     "node": "muz_suppressor",
+     "triangles": 1728,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.1223,
+      -0.5738
+     ],
+     "muzzleWorld": [
+      -0.4219,
+      -0.3259,
+      0.3547
+     ],
+     "worldTriangles": [
+      136,
+      48
+     ]
+    },
+    "muz_brake": {
+     "node": "muz_brake",
+     "triangles": 1180,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.1223,
+      -0.4838
+     ],
+     "worldTriangles": []
+    },
+    "bar_long": {
+     "node": "bar_long",
+     "triangles": 804,
+     "rides": "",
+     "muzzleShift": -0.1,
+     "muzzleShiftWorld": [
+      -0.0752,
+      -0.0504,
+      0.0426
+     ],
+     "worldTriangles": [
+      60,
+      24
+     ]
+    },
+    "bar_short": {
+     "node": "bar_short",
+     "triangles": 672,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        1730,
+        100
+       ],
+       [
+        1834,
+        1
+       ],
+       [
+        1836,
+        151
+       ],
+       [
+        1990,
+        1
+       ],
+       [
+        1992,
+        135
+       ],
+       [
+        2130,
+        1
+       ],
+       [
+        2132,
+        60
+       ],
+       [
+        2195,
+        55
+       ],
+       [
+        2304,
+        72
+       ],
+       [
+        2412,
+        36
+       ]
+      ],
+      "triangles": 612,
+      "nodes": []
+     },
+     "muzzleShift": 0.0438,
+     "muzzleShiftWorld": [
+      0.0329,
+      0.0221,
+      -0.0187
+     ],
+     "worldTriangles": []
+    },
+    "und_laser": {
+     "node": "und_laser",
+     "triangles": 1104,
+     "rides": "",
+     "lens": [
+      -0.046,
+      0.118,
+      -0.2493
+     ],
+     "lensWorld": [
+      -0.153,
+      -0.2013,
+      0.2147
+     ],
+     "beamWorld": [
+      -0.7516,
+      -0.5038,
+      0.4255
+     ],
+     "worldTriangles": [
+      26
+     ]
+    },
+    "mag_big": {
+     "node": "mag_big",
+     "triangles": 712,
+     "rides": "magazine",
+     "worldTriangles": []
+    },
+    "mag_quick": {
+     "node": "mag_quick",
+     "triangles": 144,
+     "rides": "magazine",
+     "worldTriangles": []
+    }
+   },
+   "bodyTriangles": 20460
+  },
+  "shotgun": {
+   "file": "parts/parts_shotgun.glb",
+   "world": "parts/parts_world_shotgun.glb",
+   "parts": {
+    "opt_frame": {
+     "node": "opt_frame",
+     "triangles": 306,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        13848,
+        3812
+       ]
+      ],
+      "triangles": 3812,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "windowToStartGlass": 1.55,
+     "worldTriangles": []
+    },
+    "und_laser": {
+     "node": "und_laser",
+     "triangles": 1104,
+     "rides": "",
+     "lens": [
+      -0.052,
+      0.102,
+      -0.5593
+     ],
+     "lensWorld": [
+      -0.3878,
+      -0.3668,
+      0.3324
+     ],
+     "beamWorld": [
+      -0.7516,
+      -0.5038,
+      0.4255
+     ],
+     "worldTriangles": [
+      26
+     ]
+    },
+    "mag_big": {
+     "node": "mag_big",
+     "triangles": 1000,
+     "rides": "",
+     "worldTriangles": []
+    }
+   },
+   "bodyTriangles": 19088
+  },
+  "bolt": {
+   "file": "parts/parts_bolt.glb",
+   "world": "parts/parts_world_bolt.glb",
+   "parts": {
+    "opt_35x": {
+     "node": "opt_35x",
+     "triangles": 2474,
+     "rides": "",
+     "hide": {
+      "bodyTriangleRanges": [
+       [
+        17482,
+        7604
+       ]
+      ],
+      "triangles": 7604,
+      "nodes": [
+       "lens"
+      ]
+     },
+     "worldTriangles": [
+      108,
+      60
+     ]
+    },
+    "muz_suppressor": {
+     "node": "muz_suppressor",
+     "triangles": 1696,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.1112,
+      -1.0469
+     ],
+     "muzzleWorld": [
+      -0.781,
+      -0.5673,
+      0.546
+     ],
+     "worldTriangles": [
+      136,
+      48
+     ]
+    },
+    "bar_long": {
+     "node": "bar_long",
+     "triangles": 804,
+     "rides": "",
+     "muzzleShift": -0.1,
+     "muzzleShiftWorld": [
+      -0.0752,
+      -0.0504,
+      0.0426
+     ],
+     "worldTriangles": [
+      60,
+      24
+     ]
+    },
+    "und_bipod": {
+     "node": "und_bipod",
+     "triangles": 1384,
+     "rides": "",
+     "worldTriangles": [
+      88,
+      16
+     ]
+    }
+   },
+   "bodyTriangles": 26290
+  },
+  "pistol": {
+   "file": "parts/parts_pistol.glb",
+   "world": "parts/parts_world_pistol.glb",
+   "parts": {
+    "muz_suppressor": {
+     "node": "muz_suppressor",
+     "triangles": 1696,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.0734,
+      -0.3688
+     ],
+     "muzzleWorld": [
+      -0.2838,
+      -0.2361,
+      0.2233
+     ],
+     "worldTriangles": [
+      136,
+      48
+     ]
+    },
+    "muz_brake": {
+     "node": "muz_brake",
+     "triangles": 1180,
+     "rides": "",
+     "muzzle": [
+      0.0,
+      0.0734,
+      -0.2988
+     ],
+     "worldTriangles": []
+    },
+    "und_laser": {
+     "node": "und_laser",
+     "triangles": 1104,
+     "rides": "",
+     "lens": [
+      -0.034,
+      0.066,
+      -0.1789
+     ],
+     "lensWorld": [
+      -0.124,
+      -0.1703,
+      0.1372
+     ],
+     "beamWorld": [
+      -0.7516,
+      -0.5038,
+      0.4255
+     ],
+     "worldTriangles": [
+      26
+     ]
+    },
+    "mag_big": {
+     "node": "mag_big",
+     "triangles": 356,
+     "rides": "",
+     "worldTriangles": []
+    },
+    "mag_quick": {
+     "node": "mag_quick",
+     "triangles": 144,
+     "rides": "",
+     "worldTriangles": []
+    }
+   },
+   "bodyTriangles": 10182
+  }
+ }
+}
