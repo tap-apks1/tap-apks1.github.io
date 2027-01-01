@@ -1,0 +1,94 @@
+{
+ "what": "Magazine of the rifles during a reload. `box`: corners of the magazine in the space of hand_r's rifle axes (turn `axes`, zero `zero` in hand_r). `hand`: place of the MIDDLE of that box and turn of the rifle axes in hand_l, constant while it is carried. Times in shares of the time until it sits (0.72 of the clip).",
+ "loose": 0.24,
+ "away": 0.57,
+ "new": 0.65,
+ "sits": 1.0,
+ "axes": [
+  0.46674,
+  -0.26335,
+  -0.37984,
+  0.75401
+ ],
+ "zero": [
+  -0.03061,
+  -0.07062,
+  0.0
+ ],
+ "norrhalt": {
+  "box": [
+   [
+    -0.0245,
+    -0.0065,
+    0.1285
+   ],
+   [
+    0.0245,
+    0.0315,
+    0.5155
+   ]
+  ],
+  "middle": [
+   0.0,
+   0.0125,
+   0.322
+  ],
+  "hand": {
+   "place": [
+    0.05484,
+    -0.10482,
+    0.02953
+   ],
+   "turn": [
+    0.36595,
+    -0.13021,
+    0.91532,
+    0.10641
+   ]
+  }
+ },
+ "tesseral": {
+  "box": [
+   [
+    -0.0245,
+    0.0455,
+    0.1525
+   ],
+   [
+    0.0245,
+    0.1015,
+    0.2945
+   ]
+  ],
+  "middle": [
+   0.0,
+   0.0735,
+   0.2235
+  ],
+  "hand": {
+   "place": [
+    0.02301,
+    -0.09893,
+    -0.00369
+   ],
+   "turn": [
+    0.36595,
+    -0.13021,
+    0.91532,
+    0.10641
+   ]
+  }
+ },
+ "shared": {
+  "place": [
+   0.055,
+   -0.06,
+   0.0
+  ],
+  "port": [
+   0.069,
+   0.033,
+   0.001
+  ]
+ }
+}
