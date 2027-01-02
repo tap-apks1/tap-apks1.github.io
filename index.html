@@ -143,6 +143,19 @@ main{max-width:920px;padding:18px 16px 64px}
 .infobtn{background:var(--glass);border:1px solid var(--line)}
 footer{color:#64748f;padding:30px}
 .empty{background:var(--glass);border:1px dashed var(--line);border-radius:var(--r)}
+
+/* Developer dialog premium */
+.devcard{max-width:400px;border-radius:26px;padding:26px 22px 22px;background:linear-gradient(180deg,rgba(24,36,62,.97),rgba(10,16,30,.97));border:1px solid rgba(255,255,255,.13);box-shadow:0 30px 70px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.08);text-align:center}
+.devcard h2{font-size:13px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:#7d90b5;margin:0 0 6px}
+.devname{font-size:26px;font-weight:900;letter-spacing:-.5px;background:linear-gradient(90deg,#4ade80,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.devabout{color:#aebbd6;font-size:14px;line-height:1.55;margin:8px auto 20px;max-width:300px}
+.soc{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:0}
+.soc a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:17px 10px 14px;border-radius:18px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.1);color:#eef2ff;text-decoration:none;font-weight:750;font-size:14.5px;transition:all .15s}
+.soc a:hover{border-color:rgba(56,189,248,.55);background:rgba(56,189,248,.09);transform:translateY(-1px)}
+.soc a:active{transform:scale(.97)}
+.soc svg{display:block}
+.devclose{width:100%;margin-top:18px;padding:14px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.06);color:#eef2ff;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit}
+.devclose:active{transform:scale(.99)}
 </style></head><body>
 <header><div class="hwrap"><img class="logo" src="favicon.png" alt="YakuGames"><div><h1>Yaku<span>Games</span></h1><div class="tag">Download Game Android Offline &amp; Online • Gratis</div></div><button class="infobtn" onclick="showDev()" aria-label="Info Developer" title="Info Developer">ⓘ</button></div></header>
 <main id="app"></main>
@@ -421,12 +434,23 @@ function socIcon(label,url){const t=(label+' '+url).toLowerCase();
  if(t.includes('telegram')||t.includes('t.me'))return '✈️';if(t.includes('facebook'))return '👍';
  if(t.includes('twitter')||t.includes('x.com'))return '𝕏';if(t.includes('github'))return '🐙';
  if(t.includes('discord'))return '🎮';return '🔗'}
+function socSvg(label,url){const t=(label+' '+url).toLowerCase();const a='width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"';
+ if(t.includes('tiktok'))return '<svg '+a+' style="color:#f2f5ff"><path d="M9 12a4 4 0 1 0 4 4V4c.6 2.5 2.4 4.4 5 5"/></svg>';
+ if(t.includes('youtube'))return '<svg '+a+' style="color:#ff5a5a"><rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg>';
+ if(t.includes('telegram')||t.includes('t.me'))return '<svg '+a+' style="color:#38bdf8"><path d="M21 3L10.5 13.5"/><path d="M21 3l-6.8 18-3.7-7.5L3 9.8z"/></svg>';
+ if(t.includes('whatsapp')||t.includes('wa.me')||t.includes('wa.link'))return '<svg '+a+' style="color:#4ade80"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9 9.5c.5 2.5 3 5 5.5 5.5l1.5-1.5 2.5 1c-.3 1.7-1.5 2.5-3 2.3C10.5 16 7.5 13 6.7 8.5 6.5 7 7.3 5.8 9 5.5l1 2.5z" fill="currentColor" stroke="none" transform="scale(.82) translate(2.4 2.4)"/></svg>';
+ return '<svg '+a+' style="color:#a78bfa"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.6 4 5.7 4 9s-1.3 6.4-4 9c-2.7-2.6-4-5.7-4-9s1.3-6.4 4-9z"/></svg>'}
+function socName(label,url){const t=(label+' '+url).toLowerCase();
+ if(t.includes('tiktok'))return 'TikTok';if(t.includes('youtube'))return 'YouTube';
+ if(t.includes('telegram')||t.includes('t.me'))return 'Telegram';
+ if(t.includes('whatsapp')||t.includes('wa.me')||t.includes('wa.link'))return 'WhatsApp';
+ return label||'Link'}
 function showDev(){
  const d=DEVELOPER||{};const socs=(d.socials||[]).filter(x=>x&&x.url);
- document.getElementById('devCard').innerHTML='<h2>ℹ️ Developer</h2>'
- +(d.developerName?'<div style="font-size:17px;font-weight:800;color:#4ade80">'+esc(d.developerName)+'</div>':'')
- +(d.about?'<p class="about">'+esc(d.about)+'</p>':'')
- +(socs.length?'<div class="soc">'+socs.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener"><span style="font-size:21px">'+socIcon(x.label||'',x.url)+'</span><span>'+esc(x.label||x.url)+'</span><span style="margin-left:auto;color:#5f7299">›</span></a>').join('')+'</div>'
+ document.getElementById('devCard').innerHTML='<h2>Developer</h2>'
+ +'<div class="devname">'+esc(d.developerName||'Nexora Games')+'</div>'
+ +'<p class="devabout">Download game Android offline &amp; MOD, gratis dan tanpa ribet.</p>'
+ +(socs.length?'<div class="soc">'+socs.map(x=>'<a href="'+esc(x.url)+'" target="_blank" rel="noopener">'+socSvg(x.label||'',x.url)+'<span>'+esc(socName(x.label||'',x.url))+'</span></a>').join('')+'</div>'
   :'<div class="devempty">Developer belum menambahkan akun sosmed.</div>')
  +'<button class="devclose" onclick="document.getElementById(\'dev\').style.display=\'none\'">Tutup</button>';
  document.getElementById('dev').style.display='grid';
