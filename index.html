@@ -401,35 +401,8 @@ function closeDemo(force){const box=document.getElementById('demo');
  route();}
 async function shareGame(s){const g=s?GAMES.find(x=>slug(x)===s):window.__cur;if(!g)return;
  const url=location.origin+location.pathname.replace(/index\.html$/,'')+'#/game/'+slug(g);
- const text=g.name+' \u2014 YakuGames';
- try{if(navigator.share){await navigator.share({title:g.name+' \u2014 YakuGames',text:text,url:url});return}}catch(e){if(e&&e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text+'\n'+url);alert('Link halaman game disalin!')}catch(e){prompt('Salin link halaman game ini:',url)}}
-function detail(g){
- window.__cur=g;
- document.title=g.name+' — YakuGames';
- const shots=(g.shots||[]).map(x=>'<img loading="lazy" src="'+esc(x)+'" alt="screenshot" onclick="zoom(this.src)">').join('');
- const dl=g.download?'<a class="dl" href="'+esc(g.download)+'">UNDUH'+(g.size?' ('+esc(g.size)+')':'')+'</a>'
-   :'<a class="dl off" href="#">Link download belum tersedia</a>';
- app.innerHTML='<a class="back" href="#/">‹ Kembali</a>'
- +'<div class="dhead">'+iconHtml(g,'dicon')+'<div><div class="dname">'+esc(g.name)+'</div>'
- +'<div class="meta">'+esc(meta(g))+'</div>'+badgeHtml(g)+'</div></div>'
- +dl
- +'<button class="share" onclick="shareGame()"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-4px;margin-right:8px\"><circle cx=\"18\" cy=\"5\" r=\"3\"></circle><circle cx=\"6\" cy=\"12\" r=\"3\"></circle><circle cx=\"18\" cy=\"19\" r=\"3\"></circle><line x1=\"8.6\" y1=\"13.5\" x2=\"15.4\" y2=\"17.5\"></line><line x1=\"15.4\" y1=\"6.5\" x2=\"8.6\" y2=\"10.5\"></line></svg>Bagikan Link Halaman Game</button>'
- +demoHtml(g)
- +videoHtml(g)
- +(shots?'<div class="sec">Screenshot</div><div class="shots">'+shots+'</div>':'')
- +(g.desc?'<div class="sec">Tentang game ini</div><p class="desc">'+esc(g.desc)+'</p>':'')
- +'<div class="sec">Info</div><table class="info">'
- +'<tr><td>Versi</td><td>'+esc(ver(g)||'-')+'</td></tr>'
- +'<tr><td>Ukuran</td><td>'+esc(g.size||'-')+'</td></tr>'
- +'<tr><td>Kategori</td><td>'+esc(g.cat||'-')+'</td></tr>'
- +'<tr><td>Mode</td><td>'+modeLabel(g)+'</td></tr>'
- +((g.creator||g.kredit||g.credit)?'<tr><td>Credit</td><td>'+esc(g.creator||g.kredit||g.credit)+'</td></tr>':'')
- +((g.creatorUrl||g.source||g.sourceUrl)?'<tr><td>Source</td><td><a href="'+esc(g.creatorUrl||g.source||g.sourceUrl)+'" target="_blank" rel="noopener">Source</a></td></tr>':'')
- +'<tr><td>Pengembang</td><td>'+esc(g.developer||g.pengembang||'Yaku')+'</td></tr>'
- +'</table>';
- window.scrollTo(0,0);
-}
+ try{if(navigator.share){await navigator.share({url:url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(url);alert('Link halaman game disalin!')}catch(e){prompt('Salin link halaman game ini:',url)}}
 function socIcon(label,url){const t=(label+' '+url).toLowerCase();
  if(t.includes('instagram'))return '📸';if(t.includes('tiktok'))return '🎵';
  if(t.includes('youtube'))return '▶️';if(t.includes('whatsapp')||t.includes('wa.me'))return '💬';
