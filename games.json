@@ -1,27 +1,5 @@
 [
   {
-    "name": "Virtual Drumming OFFLINE",
-    "cat": "tools",
-    "size": "40 MB",
-    "version": "1.0.0",
-    "desc": "Drum virtual lengkap versi offline total. Semua pilihan drum set, sound kit, custom drums, drum machine, dan virtual piano bisa dibuka tanpa internet. Cocok buat latihan drum, bikin beat, dan main musik di HP kapan saja. Ukuran 40 MB, Android 8.0 ke atas.",
-    "icon": "covers\/virtual-drumming-offline.jpg",
-    "shots": [
-      "screenshots\/virtual-drumming-offline-1.jpg",
-      "screenshots\/virtual-drumming-offline-2.jpg",
-      "screenshots\/virtual-drumming-offline-3.jpg"
-    ],
-    "download": "https:\/\/sfl.gl\/uidJBO",
-    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/virtual-drumming-offline.apk",
-    "video": "",
-    "mode": "offline",
-    "demoUrl": "demo\/virtual-drumming-offline\/index.html",
-    "demoSeconds": 30,
-    "demoEnabled": true,
-    "demoChunks": [],
-    "demoFiles": []
-  },
-  {
     "name": "No Flat Ground offline",
     "cat": "action,flatform",
     "size": "242 MB",
@@ -2114,12 +2092,6 @@
     "demoSeconds": 20,
     "demoEnabled": true,
     "demoChunks": [],
-    "demoFiles": [],
-    "creator": "@maximstark",
-    "creatorUrl": "https://opengame.io/g/wwqwrrbtyq",
-    "developer": "Nexora_Games",
-    "kredit": "@maximstark",
-    "source": "https://opengame.io/g/wwqwrrbtyq",
-    "pengembang": "Nexora_Games"
+    "demoFiles": []
   }
 ]
