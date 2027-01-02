@@ -97,8 +97,6 @@ footer{text-align:center;color:#7286ab;font-size:13px;padding:26px}
 @media(max-width:560px){.shots img{height:185px}.dicon{width:80px;height:80px}}
 .share{display:block;width:100%;text-align:center;background:linear-gradient(90deg,#0ea5e9,#7c3aed);color:#fff;border:none;cursor:pointer;font-weight:850;font-size:16.5px;padding:16px;border-radius:999px;box-shadow:0 10px 26px rgba(14,165,233,.35);margin:12px 0 6px;font-family:inherit}
 .share:active{transform:scale(.99)}
-.rowshare{margin-left:auto;flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(14,165,233,.16);border:1px solid rgba(56,189,248,.4);font-size:19px;cursor:pointer}
-.rowshare:active{transform:scale(.92)}
 </style></head><body>
 <header><div class="hwrap"><img class="logo" src="favicon.png" alt="YakuGames"><div><h1>Yaku<span>Games</span></h1><div class="tag">Download Game Android Offline &amp; Online • Gratis</div></div><button class="infobtn" onclick="showDev()" aria-label="Info Developer" title="Info Developer">ⓘ</button></div></header>
 <main id="app"></main>
@@ -133,7 +131,7 @@ function home(){
  +'<input class="search" id="q" placeholder="🔍  Cari game..." value="'+esc(query)+'">'
  +'<div class="chips">'+cats.map(c=>'<button class="chip'+(c===cat?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
  +(list.length?'<div class="list">'+list.map(g=>'<a class="row" href="#/game/'+slug(g)+'">'+iconHtml(g,'icon')
-   +'<div><div class="rname">'+esc(g.name)+'</div><div class="meta">'+esc(meta(g))+'</div>'+badgeHtml(g)+'</div><span class="rowshare" role="button" aria-label="Bagikan Link Game" title="Bagikan Link Game" onclick="event.preventDefault();event.stopPropagation();shareGame(\''+slug(g)+'\')">\U0001f517</span><div class="chev">›</div></a>').join('')+'</div>'
+   +'<div><div class="rname">'+esc(g.name)+'</div><div class="meta">'+esc(meta(g))+'</div>'+badgeHtml(g)+'</div><div class="chev">›</div></a>').join('')+'</div>'
   :'<div class="empty">Belum ada game yang cocok. Coba kata kunci lain ya!</div>');
  const q=document.getElementById('q');
  q.addEventListener('input',()=>{query=q.value.toLowerCase();const pos=q.selectionStart;home();const nq=document.getElementById('q');nq.focus();nq.setSelectionRange(pos,pos)});
@@ -356,7 +354,7 @@ function detail(g){
  +'<div class="dhead">'+iconHtml(g,'dicon')+'<div><div class="dname">'+esc(g.name)+'</div>'
  +'<div class="meta">'+esc(meta(g))+'</div>'+badgeHtml(g)+'</div></div>'
  +dl
- +'<button class="share" onclick="shareGame()">\U0001f517 Bagikan Game</button>'
+ +'<button class="share" onclick="shareGame()"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-4px;margin-right:8px\"><circle cx=\"18\" cy=\"5\" r=\"3\"></circle><circle cx=\"6\" cy=\"12\" r=\"3\"></circle><circle cx=\"18\" cy=\"19\" r=\"3\"></circle><line x1=\"8.6\" y1=\"13.5\" x2=\"15.4\" y2=\"17.5\"></line><line x1=\"15.4\" y1=\"6.5\" x2=\"8.6\" y2=\"10.5\"></line></svg>Bagikan Link Halaman Game</button>'
  +demoHtml(g)
  +videoHtml(g)
  +(shots?'<div class="sec">📸 Screenshot</div><div class="shots">'+shots+'</div>':'')
