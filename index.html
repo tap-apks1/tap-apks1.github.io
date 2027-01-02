@@ -97,6 +97,52 @@ footer{text-align:center;color:#7286ab;font-size:13px;padding:26px}
 @media(max-width:560px){.shots img{height:185px}.dicon{width:80px;height:80px}}
 .share{display:block;width:100%;text-align:center;background:linear-gradient(90deg,#0ea5e9,#7c3aed);color:#fff;border:none;cursor:pointer;font-weight:850;font-size:16.5px;padding:16px;border-radius:999px;box-shadow:0 10px 26px rgba(14,165,233,.35);margin:12px 0 6px;font-family:inherit}
 .share:active{transform:scale(.99)}
+
+/* YakuGames Premium */
+:root{--bg:#060a13;--glass:rgba(255,255,255,.055);--glass2:rgba(255,255,255,.09);--line:rgba(255,255,255,.1);--txt:#f2f5ff;--mut:#9fb0cc;--grn:#22c55e;--sky:#38bdf8;--vio:#a78bfa;--r:20px}
+body{background:var(--bg);color:var(--txt);letter-spacing:.1px}
+header{background:rgba(6,10,19,.78);border-bottom:1px solid var(--line)}
+.hwrap{max-width:920px;padding:14px 18px}
+.logo{border-radius:14px;box-shadow:0 10px 28px rgba(34,197,94,.35),inset 0 1px 0 rgba(255,255,255,.35)}
+h1{font-size:22px;font-weight:850;letter-spacing:-.3px}
+.tag{color:var(--mut)}
+main{max-width:920px;padding:18px 16px 64px}
+.hero{padding:22px 4px 16px}
+.hero h2{font-weight:900;letter-spacing:-.6px}
+.hero p{color:var(--mut);font-size:14.5px}
+.search{background:var(--glass);border:1px solid var(--line);padding:15px 19px;backdrop-filter:blur(10px);transition:border-color .15s,box-shadow .15s}
+.search:focus{border-color:rgba(34,197,94,.65);box-shadow:0 0 0 4px rgba(34,197,94,.14)}
+.chips{padding:14px 2px}
+.chip{background:var(--glass);border:1px solid var(--line);padding:9px 17px;font-size:14px;transition:all .15s}
+.chip.on{background:linear-gradient(90deg,#16a34a,#22c55e);box-shadow:0 8px 20px rgba(34,197,94,.3)}
+.list{gap:12px}
+.row{background:linear-gradient(180deg,var(--glass2),var(--glass));border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.06)}
+.row:hover{border-color:rgba(34,197,94,.5);transform:translateY(-1px)}
+.icon{border-radius:17px;border:1px solid var(--line)}
+.rname{font-weight:800;letter-spacing:-.2px}
+.meta{color:var(--mut)}
+.chev{color:#64748f}
+.badge{border-radius:999px;padding:4px 11px}
+.back{color:#4ade80;padding:6px 2px 16px}
+.dhead{gap:18px;padding:6px 2px 4px}
+.dicon{border-radius:24px;box-shadow:0 16px 38px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15)}
+.dname{font-weight:900;letter-spacing:-.5px}
+.dl{border-radius:18px;padding:17px;font-size:17px;margin:22px 0 0;box-shadow:0 14px 32px rgba(34,197,94,.32),inset 0 1px 0 rgba(255,255,255,.35)}
+.share{display:block;width:100%;text-align:center;background:rgba(56,189,248,.07);color:#e8f4ff;border:1.5px solid rgba(56,189,248,.45);cursor:pointer;font-weight:800;font-size:16px;padding:15px;border-radius:18px;margin:12px 0 0;font-family:inherit;backdrop-filter:blur(10px);transition:all .15s}
+.share:hover{background:rgba(56,189,248,.14);border-color:rgba(56,189,248,.75)}
+.share:active{transform:scale(.99)}
+.try{border-radius:18px;padding:16px;margin:12px 0 0;box-shadow:0 14px 32px rgba(124,58,237,.32),inset 0 1px 0 rgba(255,255,255,.3)}
+.sec{font-size:17.5px;font-weight:850;letter-spacing:-.2px;margin:28px 2px 12px}
+.vidwrap{border-radius:var(--r);border:1px solid var(--line)}
+.shots img{border-radius:16px;border:1px solid var(--line)}
+.desc{color:#c9d4ec;line-height:1.75}
+.info{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(10px)}
+.info td{padding:14px 17px;border-bottom:1px solid rgba(255,255,255,.055)}
+.info td:first-child{color:var(--mut);font-weight:600}
+.info td:last-child{font-weight:700}
+.infobtn{background:var(--glass);border:1px solid var(--line)}
+footer{color:#64748f;padding:30px}
+.empty{background:var(--glass);border:1px dashed var(--line);border-radius:var(--r)}
 </style></head><body>
 <header><div class="hwrap"><img class="logo" src="favicon.png" alt="YakuGames"><div><h1>Yaku<span>Games</span></h1><div class="tag">Download Game Android Offline &amp; Online • Gratis</div></div><button class="infobtn" onclick="showDev()" aria-label="Info Developer" title="Info Developer">ⓘ</button></div></header>
 <main id="app"></main>
@@ -128,7 +174,7 @@ function home(){
  const cats=["Semua",...new Set(GAMES.map(g=>g.cat).filter(Boolean))];
  const list=GAMES.filter(g=>(cat==="Semua"||g.cat===cat)&&(g.name+" "+g.cat+" "+g.desc).toLowerCase().includes(query));
  app.innerHTML='<section class="hero"><h2>Game pilihan offline &amp; online,<br><span>langsung download.</span></h2><p>Klik game-nya buat lihat screenshot, deskripsi, dan download APK.</p></section>'
- +'<input class="search" id="q" placeholder="🔍  Cari game..." value="'+esc(query)+'">'
+ +'<input class="search" id="q" placeholder="Cari game..." value="'+esc(query)+'">'
  +'<div class="chips">'+cats.map(c=>'<button class="chip'+(c===cat?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
  +(list.length?'<div class="list">'+list.map(g=>'<a class="row" href="#/game/'+slug(g)+'">'+iconHtml(g,'icon')
    +'<div><div class="rname">'+esc(g.name)+'</div><div class="meta">'+esc(meta(g))+'</div>'+badgeHtml(g)+'</div><div class="chev">›</div></a>').join('')+'</div>'
@@ -143,15 +189,15 @@ function videoHtml(g){const v=String(g.video||'').trim();if(!v)return '';
  const poster=(g.shots&&g.shots[0])||g.icon||'';
  const player=yt?'<iframe src="https://www.youtube.com/embed/'+yt+'" title="Video gameplay" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>'
   :'<video controls playsinline preload="metadata"'+(poster?' poster="'+esc(poster)+'"':'')+' src="'+esc(v)+'"></video>';
- return '<div class="sec">🎬 Video Gameplay</div><div class="vidwrap">'+player+'</div>'}
+ return '<div class="sec">Video Gameplay</div><div class="vidwrap">'+player+'</div>'}
 
 function demoSecs(g){const n=parseInt(g.demoSeconds,10);return isNaN(n)?30:Math.min(60,Math.max(10,n))}
 function demoOn(g){const u=String(g.demoUrl||'').trim();return !!(u&&!/\.(apk|zip|rar|7z|bin|exe|mp4|ts)([?#]|$)/i.test(u)&&g.demoEnabled!==false&&g.demoEnabled!=='false')}
 function demoUsed(g){try{return !!localStorage.getItem('yakugames-demo-used-'+slug(g))}catch(e){return false}}
 function markDemoUsed(g){try{localStorage.setItem('yakugames-demo-used-'+slug(g),String(Date.now()))}catch(e){}}
 function demoHtml(g){if(!demoOn(g))return '';
- if(demoUsed(g))return '<button class="try used" disabled>🎮 Sudah dicoba</button>';
- return '<button class="try" onclick="openDemo()">▶ Coba Main '+demoSecs(g)+' Detik</button>'}
+ if(demoUsed(g))return '<button class="try used" disabled>Sudah dicoba</button>';
+ return '<button class="try" onclick="openDemo()">Coba Main '+demoSecs(g)+' Detik</button>'}
 let demoGame=null,demoInt=null,demoStart=0,demoLeft=0,demoEnded=false,demoLoaded=false,demoPoll=null,demoFallback=null,demoTapArmed=false,demoSawLoad=false,demoLoadGoneAt=0,demoStormAt=0,demoOpenedAt=0,demoAbort=null,demoBlobUrl='',demoDlToken=0;const demoCache={};
 function demoHintText(){const h=document.getElementById('demoHint');
  if(h&&demoGame)h.textContent=demoTapArmed?('👆 Tap layar buat mulai, timer '+demoSecs(demoGame)+' detik'):'🎮 Menunggu masuk gameplay... timer mulai saat main';}
@@ -348,7 +394,7 @@ function detail(g){
  window.__cur=g;
  document.title=g.name+' — YakuGames';
  const shots=(g.shots||[]).map(x=>'<img loading="lazy" src="'+esc(x)+'" alt="screenshot" onclick="zoom(this.src)">').join('');
- const dl=g.download?'<a class="dl" href="'+esc(g.download)+'">⬇️ Download APK'+(g.size?' ('+esc(g.size)+')':'')+'</a>'
+ const dl=g.download?'<a class="dl" href="'+esc(g.download)+'">Download APK'+(g.size?' ('+esc(g.size)+')':'')+'</a>'
    :'<a class="dl off" href="#">Link download belum tersedia</a>';
  app.innerHTML='<a class="back" href="#/">‹ Kembali</a>'
  +'<div class="dhead">'+iconHtml(g,'dicon')+'<div><div class="dname">'+esc(g.name)+'</div>'
@@ -357,9 +403,9 @@ function detail(g){
  +'<button class="share" onclick="shareGame()"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" style=\"vertical-align:-4px;margin-right:8px\"><circle cx=\"18\" cy=\"5\" r=\"3\"></circle><circle cx=\"6\" cy=\"12\" r=\"3\"></circle><circle cx=\"18\" cy=\"19\" r=\"3\"></circle><line x1=\"8.6\" y1=\"13.5\" x2=\"15.4\" y2=\"17.5\"></line><line x1=\"15.4\" y1=\"6.5\" x2=\"8.6\" y2=\"10.5\"></line></svg>Bagikan Link Halaman Game</button>'
  +demoHtml(g)
  +videoHtml(g)
- +(shots?'<div class="sec">📸 Screenshot</div><div class="shots">'+shots+'</div>':'')
- +(g.desc?'<div class="sec">📝 Tentang game ini</div><p class="desc">'+esc(g.desc)+'</p>':'')
- +'<div class="sec">ℹ️ Info</div><table class="info">'
+ +(shots?'<div class="sec">Screenshot</div><div class="shots">'+shots+'</div>':'')
+ +(g.desc?'<div class="sec">Tentang game ini</div><p class="desc">'+esc(g.desc)+'</p>':'')
+ +'<div class="sec">Info</div><table class="info">'
  +'<tr><td>Versi</td><td>'+esc(ver(g)||'-')+'</td></tr>'
  +'<tr><td>Ukuran</td><td>'+esc(g.size||'-')+'</td></tr>'
  +'<tr><td>Kategori</td><td>'+esc(g.cat||'-')+'</td></tr>'
