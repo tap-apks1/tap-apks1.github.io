@@ -425,7 +425,7 @@ function detail(g){
  +'<tr><td>Kategori</td><td>'+esc(g.cat||'-')+'</td></tr>'
  +'<tr><td>Mode</td><td>'+modeLabel(g)+'</td></tr>'
  +((g.creator||g.kredit||g.credit)?'<tr><td>Credit</td><td>'+esc(g.creator||g.kredit||g.credit)+'</td></tr>':'')
- +((g.creatorUrl||g.source||g.sourceUrl)?'<tr><td>Source</td><td><a href="'+esc(g.creatorUrl||g.source||g.sourceUrl)+'" target="_blank" rel="noopener">'+esc(g.creatorUrl||g.source||g.sourceUrl)+'</a></td></tr>':'')
+ +((g.creatorUrl||g.source||g.sourceUrl)?'<tr><td>Source</td><td><a href="'+esc(g.creatorUrl||g.source||g.sourceUrl)+'" target="_blank" rel="noopener">Source</a></td></tr>':'')
  +'<tr><td>Pengembang</td><td>'+esc(g.developer||g.pengembang||'Yaku')+'</td></tr>'
  +'</table>';
  window.scrollTo(0,0);
