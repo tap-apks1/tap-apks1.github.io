@@ -1,0 +1,50 @@
+I WAS LEAVING
+An original game for OpenGame Game Jam #1, December 2026
+Creator   maximstark
+
+Built with Codex, Claude Code (Fable) and Gemini via Antigravity.
+Three.js and the fonts Anton, Barlow, Barlow Condensed and IBM Plex Mono
+are distributed with their licenses in this folder.
+OpenGame SDK 0.5.1 by OpenGame, Apache License 2.0
+https://www.npmjs.com/package/@opengamehq/sdk
+
+The cast is individually sculpted, dressed, rigged and animated for this game
+using CC0 MakeHuman community core meshes, targets, base rig weights and system
+garments, eyes, hair, and materials. Additional modeling and all performances
+are original to this game.
+https://static.makehumancommunity.org/mpfb/faq/can_i_sell_models.html
+https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+https://github.com/makehumancommunity/mpfb2
+
+Poly Haven, CC0
+https://polyhaven.com/a/kloppenheim_06_puresky
+https://polyhaven.com/a/concrete_floor_02
+https://polyhaven.com/a/concrete_wall_004
+https://polyhaven.com/a/asphalt_01
+https://polyhaven.com/a/brick_wall_001
+
+Character voices and AM 760 announcer generated using the ElevenLabs text-to-speech API.
+https://elevenlabs.io/
+Dialogue timing assisted by Rhubarb Lip Sync 1.14.0 by Daniel S. Wolf.
+https://github.com/DanielSWolf/rhubarb-lip-sync
+
+Original lyrics for I Was Leaving. FM recordings generated with Suno v6, Pro plan.
+https://suno.com/
+  95.5     I Let One Guy In (He Let Six More In)
+  102.7    You Moved My Seat
+  98.1     One From Each Side
+
+The driver’s stereo   maximstark
+  AUX 01   Fuck Traffic
+  AUX 02   Gridlock Glitch
+
+AM 760   Port Lark Playoffs, brought to you by Beef Chapel
+Original arrangement, synthesis and mixing for I Was Leaving.
+Acoustic piano and steel guitar notes from Meta Open Sound, CC0 1.0
+https://github.com/facebookincubator/Meta-open-sound/tree/514c926efecdb3c7812bf00eedf8e5c8d61dd681
+
+"Oculus Audio Pack 01" by Oculus VR, LLC (https://developers.meta.com/vr/downloads/package/oculus-audio-pack-1/), licensed under CC BY 4.0. Files renamed to the UCS naming convention; OGG previews transcoded from the original WAVs.
+https://creativecommons.org/licenses/by/4.0/
+Selected effects and atmospheres trimmed, filtered, normalized, resampled, looped, mixed and encoded as MP3. No endorsement implied.
+
+All characters, teams and brands depicted are fictional.
