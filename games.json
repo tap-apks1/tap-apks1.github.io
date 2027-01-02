@@ -1,5 +1,37 @@
 [
   {
+    "name": "Jawara",
+    "cat": "Action, Fight",
+    "size": "182,12M",
+    "version": "1.0",
+    "desc": "Sebuah game yang dibuat oleh developer indonesia bertema fighting, kini sekarang sudah dibungkus menjadi apk, Unduh sekarang!",
+    "creator": "The Jawara",
+    "kredit": "The Jawara",
+    "creatorUrl": "thejawara.com",
+    "source": "thejawara.com",
+    "developer": "Nexora_Games",
+    "pengembang": "Nexora_Games",
+    "icon": "covers\/jawara.jpg",
+    "shots": [
+      "screenshots\/jawara-325334db.jpg",
+      "screenshots\/jawara-38a162fe.jpg",
+      "screenshots\/jawara-5aa15081.jpg",
+      "screenshots\/jawara-5a5549de.jpg",
+      "screenshots\/jawara-ef0a8334.jpg",
+      "screenshots\/jawara-1875271e.jpg",
+      "screenshots\/jawara-c99f14f5.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/jawara",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/Jawara.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/jawara-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "",
+    "demoSeconds": 20,
+    "demoEnabled": false,
+    "demoChunks": [],
+    "demoFiles": []
+  },
+  {
     "name": "Virtual Drumming",
     "cat": "tool, drumming",
     "size": "7.64 Mb",
