@@ -196,8 +196,8 @@ function demoOn(g){const u=String(g.demoUrl||'').trim();return !!(u&&!/\.(apk|zi
 function demoUsed(g){try{return !!localStorage.getItem('yakugames-demo-used-'+slug(g))}catch(e){return false}}
 function markDemoUsed(g){try{localStorage.setItem('yakugames-demo-used-'+slug(g),String(Date.now()))}catch(e){}}
 function demoHtml(g){if(!demoOn(g))return '';
- if(demoUsed(g))return '<button class="try used" disabled>Sudah dicoba</button>';
- return '<button class="try" onclick="openDemo()">Coba Main '+demoSecs(g)+' Detik</button>'}
+ if(demoUsed(g))return '<button class="try used" disabled>PLAY</button>';
+ return '<button class="try" onclick="openDemo()">PLAY</button>'}
 let demoGame=null,demoInt=null,demoStart=0,demoLeft=0,demoEnded=false,demoLoaded=false,demoPoll=null,demoFallback=null,demoTapArmed=false,demoSawLoad=false,demoLoadGoneAt=0,demoStormAt=0,demoOpenedAt=0,demoAbort=null,demoBlobUrl='',demoDlToken=0;const demoCache={};
 function demoHintText(){const h=document.getElementById('demoHint');
  if(h&&demoGame)h.textContent=demoTapArmed?('👆 Tap layar buat mulai, timer '+demoSecs(demoGame)+' detik'):'🎮 Menunggu masuk gameplay... timer mulai saat main';}
@@ -247,7 +247,7 @@ function demoDlUi(pct,loaded,total,doneFiles,totalFiles,msg){
  const pctTxt=pct==null?'':Math.floor(pct)+'%';
  const sizeTxt=total>0?(fmtMB(loaded)+' / '+fmtMB(total)):fmtMB(loaded);
  const fileTxt=totalFiles>1?(' • file '+doneFiles+'/'+totalFiles):'';
- document.getElementById('demoLoad').innerHTML='<div class="dlbox"><div style="font-size:19px;color:#fff">⬇️ Mengunduh demo...</div>'
+ document.getElementById('demoLoad').innerHTML='<div class="dlbox"><div style="font-size:19px;color:#fff">⬇️ Mengunduh data aset game...</div>'
  +'<div class="dlpct">'+(pctTxt||fmtMB(loaded))+'</div>'
  +'<div class="dltrack"><div class="dlfill" style="width:'+(pct==null?8:Math.min(100,pct))+'%"></div></div>'
  +'<div>'+sizeTxt+fileTxt+'</div>'
@@ -255,7 +255,7 @@ function demoDlUi(pct,loaded,total,doneFiles,totalFiles,msg){
  +'<button class="dlbtn" onclick="cancelDemoDownload()">Batal</button></div>';}
 function demoDlError(msg){
  document.getElementById('demoLoad').innerHTML='<div class="dlbox"><div style="font-size:40px">⚠️</div>'
- +'<div style="font-size:18px;color:#fff;margin:8px 0">Download demo gagal</div>'
+ +'<div style="font-size:18px;color:#fff;margin:8px 0">Download data aset gagal</div>'
  +'<div style="font-size:14px;color:#93a5c7">'+esc(msg||'Koneksi bermasalah, coba lagi ya')+'</div>'
  +'<button class="dlbtn retry" onclick="retryDemo()">↻ Coba Lagi</button> '
  +'<button class="dlbtn" onclick="closeDemo()">Tutup</button></div>';}
@@ -268,8 +268,7 @@ async function downloadDemo(g){
  const mainUrl=new URL(g.demoUrl,location.href).href;
  const du=String(g.demoUrl||'').split(/[?#]/)[0].toLowerCase();
  if(/\.(apk|zip|rar|7z|bin|exe|mp4|ts)$/.test(du)){demoDlError('Asset demo salah: link demo menunjuk file download, bukan game HTML. Upload ulang asset demo berupa HTML atau ZIP berisi index.html di aplikasi admin.');return}
- // Main langsung di iframe: asset dimuat game saat dibutuhkan, TIDAK preload/download semua file demo dulu.
- if(!(g.demoChunks&&g.demoChunks.length)){startDemoFrame(g,mainUrl);return}
+ // PLAY: unduh data aset game dulu dengan progress, baru mulai main.
  if(demoCache[mainUrl]){demoDlUi(100,1,1,files.length,files.length,'Dari cache, langsung main');startDemoFrame(g,demoCache[mainUrl]);return}
  demoAbort=('AbortController' in window)?new AbortController():null;
  const signal=demoAbort?demoAbort.signal:undefined;
