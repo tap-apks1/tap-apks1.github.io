@@ -133,7 +133,7 @@ function home(){
  +'<input class="search" id="q" placeholder="🔍  Cari game..." value="'+esc(query)+'">'
  +'<div class="chips">'+cats.map(c=>'<button class="chip'+(c===cat?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>'
  +(list.length?'<div class="list">'+list.map(g=>'<a class="row" href="#/game/'+slug(g)+'">'+iconHtml(g,'icon')
-   +'<div><div class="rname">'+esc(g.name)+'</div><div class="meta">'+esc(meta(g))+'</div>'+badgeHtml(g)+'</div><span class="rowshare" role="button" aria-label="Bagikan" title="Bagikan" onclick="event.preventDefault();event.stopPropagation();shareGame(\''+slug(g)+'\')">\U0001f517</span><div class="chev">›</div></a>').join('')+'</div>'
+   +'<div><div class="rname">'+esc(g.name)+'</div><div class="meta">'+esc(meta(g))+'</div>'+badgeHtml(g)+'</div><span class="rowshare" role="button" aria-label="Bagikan Link Game" title="Bagikan Link Game" onclick="event.preventDefault();event.stopPropagation();shareGame(\''+slug(g)+'\')">\U0001f517</span><div class="chev">›</div></a>').join('')+'</div>'
   :'<div class="empty">Belum ada game yang cocok. Coba kata kunci lain ya!</div>');
  const q=document.getElementById('q');
  q.addEventListener('input',()=>{query=q.value.toLowerCase();const pos=q.selectionStart;home();const nq=document.getElementById('q');nq.focus();nq.setSelectionRange(pos,pos)});
@@ -343,9 +343,9 @@ function closeDemo(force){const box=document.getElementById('demo');
  route();}
 async function shareGame(s){const g=s?GAMES.find(x=>slug(x)===s):window.__cur;if(!g)return;
  const url=location.origin+location.pathname+'#/game/'+slug(g);
- const text=g.name+' \u2014 Download game Android gratis di YakuGames'+(g.download?'\nDownload APK: '+g.download:'');
+ const text=g.name+' \u2014 YakuGames';
  try{if(navigator.share){await navigator.share({title:g.name+' \u2014 YakuGames',text:text,url:url});return}}catch(e){if(e&&e.name==='AbortError')return}
- try{await navigator.clipboard.writeText(text+'\n'+url);alert('Link game disalin! Tinggal tempel ke teman.')}catch(e){prompt('Salin link game ini:',url)}}
+ try{await navigator.clipboard.writeText(text+'\n'+url);alert('Link halaman game disalin!')}catch(e){prompt('Salin link halaman game ini:',url)}}
 function detail(g){
  window.__cur=g;
  document.title=g.name+' — YakuGames';
