@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#111416">
+  <title>I Was Leaving — A parking garage brawl</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <style>html,body{color:#fcf4de;background:#101314;margin:0;overflow:hidden}[hidden]{display:none!important}#boot{z-index:300;text-align:center;background:#111418;place-content:center;font:700 16px/1.4 sans-serif;display:grid;position:fixed;inset:0}</style>
+  <script type="module" crossorigin src="./assets/index-hl9IygvR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DMtsdFY6.css">
+</head>
+<body>
+  <canvas id="world" aria-label="First-person view of West End Arena parking" tabindex="-1"></canvas>
+  <button id="soundUnlock" hidden>Click once for sound</button>
+  <div id="hud" hidden>
+    <div id="job"><div id="deck">P3</div><div class="orders"><span id="area"></span><strong id="objective"></strong></div></div>
+    <div id="tally" hidden><div><b id="kos">00</b><span>KOs</span></div><span id="chain"></span></div>
+    <div id="pace" hidden><div id="enemy"></div><div class="bar"><i id="lastHealth"></i><i id="rivalHealth"></i></div><div id="enemyStatus"></div></div>
+    <div id="marker" hidden><div id="pin"></div><span id="distance"></span></div>
+    <div id="aim" hidden><i></i><b></b></div>
+    <div id="direction" hidden><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M9 23Q50 -16 91 23Q50 2 9 23Z" fill="#ff5030" stroke="#430e07" stroke-width="1.3"/><path d="M35 8Q50 3 65 8L50 11Z" fill="#ffd7a5"/></svg></div>
+    <div id="combatState" hidden></div>
+    <div id="focus" hidden><div id="command"></div><div class="bar" id="progress"><i></i></div></div>
+    <div id="notice" hidden></div>
+    <div id="meters"><div class="hp"><svg viewBox="0 0 20 20"><path fill="currentColor" d="M7 1h6v6h6v6h-6v6H7v-6H1V7h6z"/></svg><div class="bar"><i id="health"></i></div><b id="hp"></b></div><div class="bar stamina"><i id="stamina"></i></div><div id="prize"></div></div>
+    <div id="sceneCard" hidden>
+      <div id="sceneTag"><strong id="sceneName"></strong><span id="sceneRole"></span></div>
+      <div id="sceneSkip"><kbd id="leaveKey">E</kbd> Skip argument</div>
+      <div id="sceneReply" hidden><kbd id="answerKey">Q</kbd><span id="answerLine"></span></div>
+    </div>
+    <div id="controls"></div>
+    <div id="station" hidden></div>
+    <div id="lost" hidden>
+      <small id="lostTo">YOU’RE STILL HERE</small>
+      <strong id="lossTitle">FLAT OUT</strong>
+      <p id="lossTip"></p>
+      <div id="rise"><kbd id="riseKey">E</kbd> Get back up</div>
+    </div>
+    <div id="caption" hidden><div><span id="speaker"></span><span id="speech"></span></div></div>
+  </div>
+  <main id="title">
+    <div class="cover"></div>
+    <div id="brand">
+      <div class="locator"><svg viewBox="0 0 28 28"><rect width="28" height="28" rx="3"/><path fill="#151718" d="M7 4h9c10 0 10 14 0 14h-4v6H7zm5 4v6h4a3 3 0 0 0 0-6z" fill-rule="evenodd"/></svg>WEST END ARENA<i></i>LOT C</div>
+      <h1><span>I WAS</span><span>LEAVING</span></h1>
+      <p>You left the game early to beat traffic.<br>So did every other asshole in the building.</p>
+      <div id="titleActions">
+        <button class="primary" id="start"><span>Get out of here</span><svg viewBox="0 0 38 24"><path d="M0 9h24l-6-8h8l12 11-12 11h-8l6-8H0z"/></svg></button>
+        <button class="secondary" id="continue" hidden>Continue</button>
+      </div>
+      <div id="extras">
+        <button id="hard" hidden><b>Hard</b><span>Leave five minutes earlier</span></button>
+        <button id="docket" hidden><b>Brawl</b><span>Class action</span></button>
+        <button id="walk" hidden><b>Chaos</b><span>Walk it off</span></button>
+      </div>
+    </div>
+    <span class="padLegend"><kbd>A</kbd> Choose &nbsp; <kbd>B</kbd> Back</span>
+    <div class="menuFoot"><button id="guideLink"><svg viewBox="0 0 28 20"><rect x="1" y="2" width="26" height="16" rx="2"/><path d="M4 6h2m2 0h2m2 0h2m2 0h2m2 0h3M4 10h3m2 0h2m2 0h2m2 0h2m2 0h2M8 14h12"/></svg>Controls</button>
+      <button id="optionsLink"><svg viewBox="0 0 24 22"><path d="M1 4h4m5 0h13M1 11h13m5 0h4M1 18h6m5 0h11"/><circle cx="7.5" cy="4" r="2.4"/><circle cx="16.5" cy="11" r="2.4"/><circle cx="9.5" cy="18" r="2.4"/></svg>Settings</button>
+      <button id="creditLink">Credits</button>
+    </div>
+    <button id="fullscreen" aria-label="Toggle fullscreen" title="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+  </main>
+  <section id="modal" hidden>
+    <div id="sheet">
+      <div class="sheetHead"><span class="tiny">WEST END ARENA &nbsp; / &nbsp; PARKING</span><button class="close" id="close" aria-label="Close">×</button></div>
+      <section id="pausePanel">
+        <h2>Still parked</h2>
+        <button class="primary" id="resume">Resume</button>
+        <button id="retry">Retry from checkpoint</button>
+        <button id="pausePhotos" hidden>Photo mode</button>
+        <button id="pauseHelp">Controls</button>
+        <button id="pauseSettings">Settings</button>
+        <button id="toTitle">Save &amp; quit to menu</button>
+      </section>
+      <section hidden id="helpPanel">
+        <div class="guideName"><h2>Controls</h2><button id="guideSwap" class="secondary">Controller</button></div>
+        <div class="columns" id="mouseGuide">
+          <div><h3>On foot</h3>
+            <p><kbd>WASD</kbd> Move <kbd>Mouse</kbd> Look</p>
+            <p><kbd>LMB</kbd> Jab &nbsp; / &nbsp; Hold for heavy</p>
+            <p><kbd>RMB</kbd> Guard &nbsp; / &nbsp; Time it to parry</p>
+            <p><kbd>Space</kbd> Shove past a guard</p>
+            <p><kbd>Q</kbd> Point <kbd>C</kbd> Find car</p>
+            <p><kbd>E</kbd> Get in or pick up <kbd>F</kbd> Take gear</p>
+          </div>
+          <div><h3>At the wheel</h3>
+            <p><kbd>W</kbd> Go <kbd>S</kbd> Brake or reverse</p>
+            <p><kbd>A</kbd> <kbd>D</kbd> Pick a parking bay</p>
+            <p><kbd>RMB</kbd> Look back</p>
+            <p><kbd>Space</kbd> Horn <kbd>LMB</kbd> Beep</p>
+            <p><kbd>Q</kbd> Change station</p>
+            <p><kbd>E</kbd> Get out when stopped</p>
+          </div>
+        </div>
+        <div class="columns" id="padGuide" hidden>
+          <div><h3>On foot</h3>
+            <p><kbd>LS</kbd> Move <kbd>RS</kbd> Look</p>
+            <p><kbd>RT</kbd> Jab &nbsp; / &nbsp; Hold for heavy</p>
+            <p><kbd>LT</kbd> Guard &nbsp; / &nbsp; Time it to parry</p>
+            <p><kbd>B</kbd> Shove past a guard</p>
+            <p><kbd>Y</kbd> Point <kbd>LB</kbd> Find car</p>
+            <p><kbd>A</kbd> Get in or pick up <kbd>X</kbd> Take gear</p>
+          </div>
+          <div><h3>At the wheel</h3>
+            <p><kbd>RT</kbd> Go <kbd>LT</kbd> Brake or reverse</p>
+            <p><kbd>LS</kbd> Steer or pick a parking bay</p>
+            <p><kbd>LB</kbd> Look back</p>
+            <p><kbd>B</kbd> Horn <kbd>X</kbd> Beep</p>
+            <p><kbd>Y</kbd> Change station</p>
+            <p><kbd>A</kbd> Get out when stopped</p>
+          </div>
+        </div>
+        <p class="tip">Get out to hear the argument. Press the same button again to skip. If a name comes up, point or keep swinging. In Hard, aim first.</p>
+        <div id="mouseMore">
+          <p><kbd>Esc</kbd> Pause &nbsp; <kbd>R</kbd> Retry &nbsp; <kbd>J K</kbd> Hit and guard</p>
+          <p><kbd>← →</kbd> Turn &nbsp; <kbd>PgUp PgDn</kbd> Look up and down &nbsp; <kbd>Home</kbd> Center</p>
+        </div>
+        <div id="padMore" hidden>
+          <p><kbd>Menu</kbd> Pause &nbsp; <kbd>RS click</kbd> Center view &nbsp; <kbd>RB</kbd> Also shove or honk</p>
+          <p>Standard controller layout. Use the D-pad to navigate menus.</p>
+        </div>
+        <button class="secondary back">Back</button>
+      </section>
+      <section hidden id="optionsPanel">
+        <h2>Settings</h2>
+        <div class="sliders" id="settings"></div>
+        <button class="secondary back">Back</button>
+      </section>
+      <section hidden id="creditsPanel">
+        <h2>Credits</h2>
+        <div id="about">
+        <p>Created by <strong>maximstark</strong> for OpenGame Game Jam #1.</p>
+        <p>Game development and artwork with Codex. Combat with Claude Code and Fable. Driving and simulation tests with Gemini and Antigravity.</p>
+        <p>Voices generated with ElevenLabs. Made with Three.js, character bases from MakeHuman and MPFB, and surfaces and sky from Poly Haven.</p>
+        <p>Original Port Lark songs with Suno. AM broadcast with instruments from Meta Open Sound. Effects from Oculus Audio Pack 01 by Oculus VR, LLC under CC BY 4.0. Type by Anton, Barlow and IBM Plex.</p>
+        </div>
+        <pre hidden id="legal" tabindex="0" aria-label="Attribution and licenses"></pre>
+        <button id="licenses" aria-controls="legal" aria-expanded="false">Attribution and licenses</button>
+        <button class="secondary back">Back</button>
+      </section>
+    </div>
+  </section>
+  <section id="complete" hidden>
+    <div id="exitFiles">
+      <div id="slip">
+        <div class="stripe"></div>
+        <h2>EXIT RECEIPT</h2>
+        <b>WEST END ARENA &nbsp; • &nbsp; LOT C</b>
+        <div id="bill"></div>
+        <strong>YOU SAVED 0 MINUTES<br>BY LEAVING EARLY.</strong>
+        <div id="code"></div>
+        <div id="printMode"></div>
+        <button id="dispute">Dispute charges</button>
+      </div>
+      <aside id="speedNotice" hidden aria-label="Speed camera violation">
+        <header>WEST END ARENA <b id="speedDeck"></b></header>
+        <h3>Speed violation</h3>
+        <img id="speedPhoto" width="480" height="350" alt="">
+        <div><strong id="speedValue"></strong><span>LIMIT 5</span></div>
+        <footer>VEHICLE <b id="speedSubject"></b></footer>
+      </aside>
+    </div>
+    <section id="postgame" aria-label="Credits">
+      <div id="rollHeader">
+        <h2>ALSO LEAVING</h2>
+        <button id="photos" hidden><svg viewBox="0 0 30 22" aria-hidden="true"><path d="M2 6h6l2-4h10l2 4h6v14H2z"/><circle cx="15" cy="12" r="5"/></svg>Kit’s photos</button>
+        <button id="playRoll">Pause credits</button>
+      </div>
+      <div id="castRoll" tabindex="0" role="region" aria-label="Cast and credits"></div>
+      <div id="fm" hidden role="group" aria-label="Port Lark radio">
+        <button id="fmBack" aria-label="Previous station" title="Previous station"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6h4v20H3zM28 5v22L10 16z"/></svg></button>
+        <div id="receiver">
+          <div><span id="frequency"></span><span id="played"></span></div>
+          <b id="song"></b><i id="scrub"></i>
+        </div>
+        <button id="fmNext" aria-label="Next station" title="Next station"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M29 6h-4v20h4zM4 5v22l18-11z"/></svg></button>
+      </div>
+      <div id="after">
+        <button class="primary" id="again">Leave five minutes earlier</button>
+        <button class="secondary" id="menu">Main menu</button>
+      </div>
+      <div id="unlock"><b>HARD</b> Faster fights. New witnesses.<button id="walkNow"><b>Chaos</b> Walk it off ↗</button></div>
+    </section>
+    <div id="postCaption"></div>
+  </section>
+  <section id="chaosPanel" role="dialog" aria-modal="true" aria-labelledby="chaosName" hidden>
+    <div id="turnstile">
+      <div class="event"><b>Chaos</b> Lot C &nbsp; / &nbsp; Pedestrian exit</div>
+      <h2 id="chaosName"><span id="topLine"></span><span id="punchLine"></span></h2>
+      <p id="walkBrief"></p>
+      <p id="walkDetail"></p>
+      <div class="exitBtns">
+        <button class="primary" id="runChaos">Take the stairs</button>
+        <button class="secondary" id="backChaos">Back</button>
+        <button id="chaosPhotos" hidden>Kit’s photos</button>
+      </div>
+    </div>
+    <article id="scoreboard">
+      <header><span>West End Arena</span><b>Local top 5</b></header>
+      <table aria-label="Chaos personal bests">
+        <thead><tr><th>Rank</th><th>KOs</th><th>Wave</th><th>Time</th><th>Hits taken</th></tr></thead>
+        <tbody id="bestRuns"></tbody>
+      </table>
+      <footer><i></i><span id="scoreNote"></span></footer>
+    </article>
+  </section>
+  <section id="appeal" role="dialog" aria-modal="true" aria-labelledby="caseName" hidden>
+    <article id="caseFile">
+      <header><b>PL<span>·</span>PA</b><div>Port Lark Parking Authority<br><strong>Office of Dispute Resolution</strong></div><i>Case CK9–024<br>In person &nbsp; / &nbsp; P1</i></header>
+      <div id="hearing"><h2 id="caseName">CLASS ACTION</h2><div id="stamp"></div></div>
+      <p id="plea"></p>
+      <div id="witnesses"></div>
+      <p id="testimony"></p>
+      <div id="statute"><b id="articleNo"></b><div><strong id="ruleTitle"></strong><p id="statuteText"></p></div></div>
+      <footer>
+        <button class="primary" id="represent">Represent myself</button>
+        <button id="withdraw">Withdraw</button>
+        <button id="exhibits" hidden>Kit’s photos</button>
+        <span id="caseTime"></span>
+      </footer>
+    </article>
+  </section>
+  <section id="proof" hidden aria-label="Garage photos">
+    <header>
+      <span id="cameraPlace"></span>
+      <div><b id="cameraOwner"></b><small id="exposure"></small></div>
+      <button id="closePhoto">Back <kbd id="proofBack">Esc</kbd></button>
+    </header>
+    <button id="previousPic" aria-label="Previous photo"><svg viewBox="0 0 32 32"><path d="M23 3L9 16l14 13"/></svg></button>
+    <button id="nextPic" aria-label="Next photo"><svg viewBox="0 0 32 32"><path d="M9 3l14 13L9 29"/></svg></button>
+    <footer>
+      <p id="remark"></p>
+      <div>
+        <button id="angle"><kbd id="proofAngle">C</kbd> Change angle</button>
+        <button id="zoomOut" aria-label="Zoom out">−</button>
+        <button id="zoomIn" aria-label="Zoom in">+</button>
+        <span id="proofFrame">Drag to frame</span>
+        <button id="cite"><kbd id="proofCite">V</kbd> Violation</button>
+        <button id="hidePhoto"><kbd id="proofHide">H</kbd> Hide</button>
+      </div>
+    </footer>
+  </section>
+  <section id="citation" hidden aria-label="Parking violation">
+    <canvas id="ownerCopy" role="img"></canvas>
+    <div><span>Right-click the notice to copy or save it</span>
+      <button id="uncite">Back to photos <kbd id="noticeBack">Esc</kbd></button>
+    </div>
+  </section>
+  <div id="boot">
+    <div id="aerial" aria-hidden="true">
+      <div id="finder">
+        <svg viewBox="0 0 400 198" preserveAspectRatio="none"><path d="M3 43V3H43 M357 3h40v40 M397 155v40h-40 M43 195H3v-40"/></svg>
+        <b>CK9 024</b>
+      </div>
+    </div>
+    <div id="camDeck"><b>P3</b><div><span>West End Arena</span><strong>Lot C &nbsp; / &nbsp; Roof</strong></div></div>
+    <div id="feed" aria-hidden="true">CAM 03</div>
+    <div id="loadState">
+      <strong id="loadingLabel">FINDING YOUR CAR</strong>
+      <div id="loadNumber">0%</div>
+      <div class="bar"><i id="loadBar"></i></div>
+      <button id="reload" hidden>Retry</button>
+    </div>
+  </div>
+<script src="/inject.js"></script>
+<script id="yakugames-demo-detector">(function(){if(window.__ygDemoDetector)return;window.__ygDemoDetector=1;var sent=false,sawLoad=false,loadGoneAt=0,stormAt=0,t0=Date.now();
+function send(why){if(sent)return;sent=true;try{parent.postMessage({type:'yakugames-gameplay-start',why:why||''},'*')}catch(e){}clearInterval(iv)}
+function vis(el){if(!el)return false;try{var s=getComputedStyle(el),r=el.getBoundingClientRect();return s.display!=='none'&&s.visibility!=='hidden'&&parseFloat(s.opacity)>0.05&&r.width>2&&r.height>2}catch(e){return false}}
+function loadVisible(){try{var els=document.querySelectorAll('#loading,#load,#charge,#charge-txt,.loading,.loader,[class*=loading],[id*=loading]');for(var i=0;i<els.length;i++)if(vis(els[i]))return true;var t=(document.body&&document.body.innerText||'').slice(0,4000);return /(one moment|un instant|shaping the mountain|planting the forest|warming the engine|loading[.… ]|memuat|please wait)/i.test(t)}catch(e){return false}}
+function known(){try{var et=document.body&&document.body.dataset&&document.body.dataset.etat;if(et==='pret'||et==='course'||et==='chute')return 'treeline-'+et;if(et)return 'known-wait'}catch(e){}
+try{var m=window.__CS&&window.__CS.mode;if(m==='count'||m==='run')return 'cold-'+m;if(m)return 'known-wait'}catch(e){}
+try{var g=window.__G&&window.__G();if(g&&(g.mode==='count'||g.mode==='run'))return 'cold-'+g.mode;if(g&&g.mode)return 'known-wait'}catch(e){}
+try{var st=window.gameState||window.state||window.mode;if(typeof st==='string'&&/^(playing|play|ride|riding|run|running|count|countdown|race|racing|gameplay)$/i.test(st))return 'state-'+st}catch(e){}
+return ''}
+function check(){var k=known();if(k&&k!=='known-wait'){send(k);return}
+var lv=loadVisible();if(lv){sawLoad=true;loadGoneAt=0;stormAt=0;window.__ygLoadGone=false;return}
+if(sawLoad&&!loadGoneAt)loadGoneAt=Date.now();
+var gone=!!(sawLoad&&loadGoneAt&&Date.now()-loadGoneAt>600);
+window.__ygLoadGone=gone||(!sawLoad&&Date.now()-t0>4000&&!!document.querySelector('canvas'));
+var stick=document.getElementById('stick');
+if(gone&&stick&&vis(stick)){if(!stormAt)stormAt=Date.now();if(Date.now()-stormAt>800)send('storm-gameplay');return}stormAt=0}
+var iv=setInterval(check,250);check();
+['pointerdown','touchstart','mousedown','keydown'].forEach(function(ev){addEventListener(ev,function(e){if(sent||known())return;if(window.__ygLoadGone){var t=e.target;if(t&&t.closest&&t.closest('#settings,#modBtn,#modPanel'))return;send('interaction-after-loading')}},{capture:true,passive:true})});
+})();</script>
+</body>
+</html>
