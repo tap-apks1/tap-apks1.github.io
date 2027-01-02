@@ -2567,5 +2567,42 @@
     "demoEnabled": true,
     "demoChunks": [],
     "demoFiles": []
+  },
+  {
+    "name": "Alien Games",
+    "cat": "Action,Adventure",
+    "size": "87,64M",
+    "version": "1.0",
+    "desc": "Kontestan terakhir yang bertahan bisa pulang ke rumah. Alien Games adalah gim petualangan sinematik sudut pandang orang ketiga yang mengisahkan seorang ayah dan putrinya yang berusia sebelas tahun. Keduanya diculik oleh alien dan dipisahkan satu sama lain. Sang ayah mendapati dirinya harus berkompetisi dalam turnamen mematikan di planet asing, di mana kontestan terakhir yang bertahan akan diizinkan pulang. Ia pun berjuang untuk menemukan putrinya sekaligus bertahan hidup. Anda akan memainkan kedua karakter tersebut: sebagai sang ayah, Anda akan bertarung melawan kontestan lain, sementara sebagai sang putri, Anda akan menyelinap melewati kapal alien. Berada di antara film pendek dan gim tembak-menembak sudut pandang orang ketiga (third-person shooter), Alien Games dirancang untuk diselesaikan dalam satu kali duduk dengan durasi sekitar setengah jam. Anda dapat melewati adegan sinematik (cutscene) apa pun, dan gim ini dapat dimainkan menggunakan papan tik (keyboard) dan tetikus (mouse), pengontrol (controller), atau ponsel.\n\nKini Versi Apk yang sudah di bungkus",
+    "creator": "@justinwetch",
+    "kredit": "@justinwetch",
+    "creatorUrl": "https:\/\/opengame.io\/@justinwetch\/alien-games",
+    "source": "https:\/\/opengame.io\/@justinwetch\/alien-games",
+    "developer": "Nexora_Games",
+    "pengembang": "Nexora_Games",
+    "icon": "covers\/alien-games.jpg",
+    "shots": [
+      "screenshots\/alien-games-0f5d54a4.jpg",
+      "screenshots\/alien-games-76947016.jpg",
+      "screenshots\/alien-games-b203e5e5.jpg",
+      "screenshots\/alien-games-a4a74686.jpg",
+      "screenshots\/alien-games-87dcf124.jpg",
+      "screenshots\/alien-games-e5a5d06c.jpg",
+      "screenshots\/alien-games-5bbc5f9a.jpg",
+      "screenshots\/alien-games-063442ab.jpg",
+      "screenshots\/alien-games-8ba5a7cc.jpg",
+      "screenshots\/alien-games-79ca9f3e.jpg",
+      "screenshots\/alien-games-9f0bd050.jpg",
+      "screenshots\/alien-games-2241a2e4.jpg"
+    ],
+    "download": "https:\/\/sfl.gl\/6AbEv",
+    "downloadOriginal": "https:\/\/github.com\/tap-apks1\/Monet-Ads\/releases\/download\/music-v1\/Alien-Games-v1.0.apk",
+    "video": "https:\/\/github.com\/tap-apks1\/tap-apks1.github.io\/releases\/download\/apk-v1\/alien-games-gameplay.mp4",
+    "mode": "offline",
+    "demoUrl": "demo\/alien-games\/index.html",
+    "demoSeconds": 20,
+    "demoEnabled": true,
+    "demoChunks": [],
+    "demoFiles": []
   }
 ]
