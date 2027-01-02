@@ -393,7 +393,7 @@ function detail(g){
  window.__cur=g;
  document.title=g.name+' — YakuGames';
  const shots=(g.shots||[]).map(x=>'<img loading="lazy" src="'+esc(x)+'" alt="screenshot" onclick="zoom(this.src)">').join('');
- const dl=g.download?'<a class="dl" href="'+esc(g.download)+'">Download APK'+(g.size?' ('+esc(g.size)+')':'')+'</a>'
+ const dl=g.download?'<a class="dl" href="'+esc(g.download)+'">UNDUH'+(g.size?' ('+esc(g.size)+')':'')+'</a>'
    :'<a class="dl off" href="#">Link download belum tersedia</a>';
  app.innerHTML='<a class="back" href="#/">‹ Kembali</a>'
  +'<div class="dhead">'+iconHtml(g,'dicon')+'<div><div class="dname">'+esc(g.name)+'</div>'
