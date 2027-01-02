@@ -1,0 +1,10 @@
+{
+  "god": false,
+  "ammo": false,
+  "slowMotion": false,
+  "fps30": false,
+  "fpsCounter": true,
+  "gfxScale": 300,
+  "hideControls": false,
+  "btnTransparency": 50
+}
